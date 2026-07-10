@@ -1,0 +1,156 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="InvarOS home">
+          <span class="logo-mark">⬡</span>
+          <span class="logo-text">InvarOS™</span>
+        </a>
+        <p class="footer-tagline">Distributed AI Governance Infrastructure</p>
+        <p class="footer-entity">
+          A <a href="/company">Yozi Systems</a> initiative.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <nav aria-label="Footer navigation">
+          <h3>Platform</h3>
+          <ul>
+            <li><a href="/concepts">Concepts</a></li>
+            <li><a href="/platform">Overview</a></li>
+            <li><a href="/architecture">Architecture</a></li>
+            <li><a href="/use-cases">Use Cases</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company navigation">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/company">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-legal mono">
+        © {year} Yozi Systems. InvarOS™ is a trademark of Yozi Systems.
+      </p>
+      <p class="footer-status">
+        <span class="status-live">Public Soft Launch — Software Distribution Coming Shortly</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--sp-8) 0 var(--sp-4);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-6);
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  margin-bottom: var(--sp-2);
+}
+
+.footer-logo .logo-mark {
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+.footer-logo .logo-text {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.footer-tagline {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--sp-1);
+  max-width: none;
+}
+
+.footer-entity {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: none;
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--sp-8);
+}
+
+.footer-links nav h3 {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-2);
+}
+
+.footer-links nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links nav a {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-links nav a:hover {
+  color: var(--text-primary);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--sp-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.footer-legal {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  max-width: none;
+}
+
+@media (max-width: 640px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>

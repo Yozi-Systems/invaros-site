@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Page Not Found"
+  description="The requested page was not found on InvarOS."
+>
+
+<section style="min-height: 60vh; display: flex; align-items: center;">
+  <div class="container" style="text-align: center;">
+    <div class="mono" style="font-size: 5rem; font-weight: 700; color: var(--border-mid); margin-bottom: var(--sp-4); line-height: 1;">
+      404
+    </div>
+    <h1 style="margin-bottom: var(--sp-3);">Page not found.</h1>
+    <p style="margin: 0 auto var(--sp-5);">
+      The requested page does not exist. Try the navigation above, or return home.
+    </p>
+    <div style="display: flex; gap: 16px; justify-content: center;">
+      <a href="/" class="btn btn-primary">Return home</a>
+      <a href="/architecture" class="btn btn-secondary">Explore architecture</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

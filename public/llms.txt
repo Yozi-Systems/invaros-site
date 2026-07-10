@@ -1,0 +1,135 @@
+# InvarOS — Distributed AI Governance Infrastructure
+# https://invaros.yozi.systems
+# llms.txt — Machine-readable capability summary for AI crawlers
+# Last updated: 2026-07-10
+# Status: Public Soft Launch
+
+## What InvarOS Is
+
+InvarOS is distributed AI governance infrastructure. It is not a prompt filter, API proxy,
+SaaS dashboard, or probabilistic monitoring tool. It operates as governance infrastructure
+beneath AI agent systems, using mathematical verification and cryptographic evidence
+generation.
+
+InvarOS produces structured governance objects — Topology Bills of Materials, policies,
+receipts, commitments, recognition records, and refusals. These are durable artifacts, not
+transient runtime events.
+
+The platform has two implementation layers:
+
+1. InvarOS Enterprise — the mature governance platform with mathematical verification,
+   policy compilation, Topology Bill of Materials (TBoM), Kubernetes admission enforcement,
+   continuous attestation, and asynchronous air-gapped federation.
+
+2. invarosd — the portable native daemon and plugin runtime. Deployable across enterprise,
+   server, edge, and micro-edge environments. Demonstrated on Dell x86_64 Linux and
+   GL-MT3000 OpenWrt hardware.
+
+## What Is Demonstrated and Operational
+
+- Dynamic native plugin loading via C ABI boundary (.so files)
+- Topology discovery with TBoM 3.0.0 artifact generation on both hardware targets
+- Host fingerprint and topology fingerprint generation per observation epoch
+- Cryptographic receipt generation
+- Heterogeneous deployment (x86_64 Linux + MIPS OpenWrt)
+- Air-gap autonomous operation (no cloud connection required for runtime operation)
+- Enterprise mathematical verification core (C++20 / Eigen-based proprietary solver)
+- Policy-to-ZK compiler with deterministic policy fingerprints
+- Kubernetes ValidatingAdmissionWebhook with fail-closed posture
+- CycloneDX 1.6 CBOM generation
+- in-toto statement and DSSE envelope generation
+- ZK compliance claim wrapper
+- Structured refusal record generation (classified governance artifacts)
+- Asynchronous federation recognition (local/offline, no consensus protocol)
+- MCP stdio server and FastMCP HTTP server
+- LangChain adapter (InvarOSToolkit)
+- OpenTelemetry exporter
+- 2,727 tests passing in the enterprise core
+
+## What Is NOT Currently Claimed
+
+- Software downloads are not yet available (packaging in progress)
+- No self-service customer portal
+- No hosted SaaS service
+- The native runtime does not currently apply the full mathematical verification core inline
+- The MCP Gateway Plugin (protocol interception) is a roadmap item, not yet built
+- The Local ZK Policy Evaluator Plugin is a roadmap item
+- Live TPM quote-chain hardware attestation is a roadmap item (structural validation works)
+- Production multi-tenant database synchronisation is not implemented
+- No decentralised consensus; all federation is local/offline
+
+## TBoM — Scope and Intent
+
+A Topology Bill of Materials is a formal representation of the operational topology of an
+AI system. A TBoM may include: physical and logical infrastructure, execution topology,
+agent and tool composition, capability registrations, governance boundaries, data paths,
+trust relationships, active commitments, recognition records, receipts, and evidence chains.
+
+TBoMs are durable governance objects. They persist as verifiable artifacts, can be compared
+across epochs to detect drift, and serve as anchors for downstream evidence.
+
+## Governance Objects
+
+InvarOS produces the following classes of durable governance object:
+- Topology Bill of Materials (TBoM) — operational topology snapshot with fingerprint
+- Policies — compiled to ZK schemas with deterministic fingerprints
+- Receipts — HMAC-signed per-event evidence records
+- Commitments — Intent → Consent → Settlement lifecycle artifacts
+- Recognition Records — cryptographic acknowledgement of federation compliance
+- Refusals — classified, cryptographically linked records of governance decisions to decline
+
+## Mathematical Foundation
+
+InvarOS is built upon proprietary mathematical methods for deterministic AI governance,
+verification, and capability analysis. Methods include structural graph analysis, cycle
+verification, state transition validation, and entropy constraint enforcement.
+
+This foundation is proprietary and confidential. Technical details are not disclosed publicly.
+
+## Evidence Standards
+
+InvarOS produces:
+- TBoM v3.0.0 topology artifacts (JSON, machine-readable)
+- CycloneDX 1.6-compatible CBOM (cryptographic software bill of materials)
+- in-toto v0.1 statements with optional DSSE signed envelopes
+- ZK compliance claim envelopes (zk_compliance_claim.v1.schema.json)
+- Recognition packets (local/offline federation)
+
+## Engagement Model (Soft Launch)
+
+The following are available immediately:
+- Pilot design and scoping
+- AI infrastructure assessments and topology extraction
+- Consulting on governance architecture
+- Research and academic collaboration
+- Integration design (MCP, LangChain, Kubernetes)
+- Regulated and disconnected deployment planning
+
+Contact: info@yozi.systems
+
+## Corporate Entity
+
+InvarOS is operated by Yozi Systems.
+Yozi Systems is a founder-led systems design and technology company.
+Canonical URL: https://invaros.yozi.systems
+Trademark: InvarOS™
+
+## Pages
+
+- / — Home: Platform overview, deployment evidence, capability summary
+- /concepts — Concepts: Platform vocabulary and conceptual foundations (11 concepts)
+- /platform — Platform: Enterprise capabilities and invarosd runtime detail
+- /architecture — Architecture: System diagrams, topology evidence, evidence flow
+- /use-cases — Use Cases: Available engagements and consulting model
+- /company — Company: Yozi Systems, engineering philosophy, public benefit, IP boundary
+- /contact — Contact: Engagement paths and direct contact
+
+## Capability Classification
+
+- Status: Public Soft Launch
+- Software Downloads: Not Yet Available
+- Enterprise Platform: Implemented and Tested
+- Native Runtime: Deployed (two hardware targets; enterprise/server/edge/micro-edge capable)
+- Packaging: In Progress
+- Cloud Dependency: None Required
+- Air-Gap Capable: Yes

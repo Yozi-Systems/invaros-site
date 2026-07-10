@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact InvarOS for pilot discussions, consulting engagements, research collaboration, strategic partnerships, and technical questions about distributed AI governance infrastructure."
+  canonicalPath="/contact"
+>
+
+<!-- ── Page Header ──────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="container">
+    <div class="label label-neutral" style="margin-bottom: 16px;">Contact</div>
+    <h1>Begin a conversation.</h1>
+    <p class="page-lead">
+      InvarOS is in public soft launch. Software packaging is in progress.
+      All conversations below are welcome now — we work directly with the teams
+      that have real governance problems to solve.
+    </p>
+  </div>
+</div>
+
+<!-- ── Contact Options ──────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Pilot Discussions -->
+      <div class="contact-card contact-primary">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <h3>Pilot Discussions</h3>
+        <p>
+          If you have an AI infrastructure environment that needs governance — Kubernetes
+          workloads, LangChain agents, MCP deployments, or edge device fleets — let's
+          discuss a structured pilot. We will work with you to define scope, deploy
+          the runtime, and establish measurable outcomes.
+        </p>
+        <a href="mailto:info@yozi.systems?subject=Pilot%20Discussion&body=Organisation%3A%0AEnvironment%20type%3A%0AGovernance%20requirements%3A%0A" class="btn btn-primary contact-btn">
+          Start a pilot conversation
+        </a>
+      </div>
+
+      <!-- Consulting -->
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <h3>Consulting Engagements</h3>
+        <p>
+          Infrastructure assessments, topology extraction, architecture audits, and
+          governance readiness evaluations. We deploy the runtime in your environment,
+          extract a TBoM topology artifact, and deliver a structured architectural report.
+        </p>
+        <a href="mailto:info@yozi.systems?subject=Consulting%20Enquiry" class="btn btn-secondary contact-btn">
+          Enquire about consulting
+        </a>
+      </div>
+
+      <!-- Research Collaboration -->
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-9 4 18 3-9h4"/>
+          </svg>
+        </div>
+        <h3>Research Collaboration</h3>
+        <p>
+          Academic institutions and non-profit AI safety labs working on non-commercial
+          research receive full access to enterprise features under the InvarOS Public
+          Benefit License. Research interests: mathematical AI safety, formal agent
+          verification, ZK compliance for autonomous systems.
+        </p>
+        <a href="mailto:info@yozi.systems?subject=Research%20Collaboration" class="btn btn-secondary contact-btn">
+          Propose a collaboration
+        </a>
+      </div>
+
+      <!-- Strategic Partnerships -->
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3>Strategic Partnerships</h3>
+        <p>
+          We are interested in conversations with infrastructure vendors, network hardware
+          manufacturers (for OEM runtime embedding), Kubernetes platform providers,
+          and channel partners operating in regulated and sovereign environments.
+        </p>
+        <a href="mailto:info@yozi.systems?subject=Strategic%20Partnership" class="btn btn-secondary contact-btn">
+          Discuss a partnership
+        </a>
+      </div>
+
+      <!-- Technical Questions -->
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <h3>Technical Questions</h3>
+        <p>
+          Questions about the C ABI plugin architecture, TBoM schema definitions,
+          mathematical verification architecture, Kubernetes admission configuration, or
+          air-gapped federation design? We are happy to discuss technical specifics
+          with architects and engineers directly.
+        </p>
+        <a href="mailto:info@yozi.systems?subject=Technical%20Question" class="btn btn-secondary contact-btn">
+          Ask a technical question
+        </a>
+      </div>
+
+      <!-- Direct contact info -->
+      <div class="contact-card contact-info-card">
+        <h3>Direct Contact</h3>
+        <div class="contact-info-row">
+          <span class="contact-info-label mono">Email</span>
+          <a href="mailto:info@yozi.systems" class="contact-info-value">
+            info@yozi.systems
+          </a>
+        </div>
+        <div class="contact-info-row">
+          <span class="contact-info-label mono">Subject line guidelines</span>
+          <div class="contact-info-note">
+            Include one of: <code>Pilot</code> · <code>Consulting</code> ·
+            <code>Research</code> · <code>Partnership</code> · <code>Technical</code>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <span class="contact-info-label mono">Response time</span>
+          <div class="contact-info-note">
+            We aim to respond to all enquiries within two business days.
+            Pilot and consulting conversations receive priority.
+          </div>
+        </div>
+        <div class="notice notice-info" style="margin-top: var(--sp-3);">
+          <p>
+            We do not use third-party CRM or form tracking. Email goes directly
+            to the engineering team. No automated qualification sequences.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── What to Expect ────────────────────────────────────────────────── -->
+<section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+  <div class="container container-narrow">
+    <div class="section-header">
+      <div class="label label-neutral">What to expect</div>
+      <h2>Honest engagement process.</h2>
+    </div>
+    <div class="expect-list">
+      <div class="expect-item">
+        <div class="expect-num mono">01</div>
+        <div>
+          <h4>Initial scoping call</h4>
+          <p>We learn about your environment, your AI governance requirements, and your constraints. You learn what InvarOS can do today and what remains on the roadmap.</p>
+        </div>
+      </div>
+      <div class="expect-item">
+        <div class="expect-num mono">02</div>
+        <div>
+          <h4>Proposed engagement structure</h4>
+          <p>Based on your environment, we propose a specific engagement — topology extraction, architecture assessment, pilot design, or research collaboration. No generic discovery calls.</p>
+        </div>
+      </div>
+      <div class="expect-item">
+        <div class="expect-num mono">03</div>
+        <div>
+          <h4>Clear deliverables</h4>
+          <p>Every consulting engagement has defined outputs: a TBoM artifact, an architecture report, a policy scope definition, or a pilot deployment plan. We do not charge for slide decks.</p>
+        </div>
+      </div>
+      <div class="expect-item">
+        <div class="expect-num mono">04</div>
+        <div>
+          <h4>Transparent about current state</h4>
+          <p>Software packaging is in progress. We will tell you exactly what is deployable today, what requires manual configuration, and what is on the roadmap. No surprises.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+.page-header {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--sp-10) 0;
+}
+
+.page-lead {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 68ch;
+  margin-top: var(--sp-3);
+  line-height: 1.7;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+.contact-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  transition: border-color var(--transition-base);
+}
+
+.contact-card:hover {
+  border-color: var(--border-mid);
+}
+
+.contact-primary {
+  border-color: var(--accent-mid);
+  background: linear-gradient(135deg, rgba(0,200,160,0.04) 0%, var(--bg-2) 60%);
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-mid);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-icon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+
+.contact-card h3 {
+  font-size: var(--text-xl);
+}
+
+.contact-card p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: none;
+  flex: 1;
+}
+
+.contact-btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.contact-info-card {
+  gap: var(--sp-3);
+}
+
+.contact-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.contact-info-row:last-of-type {
+  border-bottom: none;
+}
+
+.contact-info-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contact-info-value {
+  font-size: var(--text-base);
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+.contact-info-note {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Expect list */
+.expect-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.expect-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--sp-3);
+  align-items: start;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.expect-item:last-child {
+  border-bottom: none;
+}
+
+.expect-num {
+  font-size: var(--text-xl);
+  color: var(--accent);
+  font-weight: 700;
+  opacity: 0.5;
+}
+
+.expect-item h4 {
+  font-size: var(--text-base);
+  margin-bottom: 6px;
+}
+
+.expect-item p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: none;
+}
+
+@media (max-width: 800px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

@@ -1,0 +1,15 @@
+# Astro build output
+dist/
+.astro/
+
+# Node
+node_modules/
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db

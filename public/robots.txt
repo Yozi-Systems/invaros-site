@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://invaros.yozi.systems/sitemap.xml
+
+# InvarOS public site — soft launch
+# Distributed AI Governance Infrastructure
+# Contact: info@yozi.systems

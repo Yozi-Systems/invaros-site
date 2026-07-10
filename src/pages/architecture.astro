@@ -1,0 +1,547 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Architecture"
+  description="InvarOS system architecture: native invarosd runtime, enterprise platform layers, server and edge deployment, topology artifacts, evidence pipelines, and air-gapped federation model."
+  canonicalPath="/architecture"
+>
+
+<!-- ── Page Header ──────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="container">
+    <div class="label label-neutral" style="margin-bottom: 16px;">Architecture</div>
+    <h1>System Architecture</h1>
+    <p class="page-lead">
+      Diagram-led documentation of the InvarOS platform: from the native invarosd daemon
+      running on real hardware, through the enterprise orchestration and policy layer,
+      to the air-gapped evidence and federation model.
+    </p>
+  </div>
+</div>
+
+<!-- ── C4 Context — System Context Diagram ──────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">System Context</div>
+      <h2>Where InvarOS sits</h2>
+      <p>
+        InvarOS operates as infrastructure beneath AI agent systems, not as a proxy
+        in front of them. It captures, verifies, and attests — without routing every
+        agent call through a cloud gateway.
+      </p>
+    </div>
+
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+        <title>InvarOS system context diagram</title>
+
+        <!-- AI Agent -->
+        <rect x="20" y="160" width="160" height="80" rx="8" fill="#182030" stroke="#2a3a50" stroke-width="1"/>
+        <text x="100" y="196" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" fill="#e2eaf2" font-weight="600">AI Agent</text>
+        <text x="100" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#7a8fa8">LangChain / MCP /</text>
+        <text x="100" y="228" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#7a8fa8">AutoGPT / Custom</text>
+
+        <!-- Arrow: Agent → InvarOS -->
+        <line x1="180" y1="200" x2="288" y2="200" stroke="#2a3a50" stroke-width="1"/>
+        <polygon points="285,195 295,200 285,205" fill="#2a3a50"/>
+        <text x="238" y="192" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">executes on</text>
+
+        <!-- InvarOS core box -->
+        <rect x="295" y="80" width="310" height="260" rx="10" fill="#0d1a14" stroke="#004830" stroke-width="1.5"/>
+        <text x="450" y="110" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#00c8a0" letter-spacing="1">InvarOS</text>
+
+        <!-- Enterprise box inside InvarOS -->
+        <rect x="315" y="124" width="270" height="90" rx="6" fill="#121820" stroke="#212d3d" stroke-width="1"/>
+        <text x="450" y="148" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Enterprise Platform</text>
+        <text x="450" y="165" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Math Core · Policy · TBoM · K8s</text>
+        <text x="450" y="181" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Attestation · Federation · Trust SDK</text>
+        <text x="450" y="200" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">C++20 / Python · Proprietary core</text>
+
+        <!-- invarosd box inside InvarOS -->
+        <rect x="315" y="228" width="270" height="90" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
+        <text x="450" y="252" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">invarosd</text>
+        <text x="450" y="269" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Native daemon · C ABI plugin host</text>
+        <text x="450" y="285" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · receipts.so · ...</text>
+        <text x="450" y="302" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Dell x86_64 + GL-MT3000 deployed</text>
+
+        <!-- Arrow: InvarOS → Evidence Store -->
+        <line x1="605" y1="200" x2="710" y2="200" stroke="#2a3a50" stroke-width="1"/>
+        <polygon points="707,195 717,200 707,205" fill="#2a3a50"/>
+        <text x="660" y="192" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">emits</text>
+
+        <!-- Evidence Store -->
+        <rect x="717" y="160" width="163" height="80" rx="8" fill="#182030" stroke="#2a3a50" stroke-width="1"/>
+        <text x="798" y="196" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" fill="#e2eaf2" font-weight="600">Evidence Store</text>
+        <text x="798" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#7a8fa8">TBoM · Receipts</text>
+        <text x="798" y="228" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#7a8fa8">CBOM · in-toto</text>
+
+        <!-- Arrow: Evidence → Control Plane (up) -->
+        <line x1="798" y1="160" x2="798" y2="90" stroke="#2a3a50" stroke-width="1" stroke-dasharray="4,3"/>
+        <polygon points="793,93 798,83 803,93" fill="#2a3a50"/>
+        <text x="820" y="128" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">async</text>
+
+        <!-- Control Plane -->
+        <rect x="717" y="20" width="163" height="60" rx="8" fill="#182030" stroke="#2a3a50" stroke-width="1"/>
+        <text x="798" y="47" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" fill="#e2eaf2" font-weight="600">Control Plane</text>
+        <text x="798" y="63" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#7a8fa8">TBoM Explorer</text>
+        <text x="798" y="75" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#e09030">Direction / Roadmap</text>
+
+        <!-- Air-gap label -->
+        <line x1="605" y1="340" x2="880" y2="340" stroke="#4d5f72" stroke-width="0.5" stroke-dasharray="6,4"/>
+        <text x="740" y="358" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#4d5f72">— air-gap boundary — async transport optional —</text>
+
+        <!-- Kubernetes -->
+        <rect x="20" y="300" width="160" height="60" rx="8" fill="#182030" stroke="#2a3a50" stroke-width="1"/>
+        <text x="100" y="327" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" fill="#e2eaf2" font-weight="600">Kubernetes</text>
+        <text x="100" y="344" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#7a8fa8">ValidatingWebhook</text>
+
+        <line x1="180" y1="330" x2="295" y2="310" stroke="#2a3a50" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Policy push -->
+        <rect x="20" y="20" width="160" height="60" rx="8" fill="#182030" stroke="#2a3a50" stroke-width="1"/>
+        <text x="100" y="47" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" fill="#e2eaf2" font-weight="600">Policy Author</text>
+        <text x="100" y="63" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#7a8fa8">CANONICAL_POLICY</text>
+
+        <line x1="180" y1="50" x2="295" y2="100" stroke="#2a3a50" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="240" y="65" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">compiles to ZK</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── Deployment Diagrams ───────────────────────────────────────────── -->
+<section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Deployment Architecture</div>
+      <h2>Server and edge deployments</h2>
+      <p>
+        invarosd has been deployed on two hardware targets with different system configurations.
+        Both produce authentic TBoM 3.0.0 artifacts and cryptographic receipts.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <!-- Dell Server Diagram -->
+      <div>
+        <h3 style="margin-bottom: var(--sp-3); font-size: var(--text-xl);">Dell x86_64 Linux Server</h3>
+        <div class="arch-diagram">
+          <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+            <title>Dell x86_64 deployment architecture</title>
+
+            <!-- Host box -->
+            <rect x="10" y="10" width="380" height="340" rx="8" fill="#0d1117" stroke="#1a2233" stroke-width="1"/>
+            <text x="20" y="30" font-family="'JetBrains Mono', monospace" font-size="9" fill="#4d5f72" letter-spacing="0.5">HOST — Dell x86_64 Linux</text>
+
+            <!-- Agent containers -->
+            <rect x="30" y="44" width="140" height="70" rx="6" fill="#182030" stroke="#212d3d" stroke-width="1"/>
+            <text x="100" y="68" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#e2eaf2" font-weight="600">Container A</text>
+            <text x="100" y="84" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">(e.g. AI agent)</text>
+            <text x="100" y="103" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">veth43d2eca</text>
+
+            <rect x="220" y="44" width="150" height="70" rx="6" fill="#182030" stroke="#212d3d" stroke-width="1"/>
+            <text x="295" y="68" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#e2eaf2" font-weight="600">Container B</text>
+            <text x="295" y="84" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">(e.g. AI agent)</text>
+            <text x="295" y="103" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">vethacb583e</text>
+
+            <!-- veth lines -->
+            <line x1="100" y1="114" x2="100" y2="140" stroke="#2a3a50" stroke-width="1"/>
+            <line x1="295" y1="114" x2="295" y2="140" stroke="#2a3a50" stroke-width="1"/>
+
+            <!-- docker0 bridge -->
+            <rect x="30" y="140" width="340" height="50" rx="6" fill="#0d1a14" stroke="#004830" stroke-width="1.5"/>
+            <text x="200" y="161" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#e2eaf2" font-weight="600">docker0 — container bridge</text>
+            <text x="200" y="178" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">172.17.x.x · node_bridge · MTU 1500</text>
+
+            <!-- invarosd -->
+            <rect x="30" y="210" width="340" height="90" rx="6" fill="#080f0d" stroke="#00c8a0" stroke-width="1"/>
+            <text x="200" y="235" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="700">invarosd</text>
+            <text x="200" y="252" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · receipts.so</text>
+            <text x="200" y="268" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">host: 044eb029… · topo: 93c9dec0…</text>
+            <text x="200" y="284" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#00c8a0">Discovers: wlp3s0 · tailscale0 · enp2s0</text>
+            <text x="200" y="297" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">TBoM 3.0.0 · epoch: 1782690885</text>
+
+            <!-- Wire -->
+            <line x1="200" y1="320" x2="200" y2="345" stroke="#2a3a50" stroke-width="1"/>
+            <polygon points="195,342 200,352 205,342" fill="#2a3a50"/>
+            <text x="200" y="358" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">network · async receipts</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Router Diagram -->
+      <div>
+        <h3 style="margin-bottom: var(--sp-3); font-size: var(--text-xl);">GL-MT3000 OpenWrt Edge Router</h3>
+        <div class="arch-diagram">
+          <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+            <title>GL-MT3000 OpenWrt deployment architecture</title>
+
+            <!-- Host box -->
+            <rect x="10" y="10" width="380" height="340" rx="8" fill="#0d1117" stroke="#1a2233" stroke-width="1"/>
+            <text x="20" y="30" font-family="'JetBrains Mono', monospace" font-size="9" fill="#4d5f72" letter-spacing="0.5">HOST — GL-MT3000 / OpenWrt (mips_24kc)</text>
+
+            <!-- Radio interfaces -->
+            <rect x="30" y="44" width="100" height="60" rx="6" fill="#182030" stroke="#212d3d" stroke-width="1"/>
+            <text x="80" y="67" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#e2eaf2">ra0</text>
+            <text x="80" y="82" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#00c8a0">UP · radio</text>
+            <text x="80" y="97" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">→ br-lan</text>
+
+            <rect x="148" y="44" width="100" height="60" rx="6" fill="#182030" stroke="#212d3d" stroke-width="1"/>
+            <text x="198" y="67" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#e2eaf2">rax0</text>
+            <text x="198" y="82" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#00c8a0">UP · ext</text>
+            <text x="198" y="97" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">→ br-lan</text>
+
+            <rect x="266" y="44" width="100" height="60" rx="6" fill="#182030" stroke="#212d3d" stroke-width="1"/>
+            <text x="316" y="67" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#7a8fa8">eth1</text>
+            <text x="316" y="82" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#4d5f72">DOWN</text>
+            <text x="316" y="97" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">→ br-lan</text>
+
+            <!-- Lines down to bridge -->
+            <line x1="80" y1="104" x2="80" y2="136" stroke="#2a3a50" stroke-width="1"/>
+            <line x1="198" y1="104" x2="198" y2="136" stroke="#2a3a50" stroke-width="1"/>
+            <line x1="316" y1="104" x2="316" y2="136" stroke="#2a3a50" stroke-width="0.5" stroke-dasharray="3,2"/>
+
+            <!-- br-lan bridge -->
+            <rect x="30" y="136" width="340" height="50" rx="6" fill="#0d1a14" stroke="#004830" stroke-width="1.5"/>
+            <text x="200" y="157" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#e2eaf2" font-weight="600">br-lan — LAN bridge</text>
+            <text x="200" y="174" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">192.168.x.1 · node_bridge · VLAN 800</text>
+
+            <!-- invarosd -->
+            <rect x="30" y="206" width="340" height="100" rx="6" fill="#080f0d" stroke="#00c8a0" stroke-width="1"/>
+            <text x="200" y="231" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="700">invarosd</text>
+            <text x="200" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · receipts.so</text>
+            <text x="200" y="264" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">host: ca1d805c… · topo: a92137f8…</text>
+            <text x="200" y="280" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#00c8a0">Discovers: ra0 · rax0 · apcli0 · br-guest</text>
+            <text x="200" y="294" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">TBoM 3.0.0 · epoch: 1782691017</text>
+            <text x="200" y="303" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#7a8fa8">nodes: 14 edges: 3</text>
+
+            <!-- Wire -->
+            <line x1="200" y1="326" x2="200" y2="345" stroke="#2a3a50" stroke-width="1"/>
+            <polygon points="195,342 200,352 205,342" fill="#2a3a50"/>
+            <text x="200" y="358" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">WAN · async receipts</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Evidence Flow ─────────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Evidence Pipeline</div>
+      <h2>From physical node to verifiable receipt</h2>
+      <p>
+        Every topology observation flows through a deterministic pipeline,
+        producing cryptographically linked artifacts at each stage.
+      </p>
+    </div>
+
+    <div class="evidence-flow">
+      <div class="flow-step">
+        <div class="flow-number">01</div>
+        <h4>Topology Discovery</h4>
+        <p>invarosd topology plugin scans host interfaces. Nodes classified as bridge, physical, logical, tunnel, or neighbor. Edges inferred from bridge membership.</p>
+        <div class="flow-output">
+          <code>tbom_v3.0.0 · topology_fingerprint</code>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-number">02</div>
+        <h4>Receipt Generation</h4>
+        <p>Receipts plugin emits HMAC-SHA256 signed evidence per execution event. Each receipt references the host fingerprint and observation epoch.</p>
+        <div class="flow-output">
+          <code>receipt · host_fingerprint</code>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-number">03</div>
+        <h4>Attestation Pipeline</h4>
+        <p>Enterprise platform Continuous Attestation Pipeline generates CycloneDX 1.6 CBOM, in-toto DSSE envelope, and ZK compliance claim from orchestrator results.</p>
+        <div class="flow-output">
+          <code>CBOM · in-toto · ZK claim</code>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-number">04</div>
+        <h4>Federation Recognition</h4>
+        <p>Recognition packets aggregate receipts and topology fingerprints asynchronously. Local/offline — no peer discovery, no consensus protocol. Transport is the operator's responsibility.</p>
+        <div class="flow-output">
+          <code>recognition_packet · chain_fingerprint</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Topology Artifacts ────────────────────────────────────────────── -->
+<section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Authentic Topology Evidence</div>
+      <h2>TBoM 3.0.0 artifacts from live deployments</h2>
+      <p>
+        The following JSON structure represents the schema of topology artifacts produced
+        by invarosd. Node IDs, fingerprints, and epochs are authentic. MACs and final IP
+        octets are masked for publication.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="margin-bottom: var(--sp-2); font-size: var(--text-base);">Dell x86_64 TBoM fragment</h3>
+        <div class="terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots"><span></span><span></span><span></span></div>
+            <span class="terminal-title">dell-topology.json — TBoM 3.0.0</span>
+          </div>
+          <div class="terminal-body">
+<span class="t-key">"tbom_version"</span>: <span class="t-str">"3.0.0"</span>,<br/>
+<span class="t-key">"topology_fingerprint"</span>: <span class="t-str">"93c9dec0c9dea70b<br/>  0fd8392d0a9322d8<br/>  8281e875627e080f…"</span>,<br/>
+<span class="t-key">"subsystem_identity"</span>: &#123;<br/>
+  <span class="t-key">"host_fingerprint"</span>: <span class="t-str">"044eb029…"</span>,<br/>
+  <span class="t-key">"observed_at_epoch"</span>: <span class="t-num">1782690885</span><br/>
+&#125;,<br/>
+<span class="t-key">"graph"</span>: &#123;<br/>
+  <span class="t-key">"nodes"</span>: [<br/>
+    &#123; <span class="t-key">"name"</span>: <span class="t-str">"docker0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_bridge"</span>,<br/>
+       <span class="t-key">"status"</span>: <span class="t-str">"UP"</span>, <span class="t-key">"ip"</span>: <span class="t-str">"172.17.x.x"</span> &#125;,<br/>
+    &#123; <span class="t-key">"name"</span>: <span class="t-str">"veth43d2eca"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_logical"</span> &#125;,<br/>
+    &#123; <span class="t-key">"name"</span>: <span class="t-str">"wlp3s0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_physical"</span> &#125;,<br/>
+    &#123; <span class="t-key">"name"</span>: <span class="t-str">"tailscale0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_tunnel"</span> &#125;<br/>
+  ],<br/>
+  <span class="t-key">"edges"</span>: [<br/>
+    &#123; <span class="t-key">"source"</span>: <span class="t-str">"veth43d2eca"</span>, <span class="t-key">"target"</span>: <span class="t-str">"docker0"</span>,<br/>
+       <span class="t-key">"relation"</span>: <span class="t-str">"bridge_member"</span> &#125;<br/>
+  ]<br/>
+&#125;
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom: var(--sp-2); font-size: var(--text-base);">GL-MT3000 TBoM fragment</h3>
+        <div class="terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots"><span></span><span></span><span></span></div>
+            <span class="terminal-title">router-topology.json — TBoM 3.0.0</span>
+          </div>
+          <div class="terminal-body">
+<span class="t-key">"tbom_version"</span>: <span class="t-str">"3.0.0"</span>,<br/>
+<span class="t-key">"topology_fingerprint"</span>: <span class="t-str">"a92137f8a9d4161c<br/>  d8e4f604cc140ee3<br/>  cdbda4dd0f24d9fc…"</span>,<br/>
+<span class="t-key">"subsystem_identity"</span>: &#123;<br/>
+  <span class="t-key">"host_fingerprint"</span>: <span class="t-str">"ca1d805c…"</span>,<br/>
+  <span class="t-key">"observed_at_epoch"</span>: <span class="t-num">1782691017</span><br/>
+&#125;,<br/>
+<span class="t-key">"graph"</span>: &#123;<br/>
+  <span class="t-key">"nodes"</span>: [<br/>
+    &#123; <span class="t-key">"name"</span>: <span class="t-str">"br-lan"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_bridge"</span>,<br/>
+       <span class="t-key">"status"</span>: <span class="t-str">"UP"</span>, <span class="t-key">"ip"</span>: <span class="t-str">"192.168.x.1"</span> &#125;,<br/>
+    &#123; <span class="t-key">"name"</span>: <span class="t-str">"ra0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_physical"</span> &#125;,<br/>
+    &#123; <span class="t-key">"name"</span>: <span class="t-str">"rax0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_physical"</span> &#125;,<br/>
+    &#123; <span class="t-key">"name"</span>: <span class="t-str">"apcli0"</span>, <span class="t-key">"status"</span>: <span class="t-str">"UP"</span> &#125;<br/>
+  ],<br/>
+  <span class="t-key">"edges"</span>: [<br/>
+    &#123; <span class="t-key">"source"</span>: <span class="t-str">"ra0"</span>, <span class="t-key">"target"</span>: <span class="t-str">"br-lan"</span>,<br/>
+       <span class="t-key">"relation"</span>: <span class="t-str">"bridge_member"</span> &#125;<br/>
+  ]<br/>
+&#125;
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice notice-info" style="margin-top: var(--sp-4);">
+      <p>
+        These fragments are derived from authentic deployment artifacts.
+        Complete TBoM JSON files (with MAC addresses and internal IPs masked)
+        are available on request during pilot and consulting engagements.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Air-Gapped Federation ─────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">Federation Model</div>
+      <h2>Air-gapped, asynchronous federation</h2>
+      <p>
+        InvarOS federation does not require a persistent cloud connection. It uses a
+        three-pillar trust model based on cryptographic fingerprints alone.
+      </p>
+    </div>
+
+    <div class="three-col">
+      <div class="card card-accent">
+        <div class="bento-icon" style="margin-bottom: var(--sp-2);">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h8"/></svg>
+        </div>
+        <div class="label label-accent" style="margin-bottom: 8px;">Pillar 1</div>
+        <h4>Governance (Rule)</h4>
+        <p style="font-size: var(--text-sm);">
+          Canonical policies define boundary conditions. Policy-to-ZK compiler generates
+          deterministic, fingerprinted schemas. Rules are the authority that other pillars
+          reference — they do not change per-tenant.
+        </p>
+      </div>
+      <div class="card">
+        <div class="bento-icon" style="margin-bottom: var(--sp-2);">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="label label-neutral" style="margin-bottom: 8px;">Pillar 2</div>
+        <h4>Commitment (Proof)</h4>
+        <p style="font-size: var(--text-sm);">
+          Tenants generate commitment arcs progressing Intent → Consent → Settlement.
+          Each transition is cryptographically witnessed. Commitment C ABI and Temporal
+          Micro-Chain provide native-layer proof generation.
+        </p>
+      </div>
+      <div class="card">
+        <div class="bento-icon" style="margin-bottom: var(--sp-2);">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v5M9.5 17l-2-5M14.5 17l2-5"/></svg>
+        </div>
+        <div class="label label-neutral" style="margin-bottom: 8px;">Pillar 3</div>
+        <h4>Federation (Recognition)</h4>
+        <p style="font-size: var(--text-sm);">
+          Structural acceptance of commitments across boundaries. No consensus protocol.
+          No WAN broadcast. The FederationRecognitionAdapter processes recognition
+          asynchronously via thread pool, returning futures immediately.
+        </p>
+      </div>
+    </div>
+
+    <div class="notice notice-info" style="margin-top: var(--sp-4);">
+      <p>
+        <strong class="text-accent">Air-gap operation:</strong>
+        Because invarosd generates topology evidence and receipts locally and autonomously,
+        the runtime does not require a persistent connection to any control plane.
+        Evidence batches can be physically transported across air-gaps. The federation model
+        was designed specifically for classified, sovereign, and highly regulated environments
+        where always-on cloud connections are architecturally prohibited.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────────────── -->
+<section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); text-align: center;">
+  <div class="container container-narrow">
+    <h2 style="margin-bottom: 16px;">Ready to plan a deployment?</h2>
+    <p style="margin: 0 auto var(--sp-5);">
+      Architecture assessments, topology extraction engagements, and pilot design
+      are available now. Contact us to discuss your environment.
+    </p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="/contact" class="btn btn-primary">Discuss Architecture</a>
+      <a href="/use-cases" class="btn btn-secondary">View Use Cases</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+.page-header {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--sp-10) 0;
+}
+
+.page-lead {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 68ch;
+  margin-top: var(--sp-3);
+  line-height: 1.7;
+}
+
+.arch-diagram {
+  background: var(--bg-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.arch-diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Evidence flow */
+.evidence-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  gap: 0;
+  align-items: start;
+}
+
+.flow-step {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-3);
+}
+
+.flow-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.flow-step h4 {
+  font-size: var(--text-sm);
+  margin-bottom: 8px;
+}
+
+.flow-step p {
+  font-size: var(--text-xs);
+  margin-bottom: var(--sp-2);
+}
+
+.flow-output {
+  background: var(--bg-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.flow-output code {
+  font-size: 0.7rem;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+}
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--sp-2);
+  color: var(--text-muted);
+  font-size: var(--text-xl);
+  padding-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .evidence-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-arrow {
+    transform: rotate(90deg);
+    padding: 8px 0;
+  }
+}
+</style>

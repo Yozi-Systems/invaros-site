@@ -1,0 +1,476 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Use Cases"
+  description="InvarOS use cases: AI infrastructure assessments, topology extraction, pilot design, regulated and disconnected deployment, Kubernetes governance, MCP hardening, and research collaboration."
+  canonicalPath="/use-cases"
+>
+
+<!-- ── Page Header ──────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="container">
+    <div class="label label-neutral" style="margin-bottom: 16px;">Use Cases</div>
+    <h1>Early engagements<br/>available now.</h1>
+    <p class="page-lead">
+      The following engagements are structured around InvarOS's current, demonstrated
+      capabilities. No fabricated outcomes. No invented customers. Each use case reflects
+      what the platform can deliver in a real enterprise environment today.
+    </p>
+  </div>
+</div>
+
+<!-- ── Framing Notice ───────────────────────────────────────────────── -->
+<section style="padding: var(--sp-5) 0;">
+  <div class="container">
+    <div class="notice notice-info">
+      <p>
+        <strong class="text-accent">Engagement model:</strong>
+        InvarOS is in public soft launch. Software packaging is in progress.
+        All engagements below are available as consulting, pilot design, and
+        architecture assessment services. Reach out directly to begin a conversation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Use Cases Grid ───────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="use-case-grid">
+
+      <!-- 1. AI Infrastructure Assessment -->
+      <div class="use-case-card use-case-primary">
+        <div class="uc-header">
+          <div class="uc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </div>
+          <div class="label label-accent">Available Now</div>
+        </div>
+        <h3>AI Infrastructure & Governance Assessments</h3>
+        <p>
+          Enterprise AI deployments frequently introduce agent systems — LangChain pipelines,
+          MCP-connected tools, AutoGPT-style automation — with limited visibility into the
+          resulting operational topology. InvarOS assessments deploy the invarosd daemon in
+          observe-only mode to produce an authenticated TBoM of the infrastructure your AI
+          systems touch: interfaces, bridges, agent composition, and capability registrations.
+        </p>
+        <div class="uc-deliverables">
+          <h4>Deliverables</h4>
+          <ul>
+            <li>Authenticated TBoM 3.0.0 topology artifact from your environment</li>
+            <li>Interface and bridge map across agent execution hosts</li>
+            <li>Identification of unmanaged agent connections and shadow tool registrations</li>
+            <li>Architecture report with governance gap analysis</li>
+            <li>Recommended policy boundaries for the InvarOS platform</li>
+          </ul>
+        </div>
+        <div class="uc-applicability">
+          <span class="label label-neutral">Regulated enterprise</span>
+          <span class="label label-neutral">Financial services</span>
+          <span class="label label-neutral">Healthcare</span>
+        </div>
+      </div>
+
+      <!-- 2. Topology Extraction -->
+      <div class="use-case-card">
+        <div class="uc-header">
+          <div class="uc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>
+              <path d="M12 8v5M9.5 17l-2-5M14.5 17l2-5"/>
+            </svg>
+          </div>
+          <div class="label label-accent">Available Now</div>
+        </div>
+        <h3>Topology Extraction and Environment Mapping</h3>
+        <p>
+          The first requirement for governing an AI system is understanding what it actually
+          connects to. Topology extraction deploys invarosd to systematically chart the
+          execution environment — host interfaces, container bridges, virtual ethernet peers,
+          and tunnel overlays — producing a machine-readable TBoM artifact.
+        </p>
+        <div class="uc-deliverables">
+          <h4>What gets extracted</h4>
+          <ul>
+            <li>Node inventory: bridge, physical, logical, tunnel, and neighbor nodes</li>
+            <li>Edge map: bridge membership and connection relationships</li>
+            <li>Host fingerprint and topology fingerprint per observation epoch</li>
+            <li>Cryptographic receipt linking the observation to the host</li>
+          </ul>
+        </div>
+        <div class="uc-applicability">
+          <span class="label label-neutral">Any Linux host</span>
+          <span class="label label-neutral">Container environments</span>
+          <span class="label label-neutral">Edge hardware</span>
+        </div>
+      </div>
+
+      <!-- 3. Pilot Design -->
+      <div class="use-case-card">
+        <div class="uc-header">
+          <div class="uc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <div class="label label-accent">Available Now</div>
+        </div>
+        <h3>Pilot Design and Integration Planning</h3>
+        <p>
+          Bridging from initial topology extraction to a governed production deployment
+          requires careful architectural planning. InvarOS pilot design engagements define
+          the deployment footprint, plugin configuration, policy scope, and control plane
+          integration path before a single line of integration code is written.
+        </p>
+        <div class="uc-deliverables">
+          <h4>Pilot design covers</h4>
+          <ul>
+            <li>Target hardware selection (server, edge router, or both)</li>
+            <li>Plugin scope and C ABI configuration</li>
+            <li>Policy definition and ZK schema generation</li>
+            <li>Evidence pipeline and receipt archival design</li>
+            <li>Kubernetes admission controller integration plan</li>
+            <li>Success criteria and governance boundary definition</li>
+          </ul>
+        </div>
+        <div class="uc-applicability">
+          <span class="label label-neutral">Pre-production</span>
+          <span class="label label-neutral">Architecture phase</span>
+        </div>
+      </div>
+
+      <!-- 4. Regulated / Disconnected Deployment Planning -->
+      <div class="use-case-card use-case-primary">
+        <div class="uc-header">
+          <div class="uc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div class="label label-accent">Available Now</div>
+        </div>
+        <h3>Regulated and Disconnected Deployment Planning</h3>
+        <p>
+          Defense agencies, intelligence organisations, critical infrastructure operators,
+          and highly regulated financial institutions face a common constraint: always-on
+          cloud connections are architecturally prohibited. InvarOS's air-gap model
+          was designed explicitly for this requirement.
+        </p>
+        <p style="margin-top: var(--sp-2);">
+          Deployment planning engagements assess existing classified or restricted network
+          architectures, design asynchronous evidence transport paths, and define operating
+          procedures for moving recognition records and CBOM artifacts across the air-gap.
+        </p>
+        <div class="uc-deliverables">
+          <h4>Design targets</h4>
+          <ul>
+            <li>Offline policy compilation and ZK schema distribution</li>
+            <li>Local evidence generation without cloud telemetry</li>
+            <li>Physical transport protocols for recognition records</li>
+            <li>Kubernetes admission controller in disconnected mode</li>
+            <li>Helm chart configuration for isolated cluster deployment</li>
+          </ul>
+        </div>
+        <div class="uc-applicability">
+          <span class="label label-neutral">Defense</span>
+          <span class="label label-neutral">Intelligence</span>
+          <span class="label label-neutral">Critical infrastructure</span>
+        </div>
+      </div>
+
+      <!-- 5. Kubernetes Governance Integration -->
+      <div class="use-case-card">
+        <div class="uc-header">
+          <div class="uc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+              <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+              <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+            </svg>
+          </div>
+          <div class="label label-accent">Available Now</div>
+        </div>
+        <h3>Kubernetes Governance Integration</h3>
+        <p>
+          The InvarOS <code>ValidatingAdmissionWebhook</code> enforces governance boundaries
+          at pod admission time. Integration engagements configure the webhook handler,
+          define SLSA attestation requirements, establish hardware attestation node registries,
+          and set cross-tenant namespace trust contracts.
+        </p>
+        <div class="uc-deliverables">
+          <h4>Integration scope</h4>
+          <ul>
+            <li>Webhook handler deployment and TLS certificate provisioning (cert-manager)</li>
+            <li>SLSA annotation policy definition per namespace</li>
+            <li>Hardware attestation descriptor registry configuration</li>
+            <li>Cross-tenant trust contract enforcement rules</li>
+            <li>Fail-closed posture validation and rollback procedures</li>
+          </ul>
+        </div>
+        <div class="uc-applicability">
+          <span class="label label-neutral">Kubernetes</span>
+          <span class="label label-neutral">Container platforms</span>
+        </div>
+      </div>
+
+      <!-- 6. MCP / Agentic Hardening -->
+      <div class="use-case-card">
+        <div class="uc-header">
+          <div class="uc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="label label-accent">Available Now</div>
+        </div>
+        <h3>MCP and Agentic Architecture Hardening</h3>
+        <p>
+          The Model Context Protocol (MCP) is the primary integration surface for agentic
+          AI systems and a significant attack vector (OWASP MCP Top 10 includes context
+          over-sharing, tool poisoning, and prompt injection). InvarOS hardening engagements
+          map and document the MCP tool surface in your environment, define trust boundaries,
+          and prepare the architecture for future plugin-based protocol monitoring.
+        </p>
+        <div class="uc-deliverables">
+          <h4>Hardening scope</h4>
+          <ul>
+            <li>MCP server and tool inventory across the agentic environment</li>
+            <li>Tool permission boundary documentation</li>
+            <li>Context over-sharing risk assessment</li>
+            <li>LangChain adapter integration using InvarOS commitment toolkits</li>
+            <li>Architectural recommendations for future MCP Gateway plugin deployment</li>
+          </ul>
+        </div>
+        <div class="uc-applicability">
+          <span class="label label-neutral">Agentic AI</span>
+          <span class="label label-neutral">LangChain</span>
+          <span class="label label-neutral">MCP deployments</span>
+        </div>
+      </div>
+
+      <!-- 7. Research Collaboration -->
+      <div class="use-case-card">
+        <div class="uc-header">
+          <div class="uc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h4l3-9 4 18 3-9h4"/>
+            </svg>
+          </div>
+          <div class="label label-accent">Available Now</div>
+        </div>
+        <h3>Research and Academic Collaboration</h3>
+        <p>
+          InvarOS is built upon proprietary mathematical methods for deterministic AI
+          governance, verification, and capability analysis. The public benefit commitment
+          means academic institutions and safety research organisations receive full access
+          to enterprise features for non-commercial research.
+        </p>
+        <p style="margin-top: var(--sp-2);">
+          Research collaboration interests include: mathematical AI safety, formal verification
+          of agent behaviour bounds, cryptographic provenance for AI systems, and
+          privacy-preserving governance under the ZK compliance claim framework.
+        </p>
+        <div class="uc-applicability">
+          <span class="label label-neutral">Academic institutions</span>
+          <span class="label label-neutral">AI safety labs</span>
+          <span class="label label-neutral">Non-commercial research</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Consulting Model ──────────────────────────────────────────────── -->
+<section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">Consulting Structure</div>
+      <h2>How engagements are structured</h2>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="phase-number">Phase 1</div>
+        <h4>Discovery Sweep</h4>
+        <p style="font-size: var(--text-sm);">
+          Deploy invarosd in observe-only mode. Run topology extraction.
+          Map undocumented agent flows and interface structures.
+          Deliver authenticated TBoM artifact.
+        </p>
+      </div>
+      <div class="card">
+        <div class="phase-number">Phase 2</div>
+        <h4>Architecture Audit</h4>
+        <p style="font-size: var(--text-sm);">
+          Evaluate network layout against governance requirements.
+          Identify proxy bypass risks and trust boundary gaps.
+          Construct dynamic TBoM maps and governance scope definition.
+        </p>
+      </div>
+      <div class="card">
+        <div class="phase-number">Phase 3</div>
+        <h4>Deployment Design</h4>
+        <p style="font-size: var(--text-sm);">
+          Author canonical governance policies. Generate ZK verification
+          schemas. Plan runtime and control plane deployment.
+          Licence server and edge runtimes.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────────────── -->
+<section style="text-align: center;">
+  <div class="container container-narrow">
+    <div class="label label-accent" style="margin-bottom: 16px; display: block; text-align: center;">Get started</div>
+    <h2 style="margin-bottom: 16px;">Begin a conversation.</h2>
+    <p style="margin: 0 auto var(--sp-5);">
+      All engagements above are available now. We work directly with founders, CTOs,
+      and security architects to scope and execute the right entry point.
+    </p>
+    <a href="/contact" class="btn btn-primary">Contact InvarOS</a>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+.page-header {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--sp-10) 0;
+}
+
+.page-lead {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 68ch;
+  margin-top: var(--sp-3);
+  line-height: 1.7;
+}
+
+.use-case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+.use-case-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  transition: border-color var(--transition-base);
+}
+
+.use-case-card:hover {
+  border-color: var(--border-mid);
+}
+
+.use-case-primary {
+  border-color: var(--accent-mid);
+  background: linear-gradient(135deg, rgba(0,200,160,0.04) 0%, var(--bg-2) 60%);
+}
+
+.uc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.uc-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-mid);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uc-icon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+
+.use-case-card h3 {
+  font-size: var(--text-xl);
+  line-height: 1.3;
+}
+
+.use-case-card p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: none;
+}
+
+.uc-deliverables {
+  background: var(--bg-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3);
+}
+
+.uc-deliverables h4 {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-2);
+}
+
+.uc-deliverables ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.uc-deliverables li {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.uc-deliverables li::before {
+  content: '·';
+  position: absolute;
+  left: 4px;
+  color: var(--accent);
+}
+
+.uc-applicability {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.phase-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 800px) {
+  .use-case-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
