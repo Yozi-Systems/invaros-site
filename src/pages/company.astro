@@ -169,10 +169,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           regardless of who builds the tooling.
         </p>
         <p style="margin-top: var(--sp-3);">
-          Academic institutions, non-profit AI safety labs, and independent researchers
-          working on non-commercial AI safety problems will have access to full enterprise
-          features, including the policy compiler and mathematical verification platform,
-          at no cost.
+          Eligible academic institutions, non-profit AI safety laboratories, and independent
+          researchers conducting non-commercial AI safety research may receive approved
+          access under the InvarOS Public Benefit License.
         </p>
         <p style="margin-top: var(--sp-3);">
           We do not see open-core and commercial success as contradictory. The mathematical
@@ -184,27 +183,44 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
       <div class="public-benefit-stats">
         <div class="pb-stat">
-          <div class="pb-stat-label">Academic license</div>
+          <div class="pb-stat-label">Academic / Public Benefit</div>
           <div class="pb-stat-value">Free</div>
-          <div class="pb-stat-note">Full enterprise features for non-commercial research</div>
+          <div class="pb-stat-note">Eligible universities, non-profit AI safety laboratories, and independent researchers may receive approved access to enterprise capabilities under non-commercial public-benefit research agreements.</div>
         </div>
         <div class="pb-stat">
-          <div class="pb-stat-label">Community runtime</div>
+          <div class="pb-stat-label">Community Runtime</div>
           <div class="pb-stat-value">Open</div>
-          <div class="pb-stat-note">Core invarosd daemon and topology plugins under public benefit license</div>
+          <div class="pb-stat-note">Open-source invarosd runtime, public schemas, selected topology capabilities, and community plugins.</div>
         </div>
         <div class="pb-stat">
-          <div class="pb-stat-label">Enterprise server</div>
-          <div class="pb-stat-value">~$1,500/yr</div>
-          <div class="pb-stat-note">Per 8-core compute block — infrastructure pricing, not per-seat SaaS</div>
+          <div class="pb-stat-label">Pilot Engagement</div>
+          <div class="pb-stat-value">From $15,000</div>
+          <div class="pb-stat-note">Architecture assessment, deployment planning, topology analysis, governance design, and proof-of-concept implementation.</div>
         </div>
         <div class="pb-stat">
-          <div class="pb-stat-label">Edge appliance</div>
-          <div class="pb-stat-value">~$199/mo</div>
-          <div class="pb-stat-note">Per physical device — hardware-as-a-service model</div>
+          <div class="pb-stat-label">Enterprise Platform</div>
+          <div class="pb-stat-value">From $35,000/yr</div>
+          <div class="pb-stat-note">Annual enterprise platform licensing including governance infrastructure, policy authoring, topology management, enterprise integrations, support, and an initial deployment allowance.</div>
+        </div>
+        <div class="pb-stat">
+          <div class="pb-stat-label">Regulated / Sovereign</div>
+          <div class="pb-stat-value">Custom Licensing</div>
+          <div class="pb-stat-note">Air-gapped deployments, offline licensing, sovereign infrastructure, federation, controlled update mechanisms, and enhanced support.</div>
+        </div>
+        <div class="pb-stat">
+          <div class="pb-stat-label">Edge &amp; OEM</div>
+          <div class="pb-stat-value">Deployment Based</div>
+          <div class="pb-stat-note">Standalone runtime deployments, certified appliances, OEM integration, embedded deployments, and expansion capacity.</div>
         </div>
       </div>
     </div>
+
+    <p class="pricing-footnote">
+      Enterprise licensing combines an annual platform licence with deployment-specific
+      runtime capacity where appropriate. Expansion pricing such as additional edge
+      appliances or additional enterprise compute capacity is determined by deployment
+      requirements.
+    </p>
   </div>
 </section>
 
@@ -388,5 +404,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .pb-stat-note {
   font-size: var(--text-xs);
   color: var(--text-muted);
+}
+
+.pricing-footnote {
+  margin-top: var(--sp-4);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.7;
 }
 </style>
