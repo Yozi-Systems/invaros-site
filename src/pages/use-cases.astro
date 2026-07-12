@@ -99,7 +99,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>Node inventory: bridge, physical, logical, tunnel, and neighbor nodes</li>
             <li>Edge map: bridge membership and connection relationships</li>
             <li>Host fingerprint and topology fingerprint per observation epoch</li>
-            <li>Cryptographic receipt linking the observation to the host</li>
+            <li>Optional ES256-signed evidence receipt via the invarosd receipts plugin</li>
           </ul>
         </div>
         <div class="uc-applicability">
@@ -198,8 +198,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>
           The InvarOS <code>ValidatingAdmissionWebhook</code> enforces governance boundaries
           at pod admission time. Integration engagements configure the webhook handler,
-          define SLSA attestation requirements, establish hardware attestation node registries,
-          and set cross-tenant namespace trust contracts.
+          define SLSA attestation requirements, configure hardware attestation descriptor
+          registries (structural validation, not live TPM/SGX/SEV verification), and set
+          cross-tenant namespace trust contracts.
         </p>
         <div class="uc-deliverables">
           <h4>Integration scope</h4>

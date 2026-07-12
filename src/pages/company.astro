@@ -45,15 +45,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p style="margin-top: var(--sp-3);">
           InvarOS starts from the physical layer. The native invarosd daemon runs directly
           on host network interfaces and system bridges. Topology evidence is gathered at the
-          node level. Cryptographic receipts are generated locally. Air-gapped operation is
-          not a feature — it is an architectural prerequisite.
+          node level. Cryptographic evidence primitives run locally, with no network
+          dependency. Air-gapped operation is not a feature — it is an architectural
+          prerequisite.
         </p>
         <p style="margin-top: var(--sp-3);">
           Mathematical verification is not a marketing claim. InvarOS is built upon
           proprietary mathematical methods for deterministic AI governance, verification,
           and capability analysis. These methods enforce boundary conditions as topological
-          invariants. When the mathematics says a transition is forbidden, that constraint
-          is absolute — not probabilistic, not heuristic, not advisory.
+          invariants. When the mathematics says a transition is forbidden within a declared
+          topology and policy, that constraint is deterministic within the governed model —
+          not probabilistic, not heuristic, not advisory.
         </p>
         <p style="margin-top: var(--sp-3);">
           Per-seat licensing and cloud-dependency are structural mismatches for the problem
@@ -175,7 +177,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
         <p style="margin-top: var(--sp-3);">
           We do not see open-core and commercial success as contradictory. The mathematical
-          solvers, hardware attestation plugins, and enterprise control plane that require
+          solvers, hardware attestation verification, and enterprise control plane that require
           significant ongoing engineering investment are the commercial layer. The schemas,
           protocols, and measurement formats that benefit from wide adoption are the
           open layer.
@@ -238,9 +240,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
     <p style="margin-top: var(--sp-3);">
       Every architectural decision in InvarOS has been tested against the hard constraint
-      of complete network isolation. Topology discovery works offline. Receipt generation
-      works offline. Policy compilation works offline. The air-gapped federation model
-      works offline. The enterprise platform does not phone home.
+      of complete network isolation. Topology discovery works offline. Evidence-signing
+      primitives run offline. Policy compilation works offline. The air-gapped federation
+      model works offline. The enterprise platform does not phone home. End-to-end
+      air-gapped deployment is architecturally supported; a full disconnected-site
+      demonstration is on the roadmap.
     </p>
     <p style="margin-top: var(--sp-3);">
       We believe that AI governance infrastructure for sovereign and public-sector deployments

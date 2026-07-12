@@ -58,13 +58,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <span class="t-key">"topology_fingerprint"</span>: <span class="t-str">"a92137f8a9d4161c..."</span>,<br/>
 <span class="t-key">"nodes_discovered"</span>: <span class="t-num">14</span>,<br/>
 <span class="t-key">"edges_discovered"</span>: <span class="t-num">3</span><br/>
-<span class="t-dim">[2026-07-10T13:30:18Z]</span> <span class="t-green">INFO</span>  receipt generated — <span class="t-accent">tbom_v3.0.0</span><br/>
-<span class="t-dim">[2026-07-10T13:30:18Z]</span> <span class="t-green">INFO</span>  host: <span class="t-cmd">GL-MT3000</span> / OpenWrt (mips_24kc)
+<span class="t-dim">[2026-07-10T13:30:18Z]</span> <span class="t-green">INFO</span>  host: <span class="t-cmd">GL-MT3000</span> / OpenWrt (mediatek mt7981, aarch64)
           </div>
         </div>
         <p class="hero-terminal-caption">
-          Authentic output from invarosd running on a GL-MT3000 OpenWrt edge router.
-          TBoM 3.0.0 artifact emitted. No cloud connection required.
+          Representative execution sequence, consistent with a committed topology artifact
+          captured from a GL-MT3000 OpenWrt edge router. TBoM 3.0.0 artifact emitted by the
+          topology plugin. No cloud connection required.
         </p>
       </div>
     </div>
@@ -128,22 +128,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h3>InvarOS Enterprise</h3>
         <p>
           The mature governance platform. Includes the proprietary mathematical verification
-          core, policy compilation to zero-knowledge schemas, Topology Bill of Materials
+          core, policy compilation to ZK-ready compliance schemas, Topology Bill of Materials
           (TBoM) generation, commitment arcs, evidence pipelines, Kubernetes
           ValidatingAdmissionWebhook enforcement, and asynchronous air-gapped federation.
         </p>
         <div class="layer-stats">
           <div class="layer-stat">
-            <span class="layer-stat-value mono">2,727</span>
-            <span class="layer-stat-label">tests passing</span>
+            <span class="layer-stat-value mono">573/573</span>
+            <span class="layer-stat-label">native Math Core tests passed (July 2026)</span>
           </div>
           <div class="layer-stat">
             <span class="layer-stat-value mono">CycloneDX 1.6</span>
             <span class="layer-stat-label">CBOM generation</span>
           </div>
           <div class="layer-stat">
-            <span class="layer-stat-value mono">in-toto / SLSA</span>
-            <span class="layer-stat-label">signed attestations</span>
+            <span class="layer-stat-value mono">in-toto</span>
+            <span class="layer-stat-label">statement envelopes</span>
           </div>
         </div>
         <a href="/platform" class="btn btn-secondary" style="margin-top: 24px;">Platform Details</a>
@@ -161,8 +161,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>
           The portable native daemon and plugin runtime. Designed to deploy across enterprise,
           server, edge, and micro-edge environments without architectural modification. Loads
-          capabilities dynamically via a C ABI plugin boundary. Produces TBoM artifacts and
-          cryptographic receipts without a cloud connection.
+          capabilities dynamically via a C ABI plugin boundary. Produces TBoM artifacts locally,
+          without a cloud connection, and loads an ES256-based receipts plugin for evidence
+          generation.
         </p>
         <div class="layer-deployments">
           <div class="deployment-badge">
@@ -207,9 +208,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="bento-icon">
           <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <div class="label label-accent" style="margin-bottom: 8px;">Operational</div>
+        <div class="label label-accent" style="margin-bottom: 8px;">Implemented</div>
         <h4>Cryptographic Receipts</h4>
-        <p>HMAC-SHA256 receipts generated per execution event. CycloneDX 1.6 CBOM, in-toto statement envelopes, and ZK compliance claim wrappers produced continuously.</p>
+        <p>Evidence receipts use sha256 fingerprints and ES256/ECDSA signing, with an optional HMAC-authenticated DSSE envelope for in-toto statements. CycloneDX 1.6 CBOM and ZK compliance claim wrappers are produced by the enterprise attestation pipeline. On invarosd, the receipts plugin is loadable and functional but not yet orchestrated into the daemon's automatic request path.</p>
       </div>
 
       <!-- Cell 3: Math Core -->
@@ -229,7 +230,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Operational</div>
         <h4>Native Plugin Architecture</h4>
-        <p>invarosd loads capabilities dynamically at runtime via a strict C ABI isolation boundary. Shared objects (.so files) attach to the daemon without recompilation or service restart. The topology discovery plugin and receipts plugin are operational. This boundary enables proprietary mathematical solvers to be distributed as protected compiled plugins while the host daemon remains separately deployable.</p>
+        <p>invarosd loads capabilities dynamically at runtime via a strict C ABI isolation boundary. Shared objects (.so files) attach to the daemon without recompilation or service restart. The topology discovery plugin is operational; the receipts plugin (ES256 ContractEvent generation/verification) is loadable and functional but not yet orchestrated into the daemon's automatic request path. This boundary enables proprietary mathematical solvers to be distributed as protected compiled plugins while the host daemon remains separately deployable.</p>
       </div>
 
       <!-- Cell 5: K8s -->
@@ -239,7 +240,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Implemented</div>
         <h4>Kubernetes Admission</h4>
-        <p>ValidatingAdmissionWebhook handler with SLSA annotation validation, hardware attestation checks, and cross-tenant namespace trust contract enforcement. Fail-closed posture.</p>
+        <p>ValidatingAdmissionWebhook handler with SLSA annotation validation, attestation descriptor checks (structural, not live TPM/SGX/SEV verification), and cross-tenant namespace trust contract enforcement. Fail-closed posture.</p>
       </div>
 
       <!-- Cell 6: Federation -->
@@ -259,7 +260,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Implemented</div>
         <h4>Policy-to-ZK Compiler</h4>
-        <p>Canonical policy set dynamically compiled to ZK compliance JSON schemas. Policy fingerprints generated deterministically. 95 compiler tests pass. Schema correctness verified.</p>
+        <p>Canonical policy set dynamically compiled to ZK-ready compliance JSON schemas. Policy fingerprints generated deterministically. Schema correctness verified in CI with zero-drift compile gates. "ZK-ready" describes the schema format, not a production zero-knowledge proving system.</p>
       </div>
 
       <!-- Cell 8: Integrations -->
@@ -269,7 +270,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Implemented</div>
         <h4>Integrations</h4>
-        <p>OpenTelemetry exporter, Kubernetes admission controller, LangChain adapter, MCP stdio server, FastMCP HTTP server. Helm chart with rootless security posture.</p>
+        <p>Nine offline evidence adapters (including OpenTelemetry, Kubernetes, and LangChain) map platform events to local spans, manifests, and plan-only summaries — no live credentials or network calls in verified test paths. MCP stdio server, FastMCP HTTP server, and a Helm chart with rootless security posture round out the integration surface.</p>
       </div>
     </div>
   </div>
@@ -282,8 +283,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="label label-accent">Engineering Evidence</div>
       <h2>Real artifacts from real hardware.</h2>
       <p>
-        The following topology evidence was produced by invarosd during live deployment.
-        These are not mock data or synthetic fixtures.
+        The following topology evidence is a committed topology artifact captured by
+        invarosd from real hardware deployments. It is not mock data or a synthetic fixture.
       </p>
     </div>
 
@@ -396,7 +397,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
     <p class="evidence-note">
       MAC addresses and final IP octets have been masked for publication.
-      Node IDs and fingerprints are truncated. Structural composition and interface types are authentic.
+      Node IDs and fingerprints are truncated. Structural composition and interface types are
+      unmodified from the committed topology artifact.
     </p>
   </div>
 </section>

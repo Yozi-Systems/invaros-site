@@ -12,8 +12,8 @@ beneath AI agent systems, using mathematical verification and cryptographic evid
 generation.
 
 InvarOS produces structured governance objects — Topology Bills of Materials, policies,
-receipts, commitments, recognition records, and refusals. These are durable artifacts, not
-transient runtime events.
+receipts, commitments, recognition records, and refusals. These are separate, durable
+artifacts, not fields inside one another, and not transient runtime events.
 
 The platform has two implementation layers:
 
@@ -22,19 +22,24 @@ The platform has two implementation layers:
    continuous attestation, and asynchronous air-gapped federation.
 
 2. invarosd — the portable native daemon and plugin runtime. Deployable across enterprise,
-   server, edge, and micro-edge environments. Demonstrated on Dell x86_64 Linux and
-   GL-MT3000 OpenWrt hardware.
+   server, edge, and micro-edge environments. Compiled and run on Dell x86_64 Linux and
+   GL-MT3000 OpenWrt (MediaTek MT7981, aarch64) hardware.
 
-## What Is Demonstrated and Operational
+## What Is Implemented and Verified
 
 - Dynamic native plugin loading via C ABI boundary (.so files)
 - Topology discovery with TBoM 3.0.0 artifact generation on both hardware targets
 - Host fingerprint and topology fingerprint generation per observation epoch
-- Cryptographic receipt generation
-- Heterogeneous deployment (x86_64 Linux + MIPS OpenWrt)
-- Air-gap autonomous operation (no cloud connection required for runtime operation)
-- Enterprise mathematical verification core (C++20 / Eigen-based proprietary solver)
-- Policy-to-ZK compiler with deterministic policy fingerprints
+- A receipts plugin (ES256 ContractEvent generation/verification) that is loadable and
+  functional but not yet orchestrated into the daemon's automatic request path
+- Heterogeneous deployment (x86_64 Linux + AArch64 OpenWrt on MediaTek MT7981)
+- Core governance paths are offline/local-first; air-gapped deployment is architecturally
+  supported (no cloud connection required for runtime operation; end-to-end air-gapped
+  demonstration is on the roadmap)
+- Enterprise mathematical verification core (C++20 / Eigen-based proprietary solver,
+  573/573 native tests passed in the July 2026 stabilization run)
+- Policy-to-ZK compiler with deterministic policy fingerprints ("ZK-ready" schema format,
+  not a production zero-knowledge proving system)
 - Kubernetes ValidatingAdmissionWebhook with fail-closed posture
 - CycloneDX 1.6 CBOM generation
 - in-toto statement and DSSE envelope generation
@@ -42,9 +47,11 @@ The platform has two implementation layers:
 - Structured refusal record generation (classified governance artifacts)
 - Asynchronous federation recognition (local/offline, no consensus protocol)
 - MCP stdio server and FastMCP HTTP server
-- LangChain adapter (InvarOSToolkit)
-- OpenTelemetry exporter
-- 2,727 tests passing in the enterprise core
+- Nine offline evidence adapters, including a LangChain adapter (InvarOSToolkit) and an
+  OpenTelemetry offline evidence adapter — local/offline governance boundaries, not live
+  production integrations
+- 573/573 native Math Core tests, 12/12 invarosd tests, and 745 integration-package tests
+  (1 skipped) passed in the July 2026 verification pass; see /architecture for scope
 
 ## What Is NOT Currently Claimed
 
@@ -52,28 +59,44 @@ The platform has two implementation layers:
 - No self-service customer portal
 - No hosted SaaS service
 - The native runtime does not currently apply the full mathematical verification core inline
+- The invarosd receipts plugin is not orchestrated by the daemon; no receipt is generated
+  automatically by topology discovery
 - The MCP Gateway Plugin (protocol interception) is a roadmap item, not yet built
 - The Local ZK Policy Evaluator Plugin is a roadmap item
-- Live TPM quote-chain hardware attestation is a roadmap item (structural validation works)
+- The InvarOS Unified Control Plane and Policy Studio are roadmap items; no live
+  control-plane actions or live runtime telemetry are implemented today
+- Live TPM/SGX/SEV hardware attestation is a roadmap item (structural descriptor
+  validation works today)
 - Production multi-tenant database synchronisation is not implemented
 - No decentralised consensus; all federation is local/offline
+- End-to-end air-gapped operation is architecturally supported but has not been
+  demonstrated as a full disconnected-site deployment
+- Integration adapters are offline governance/evidence boundaries; they are not live
+  production integrations with credentialed cloud services
 
 ## TBoM — Scope and Intent
 
 A Topology Bill of Materials is a formal representation of the operational topology of an
 AI system. A TBoM may include: physical and logical infrastructure, execution topology,
 agent and tool composition, capability registrations, governance boundaries, data paths,
-trust relationships, active commitments, recognition records, receipts, and evidence chains.
+and trust relationships. It is a pre-execution structural artifact — it does not execute
+agents, sign, load keys, or contain solver output. Commitments, recognition records,
+receipts, and evidence chains are separate governance artifacts that reference a TBoM's
+fingerprint; they are not fields inside it.
 
-TBoMs are durable governance objects. They persist as verifiable artifacts, can be compared
-across epochs to detect drift, and serve as anchors for downstream evidence.
+Two concrete profiles exist today: the InvarOS Agentic Topology TBoM Profile (enterprise
+platform) and the InvarOS Edge Network Topology TBoM Profile (invarosd; the only profile
+invarosd implements). TBoMs are durable governance objects. They persist as verifiable
+artifacts, can be compared across epochs to detect drift, and serve as anchors for
+downstream evidence.
 
 ## Governance Objects
 
 InvarOS produces the following classes of durable governance object:
-- Topology Bill of Materials (TBoM) — operational topology snapshot with fingerprint
-- Policies — compiled to ZK schemas with deterministic fingerprints
-- Receipts — HMAC-signed per-event evidence records
+- Topology Bill of Materials (TBoM) — operational topology snapshot with sha256 fingerprint
+- Policies — compiled to ZK-ready schemas with deterministic fingerprints
+- Receipts — sha256-fingerprinted, ES256/ECDSA-signed per-event evidence records (with an
+  optional HMAC-authenticated DSSE envelope for in-toto statements)
 - Commitments — Intent → Consent → Settlement lifecycle artifacts
 - Recognition Records — cryptographic acknowledgement of federation compliance
 - Refusals — classified, cryptographically linked records of governance decisions to decline
@@ -117,7 +140,7 @@ Trademark: InvarOS™
 ## Pages
 
 - / — Home: Platform overview, deployment evidence, capability summary
-- /concepts — Concepts: Platform vocabulary and conceptual foundations (11 concepts)
+- /concepts — Concepts: Platform vocabulary and conceptual foundations (12 concepts)
 - /platform — Platform: Enterprise capabilities and invarosd runtime detail
 - /architecture — Architecture: System diagrams, topology evidence, evidence flow
 - /use-cases — Use Cases: Available engagements and consulting model
@@ -129,7 +152,9 @@ Trademark: InvarOS™
 - Status: Public Soft Launch
 - Software Downloads: Not Yet Available
 - Enterprise Platform: Implemented and Tested
-- Native Runtime: Deployed (two hardware targets; enterprise/server/edge/micro-edge capable)
+- Native Runtime: Compiled and run on two hardware targets (enterprise/server/edge/micro-edge capable)
+- invarosd Receipts Orchestration: Not Yet Implemented (plugin is loadable and functional standalone)
 - Packaging: In Progress
-- Cloud Dependency: None Required
-- Air-Gap Capable: Yes
+- Cloud Dependency: None Required for Core Governance Paths
+- Air-Gap Capable: Architecturally Supported (end-to-end demonstration is roadmap)
+- Unified Control Plane: Roadmap

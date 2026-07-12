@@ -21,8 +21,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="page-sublead">
       A recurring theme throughout: InvarOS produces structured governance objects — Topology
       Bills of Materials, policies, receipts, commitments, recognition records, and refusals.
-      These are durable artifacts, not transient runtime events. Each can be inspected,
-      cryptographically verified, and referenced by downstream reasoning.
+      These are separate, durable artifacts, not fields buried inside one another, and not
+      transient runtime events. Each can be inspected, cryptographically verified, and
+      referenced by downstream reasoning — typically by fingerprint, from one artifact to
+      another.
     </p>
   </div>
 </div>
@@ -41,6 +43,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="#asynchronous-air-gapped-federation">Air-Gapped Federation</a>
       <a href="#native-runtime-architecture">Native Runtime Architecture</a>
       <a href="#plugin-based-governance">Plugin-Based Governance</a>
+      <a href="#non-dependency-mapping">Non-Dependency Mapping</a>
       <a href="#unified-control-plane">Unified Control Plane</a>
     </nav>
   </div>
@@ -92,8 +95,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           the operational topology of an AI system — not merely its network configuration.
           A TBoM may span multiple layers of an AI deployment: physical and logical
           infrastructure, execution topology, agent and tool composition, capability
-          registrations, governance boundaries, data paths, trust relationships, active
-          commitments, recognition records, receipts, and evidence chains.
+          registrations, governance boundaries, data paths, and trust relationships. It is a
+          pre-execution structural artifact — it does not execute agents, sign, load keys, or
+          contain solver output. Commitments, recognition records, receipts, and evidence
+          chains are separate governance artifacts that reference a TBoM's fingerprint; they
+          are not fields inside it.
         </p>
         <p>
           The scope of a TBoM is determined by the deployment context. At minimum, the TBoM
@@ -131,27 +137,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
       <div class="concept-body">
         <p>
-          A Proof of Excluded Functionality is a cryptographic or mathematical statement that
-          demonstrates the absence of a capability in a running system. It is the inverse of
-          a capability claim. Where a capability claim says "this agent can do X," a Proof of
-          Excluded Functionality says "this agent provably cannot do Y, and here is the
-          structural evidence."
+          A Proof of Excluded Functionality is evidence that a declared operating envelope
+          excluded a capability or pathway before execution was attempted. It is the inverse
+          of a capability claim. Where a capability claim says "this agent can do X," a Proof
+          of Excluded Functionality says "this operation fell outside the agent's declared and
+          governed envelope, and here is the structural evidence."
         </p>
         <p>
           Conventional software verification focuses on what code does. Proof of Excluded
-          Functionality addresses what code cannot do. In AI governance, this matters because
-          the safety-critical property is often a negative: the agent must not be able to
-          exfiltrate data over unauthorised channels, initiate unapproved network connections,
-          or invoke capabilities that were not present at policy compilation time.
+          Functionality addresses what a governed system did not permit. In AI governance,
+          this matters because the safety-critical property is often a negative: the agent
+          must not be able to exfiltrate data over unauthorised channels, initiate unapproved
+          network connections, or invoke capabilities that were not present at policy
+          compilation time.
         </p>
         <p>
-          InvarOS constructs Proofs of Excluded Functionality through the combination of
-          topology observation and policy verification. If a governance policy states that a
-          particular network path must not exist, the TBoM from invarosd provides evidence
-          that the path is or is not present. If the mathematical verification layer certifies
-          a set of permitted state transitions, that certification is an implicit proof that
-          all other transitions are excluded. The TBoM and the policy fingerprint together
-          constitute a structured, verifiable claim about what the system cannot do.
+          InvarOS constructs a Proof of Excluded Functionality from the combination of four
+          things: topological exclusion (undeclared edges and endpoints are non-discoverable
+          and refused pre-execution), capability exclusion (a bounded capability registry),
+          policy exclusion (canonical policy forbids the pathway), and evidence (a refusal
+          receipt carrying a refusal code and layer). This is <strong>not</strong> a universal
+          mathematical impossibility proof — it holds within the governed execution paths, the
+          declared topology, and the stated capability and policy assumptions. Within an
+          InvarOS-governed topology, undeclared capabilities and pathways can be excluded
+          before execution and recorded as structured refusals; InvarOS can produce evidence
+          that a given operation was outside the agent's declared and governed operating
+          envelope.
         </p>
       </div>
     </article>
@@ -267,11 +278,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           Cryptographic evidence is a claim about system state that can be independently
           verified without trusting the party who produced it. InvarOS generates cryptographic
           evidence at each stage of the governance pipeline. Each stage produces a distinct
-          governance object: topology observation produces a fingerprinted TBoM; execution
-          events produce HMAC-signed receipts; the attestation pipeline produces CycloneDX
-          CBOM records and in-toto statement envelopes; policy compilation produces
-          deterministic policy fingerprints; governance decisions produce classified refusal
-          records or signed recognition packets.
+          governance object: topology observation produces a sha256-fingerprinted TBoM;
+          execution events produce receipts fingerprinted with sha256 and signed with
+          ES256/ECDSA, with an optional HMAC-authenticated DSSE envelope for in-toto
+          statements; the attestation pipeline produces CycloneDX CBOM records and in-toto
+          statement envelopes; policy compilation produces deterministic policy fingerprints;
+          governance decisions produce classified refusal records or recognition packets.
         </p>
         <p>
           The value of cryptographic evidence over assertion or logging is auditability under
@@ -388,34 +400,70 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </article>
 
-    <!-- 11: Unified Control Plane -->
-    <article class="concept" id="unified-control-plane">
+    <!-- 11: Non-Dependency Mapping -->
+    <article class="concept" id="non-dependency-mapping">
       <div class="concept-header">
         <div class="concept-num mono">11</div>
-        <h2>Unified Control Plane</h2>
+        <h2>InvarOS Non-Dependency Mapping</h2>
       </div>
       <div class="concept-body">
         <p>
-          A Unified Control Plane is the single point of policy authority, evidence
-          aggregation, and governance verification for an InvarOS deployment — regardless of
-          how many physical nodes, hardware targets, or deployment environments it spans.
-          There is no requirement for direct connectivity between the control plane and every
-          governed node. Each node produces governance objects locally; the control plane
-          processes them when they arrive.
+          InvarOS, a Yozi Systems platform, treats deliberate absence as a governance fact in
+          its own right. Most systems document what they connect to; almost none formally
+          document what they were built <em>not</em> to depend on. InvarOS Non-Dependency
+          Mapping is the practice of declaring the absence of a dependency, path, import,
+          service, tool, or external requirement as a first-class, verifiable governance
+          object — not merely the lack of documentation about it.
         </p>
         <p>
-          The control plane holds the canonical policy — the single source of truth for
-          permitted behaviour across the deployment. When policy changes, the change is
-          compiled to ZK schemas and policy fingerprints that flow to governed nodes as
-          plugin updates. When evidence arrives from governed nodes, it is evaluated against
-          the current policy to determine recognition status.
+          The mapping is grounded in structural, declared facts rather than runtime
+          inference: an absent edge in a TBoM is a declared non-connection, not just a gap in
+          the graph. The metadata firewall's import restrictions are declared non-dependencies
+          (governance code that may not import math internals, the native core, or an MCP
+          SDK). Offline integration adapters declare zero live vendor-SDK, credential, or
+          network dependence in their verified paths. The governance core itself declares zero
+          required runtime dependencies, and Level 2 sparse validation is declared free of
+          numpy/scipy by design.
         </p>
         <p>
-          A Unified Control Plane ensures that governance boundaries are set once,
-          consistently, without per-node divergence. In deployments spanning diverse
-          hardware — enterprise servers, edge routers, micro-edge devices — policy
-          consistency does not emerge automatically. The control plane is the mechanism
-          that maintains it across heterogeneous infrastructure.
+          This is a declarative, pre-execution mapping of boundaries the system was built to
+          respect — not a runtime intrusion-detection system, and not a claim that every
+          possible undeclared dependency has been exhaustively ruled out at runtime. Its value
+          is the same as the rest of the TBoM family: it turns an architectural intention
+          ("this component must never reach the network," "this boundary must never import
+          that module") into a structural fact that can be inspected and referenced, rather
+          than a claim that has to be taken on trust.
+        </p>
+      </div>
+    </article>
+
+    <!-- 12: Unified Control Plane -->
+    <article class="concept" id="unified-control-plane">
+      <div class="concept-header">
+        <div class="concept-num mono">12</div>
+        <h2>InvarOS Unified Control Plane <span class="concept-roadmap-tag">Roadmap</span></h2>
+      </div>
+      <div class="concept-body">
+        <p>
+          The InvarOS Unified Control Plane is the intended single point of policy authority,
+          evidence aggregation, and governance verification for an InvarOS deployment —
+          regardless of how many physical nodes, hardware targets, or deployment environments
+          it spans. This is a <strong>direction, not a shipped capability</strong>: no live
+          control-plane actions or live runtime telemetry are implemented today. It currently
+          exists as a concept referenced in the enterprise shell navigation, in this concepts
+          page, and in invarosd R&amp;D planning.
+        </p>
+        <p>
+          The design intent is that each node produces governance objects locally, with no
+          requirement for direct, persistent connectivity between the control plane and every
+          governed node — the control plane would process governance objects as they arrive,
+          evaluating evidence against the canonical policy to determine recognition status.
+        </p>
+        <p>
+          Until the Unified Control Plane ships, policy consistency across heterogeneous
+          infrastructure — enterprise servers, edge routers, micro-edge devices — is
+          maintained by operating each node against the same canonical policy, not by a live
+          aggregating control plane.
         </p>
       </div>
     </article>
@@ -429,7 +477,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="label label-accent" style="margin-bottom: 16px; display: block; text-align: center;">Next Step</div>
     <h2 style="margin-bottom: 16px;">See the platform that implements these concepts.</h2>
     <p style="margin: 0 auto var(--sp-5);">
-      The Architecture page shows the system layers, deployment diagrams, and authentic
+      The Architecture page shows the system layers, deployment diagrams, and captured
       topology evidence produced by invarosd on real hardware.
     </p>
     <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
@@ -531,6 +579,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   font-size: var(--text-3xl);
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.concept-roadmap-tag {
+  display: inline-block;
+  vertical-align: middle;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--warn);
+  background: var(--warn-dim);
+  border: 1px solid rgba(224, 144, 48, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 3px 9px;
+  margin-left: 12px;
 }
 
 .concept-body {

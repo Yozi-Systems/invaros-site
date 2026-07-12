@@ -322,6 +322,24 @@ hr {
   opacity: 0.7;
 }
 
+.status-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--warn);
+}
+
+.status-warn::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--warn);
+}
+
 /* ── Section header ───────────────────────────────────────────────────── */
 .section-header {
   margin-bottom: var(--sp-8);

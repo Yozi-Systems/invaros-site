@@ -119,8 +119,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="label label-accent">Deployment Architecture</div>
       <h2>Server and edge deployments</h2>
       <p>
-        invarosd has been deployed on two hardware targets with different system configurations.
-        Both produce authentic TBoM 3.0.0 artifacts and cryptographic receipts.
+        invarosd has been compiled and run on two hardware targets with different system
+        configurations. Both produce TBoM 3.0.0 topology artifacts from captured deployments;
+        a separately loadable receipts plugin generates ES256-signed evidence but is not yet
+        orchestrated into the daemon's automatic request path.
       </p>
     </div>
 
@@ -181,7 +183,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
             <!-- Host box -->
             <rect x="10" y="10" width="380" height="340" rx="8" fill="#0d1117" stroke="#1a2233" stroke-width="1"/>
-            <text x="20" y="30" font-family="'JetBrains Mono', monospace" font-size="9" fill="#4d5f72" letter-spacing="0.5">HOST — GL-MT3000 / OpenWrt (mips_24kc)</text>
+            <text x="20" y="30" font-family="'JetBrains Mono', monospace" font-size="9" fill="#4d5f72" letter-spacing="0.5">HOST — GL-MT3000 / OpenWrt (MediaTek MT7981, aarch64)</text>
 
             <!-- Radio interfaces -->
             <rect x="30" y="44" width="100" height="60" rx="6" fill="#182030" stroke="#212d3d" stroke-width="1"/>
@@ -236,8 +238,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="label label-accent">Evidence Pipeline</div>
       <h2>From physical node to verifiable receipt</h2>
       <p>
-        Every topology observation flows through a deterministic pipeline,
-        producing cryptographically linked artifacts at each stage.
+        Topology observation and evidence generation are each deterministic, but today they
+        are separate, independently-invoked stages — not a single chained pipeline.
       </p>
     </div>
 
@@ -245,18 +247,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="flow-step">
         <div class="flow-number">01</div>
         <h4>Topology Discovery</h4>
-        <p>invarosd topology plugin scans host interfaces. Nodes classified as bridge, physical, logical, tunnel, or neighbor. Edges inferred from bridge membership.</p>
+        <p>invarosd topology plugin scans host interfaces via netlink. Nodes classified as bridge, physical, logical, tunnel, or neighbor. Edges inferred from bridge membership.</p>
         <div class="flow-output">
-          <code>tbom_v3.0.0 · topology_fingerprint</code>
+          <code>topology_tbom.v1 · topology_fingerprint</code>
         </div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
         <div class="flow-number">02</div>
-        <h4>Receipt Generation</h4>
-        <p>Receipts plugin emits HMAC-SHA256 signed evidence per execution event. Each receipt references the host fingerprint and observation epoch.</p>
+        <h4>Receipt Generation (standalone)</h4>
+        <p>The receipts plugin generates and verifies ES256 (ECDSA P-256 + SHA-256) signed ContractEvent evidence. It is loadable today but not yet orchestrated by the daemon into an automatic per-observation flow.</p>
         <div class="flow-output">
-          <code>receipt · host_fingerprint</code>
+          <code>ContractEvent · ES256</code>
         </div>
       </div>
       <div class="flow-arrow">→</div>
@@ -285,12 +287,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
   <div class="container">
     <div class="section-header">
-      <div class="label label-accent">Authentic Topology Evidence</div>
-      <h2>TBoM 3.0.0 artifacts from live deployments</h2>
+      <div class="label label-accent">Captured Topology Evidence</div>
+      <h2>TBoM 3.0.0 artifacts from captured deployments</h2>
       <p>
-        The following JSON structure represents the schema of topology artifacts produced
-        by invarosd. Node IDs, fingerprints, and epochs are authentic. MACs and final IP
-        octets are masked for publication.
+        The following JSON structure is a committed topology artifact captured by invarosd
+        from real hardware — not a synthetic fixture. Node IDs, fingerprints, and epochs are
+        unmodified from the capture. MACs and final IP octets are masked for publication.
       </p>
     </div>
 
@@ -360,9 +362,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <div class="notice notice-info" style="margin-top: var(--sp-4);">
       <p>
-        These fragments are derived from authentic deployment artifacts.
-        Complete TBoM JSON files (with MAC addresses and internal IPs masked)
-        are available on request during pilot and consulting engagements.
+        These fragments are derived from committed topology artifacts captured on the
+        described hardware. Complete TBoM JSON files (with MAC addresses and internal IPs
+        masked) are available on request during pilot and consulting engagements.
       </p>
     </div>
   </div>
@@ -422,11 +424,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="notice notice-info" style="margin-top: var(--sp-4);">
       <p>
         <strong class="text-accent">Air-gap operation:</strong>
-        Because invarosd generates topology evidence and receipts locally and autonomously,
-        the runtime does not require a persistent connection to any control plane.
-        Evidence batches can be physically transported across air-gaps. The federation model
-        was designed specifically for classified, sovereign, and highly regulated environments
-        where always-on cloud connections are architecturally prohibited.
+        Because invarosd generates topology evidence locally, and its evidence-signing
+        primitives run without any network dependency, the runtime does not require a
+        persistent connection to any control plane. Evidence batches can be physically
+        transported across air-gaps. Core governance paths are offline/local-first by
+        design; the federation model targets classified, sovereign, and highly regulated
+        environments where always-on cloud connections are architecturally prohibited.
+        End-to-end air-gapped operation is architecturally supported — a full disconnected
+        deployment demonstration is on the roadmap.
       </p>
     </div>
   </div>
