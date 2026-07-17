@@ -120,9 +120,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2>Server and edge deployments</h2>
       <p>
         invarosd has been compiled and run on two hardware targets with different system
-        configurations. Both produce TBoM 3.0.0 topology artifacts from captured deployments;
-        a separately loadable receipts plugin generates ES256-signed evidence but is not yet
-        orchestrated into the daemon's automatic request path.
+        configurations. The GL-MT3000 has since been qualified emitting Edge Network Topology
+        Profile 4.0.0 (Internal Full and Public Minimal projections, shown below); the earlier
+        deployment captures in the diagrams below are the frozen legacy Profile 3.0.0 of the
+        <a href="/tbom">open TBoM standard</a>. A separately loadable receipts plugin generates
+        ES256-signed evidence but is not yet orchestrated into the daemon's automatic request path.
       </p>
     </div>
 
@@ -164,7 +166,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <text x="200" y="252" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · receipts.so</text>
             <text x="200" y="268" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">host: 044eb029… · topo: 93c9dec0…</text>
             <text x="200" y="284" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#00c8a0">Discovers: wlp3s0 · tailscale0 · enp2s0</text>
-            <text x="200" y="297" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">TBoM 3.0.0 · epoch: 1782690885</text>
+            <text x="200" y="297" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">edge_network_topology 3.0.0 (legacy)</text>
 
             <!-- Wire -->
             <line x1="200" y1="320" x2="200" y2="345" stroke="#2a3a50" stroke-width="1"/>
@@ -217,7 +219,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <text x="200" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · receipts.so</text>
             <text x="200" y="264" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">host: ca1d805c… · topo: a92137f8…</text>
             <text x="200" y="280" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#00c8a0">Discovers: ra0 · rax0 · apcli0 · br-guest</text>
-            <text x="200" y="294" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">TBoM 3.0.0 · epoch: 1782691017</text>
+            <text x="200" y="294" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">edge_network_topology 3.0.0 (legacy)</text>
             <text x="200" y="303" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#7a8fa8">nodes: 14 edges: 3</text>
 
             <!-- Wire -->
@@ -288,72 +290,102 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="container">
     <div class="section-header">
       <div class="label label-accent">Captured Topology Evidence</div>
-      <h2>TBoM 3.0.0 artifacts from captured deployments</h2>
+      <h2>Real Profile 4.0.0 artifacts — two disclosure projections</h2>
       <p>
-        The following JSON structure is a committed topology artifact captured by invarosd
-        from real hardware — not a synthetic fixture. Node IDs, fingerprints, and epochs are
-        unmodified from the capture. MACs and final IP octets are masked for publication.
+        These are excerpts from validated, live Edge Network Topology Profile 4.0.0 TBoM
+        artifacts captured by invarosd during Profile 4 qualification on the GL-MT3000 edge
+        router (evidence set <span class="mono">profile4-20260714</span>). Profile 4 emits the
+        same observation as two projections: an <strong>Internal Full</strong> artifact that
+        stays inside the deployment, and a <strong>Public Minimal</strong> artifact that is
+        selectively disclosed and independently verifiable. This is the current profile of the
+        <a href="/tbom">open TBoM standard</a>.
       </p>
+    </div>
+
+    <div class="disclosure-legend">
+      <div class="disclosure-item disclosure-internal">
+        <div class="disclosure-tag">Internal Full · local</div>
+        <p>The complete observed topology — interface kinds, addresses, neighbours, and routes. Detailed, and kept inside the deployment boundary.</p>
+      </div>
+      <div class="disclosure-item disclosure-public">
+        <div class="disclosure-tag">Public Minimal · selectively disclosed</div>
+        <p>Only hashed interface subject IDs and dataset counts cross the boundary — enough to independently verify the observation, not enough to expose the network.</p>
+      </div>
     </div>
 
     <div class="two-col">
       <div>
-        <h3 style="margin-bottom: var(--sp-2); font-size: var(--text-base);">Dell x86_64 TBoM fragment</h3>
+        <h3 style="margin-bottom: var(--sp-2); font-size: var(--text-base);">Internal Full projection</h3>
         <div class="terminal">
           <div class="terminal-header">
             <div class="terminal-dots"><span></span><span></span><span></span></div>
-            <span class="terminal-title">dell-topology.json — TBoM 3.0.0</span>
+            <span class="terminal-title">edge-network-topology-v4-internal-full.json</span>
           </div>
           <div class="terminal-body">
-<span class="t-key">"tbom_version"</span>: <span class="t-str">"3.0.0"</span>,<br/>
-<span class="t-key">"topology_fingerprint"</span>: <span class="t-str">"93c9dec0c9dea70b<br/>  0fd8392d0a9322d8<br/>  8281e875627e080f…"</span>,<br/>
-<span class="t-key">"subsystem_identity"</span>: &#123;<br/>
-  <span class="t-key">"host_fingerprint"</span>: <span class="t-str">"044eb029…"</span>,<br/>
-  <span class="t-key">"observed_at_epoch"</span>: <span class="t-num">1782690885</span><br/>
-&#125;,<br/>
-<span class="t-key">"graph"</span>: &#123;<br/>
-  <span class="t-key">"nodes"</span>: [<br/>
-    &#123; <span class="t-key">"name"</span>: <span class="t-str">"docker0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_bridge"</span>,<br/>
-       <span class="t-key">"status"</span>: <span class="t-str">"UP"</span>, <span class="t-key">"ip"</span>: <span class="t-str">"172.17.x.x"</span> &#125;,<br/>
-    &#123; <span class="t-key">"name"</span>: <span class="t-str">"veth43d2eca"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_logical"</span> &#125;,<br/>
-    &#123; <span class="t-key">"name"</span>: <span class="t-str">"wlp3s0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_physical"</span> &#125;,<br/>
-    &#123; <span class="t-key">"name"</span>: <span class="t-str">"tailscale0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_tunnel"</span> &#125;<br/>
-  ],<br/>
-  <span class="t-key">"edges"</span>: [<br/>
-    &#123; <span class="t-key">"source"</span>: <span class="t-str">"veth43d2eca"</span>, <span class="t-key">"target"</span>: <span class="t-str">"docker0"</span>,<br/>
-       <span class="t-key">"relation"</span>: <span class="t-str">"bridge_member"</span> &#125;<br/>
+<span class="t-key">"profile_id"</span>: <span class="t-str">"invaros.tbom.profile.edge_network_topology"</span>,<br/>
+<span class="t-key">"profile_version"</span>: <span class="t-str">"4.0.0"</span>,<br/>
+<span class="t-key">"intent_status"</span>: <span class="t-str">"absent"</span>,<br/>
+<span class="t-key">"observation"</span>: &#123;<br/>
+  <span class="t-key">"disclosure_profile_id"</span>: <span class="t-str">"…/disclosure-profiles/1/internal-full"</span>,<br/>
+  <span class="t-key">"interfaces"</span>: [<br/>
+    &#123; <span class="t-key">"interface_name_observed"</span>: &#123; <span class="t-key">"value"</span>: <span class="t-str">"br-guest"</span> &#125;,<br/>
+      <span class="t-key">"interface_kind_observed"</span>: <span class="t-str">"bridge"</span>,<br/>
+      <span class="t-key">"kind_state"</span>: &#123; <span class="t-key">"kind"</span>: <span class="t-str">"bridge"</span>, <span class="t-key">"stp_state"</span>: <span class="t-num">0</span>, <span class="t-key">"vlan_filtering"</span>: <span class="t-num">false</span> &#125;,<br/>
+      <span class="t-key">"mtu"</span>: <span class="t-num">1500</span>, <span class="t-key">"carrier"</span>: <span class="t-num">false</span>, <span class="t-key">"link_status"</span>: <span class="t-str">"down"</span>,<br/>
+      <span class="t-key">"current_link_address"</span>: &#123; <span class="t-key">"value"</span>: <span class="t-dim">"‹redacted-mac›"</span> &#125;,<br/>
+      <span class="t-key">"addresses"</span>: [ &#123; <span class="t-key">"family"</span>: <span class="t-num">4</span>, <span class="t-key">"prefix_length"</span>: <span class="t-num">24</span>,<br/>
+        <span class="t-key">"address"</span>: &#123; <span class="t-key">"value"</span>: <span class="t-dim">"‹redacted-ipv4›"</span> &#125; &#125; ],<br/>
+      <span class="t-key">"observation_subject_id"</span>: <span class="t-str">"sha256:52092b35…e23bfeb8"</span> &#125;,<br/>
+    &#123; <span class="t-key">"interface_name_observed"</span>: &#123; <span class="t-key">"value"</span>: <span class="t-str">"ra0"</span> &#125;,<br/>
+      <span class="t-key">"link_status"</span>: <span class="t-str">"up"</span>, <span class="t-key">"mtu"</span>: <span class="t-num">1500</span>,<br/>
+      <span class="t-key">"master_observed"</span>: <span class="t-str">"sha256:c0d12711…61a26e84"</span>,<br/>
+      <span class="t-key">"observation_subject_id"</span>: <span class="t-str">"sha256:51b455ec…8c134c705"</span> &#125;<br/>
+    <span class="t-dim">// … 11 interfaces · 87 neighbours · 45 routes (addresses redacted)</span><br/>
   ]<br/>
+&#125;,<br/>
+<span class="t-key">"fingerprints"</span>: &#123;<br/>
+  <span class="t-key">"observation"</span>: &#123; <span class="t-key">"availability"</span>: <span class="t-str">"available"</span>,<br/>
+    <span class="t-key">"value"</span>: <span class="t-accent">"sha256:aeed97dd…186e2e72"</span> &#125;,<br/>
+  <span class="t-key">"topology"</span>: &#123; <span class="t-key">"availability"</span>: <span class="t-str">"unavailable"</span>,<br/>
+    <span class="t-key">"reason_codes"</span>: [<span class="t-str">"…/declared_intent_absent"</span>], <span class="t-key">"value"</span>: <span class="t-num">null</span> &#125;<br/>
 &#125;
           </div>
         </div>
       </div>
 
       <div>
-        <h3 style="margin-bottom: var(--sp-2); font-size: var(--text-base);">GL-MT3000 TBoM fragment</h3>
+        <h3 style="margin-bottom: var(--sp-2); font-size: var(--text-base);">Public Minimal projection</h3>
         <div class="terminal">
           <div class="terminal-header">
             <div class="terminal-dots"><span></span><span></span><span></span></div>
-            <span class="terminal-title">router-topology.json — TBoM 3.0.0</span>
+            <span class="terminal-title">edge-network-topology-v4-public-minimal.json</span>
           </div>
           <div class="terminal-body">
-<span class="t-key">"tbom_version"</span>: <span class="t-str">"3.0.0"</span>,<br/>
-<span class="t-key">"topology_fingerprint"</span>: <span class="t-str">"a92137f8a9d4161c<br/>  d8e4f604cc140ee3<br/>  cdbda4dd0f24d9fc…"</span>,<br/>
-<span class="t-key">"subsystem_identity"</span>: &#123;<br/>
-  <span class="t-key">"host_fingerprint"</span>: <span class="t-str">"ca1d805c…"</span>,<br/>
-  <span class="t-key">"observed_at_epoch"</span>: <span class="t-num">1782691017</span><br/>
-&#125;,<br/>
-<span class="t-key">"graph"</span>: &#123;<br/>
-  <span class="t-key">"nodes"</span>: [<br/>
-    &#123; <span class="t-key">"name"</span>: <span class="t-str">"br-lan"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_bridge"</span>,<br/>
-       <span class="t-key">"status"</span>: <span class="t-str">"UP"</span>, <span class="t-key">"ip"</span>: <span class="t-str">"192.168.x.1"</span> &#125;,<br/>
-    &#123; <span class="t-key">"name"</span>: <span class="t-str">"ra0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_physical"</span> &#125;,<br/>
-    &#123; <span class="t-key">"name"</span>: <span class="t-str">"rax0"</span>, <span class="t-key">"type"</span>: <span class="t-str">"node_physical"</span> &#125;,<br/>
-    &#123; <span class="t-key">"name"</span>: <span class="t-str">"apcli0"</span>, <span class="t-key">"status"</span>: <span class="t-str">"UP"</span> &#125;<br/>
+<span class="t-key">"profile_id"</span>: <span class="t-str">"invaros.tbom.profile.edge_network_topology"</span>,<br/>
+<span class="t-key">"profile_version"</span>: <span class="t-str">"4.0.0"</span>,<br/>
+<span class="t-key">"intent_status"</span>: <span class="t-str">"absent"</span>,<br/>
+<span class="t-key">"observation"</span>: &#123;<br/>
+  <span class="t-key">"disclosure_profile_id"</span>: <span class="t-str">"…/disclosure-profiles/1/public-minimal"</span>,<br/>
+  <span class="t-key">"datasets"</span>: [<br/>
+    &#123; <span class="t-key">"dataset"</span>: <span class="t-str">"addresses"</span>, <span class="t-key">"records_emitted"</span>: <span class="t-num">12</span> &#125;,<br/>
+    &#123; <span class="t-key">"dataset"</span>: <span class="t-str">"links"</span>, <span class="t-key">"records_emitted"</span>: <span class="t-num">11</span> &#125;,<br/>
+    &#123; <span class="t-key">"dataset"</span>: <span class="t-str">"neighbors"</span>, <span class="t-key">"records_emitted"</span>: <span class="t-num">87</span> &#125;,<br/>
+    &#123; <span class="t-key">"dataset"</span>: <span class="t-str">"routes"</span>, <span class="t-key">"records_emitted"</span>: <span class="t-num">45</span> &#125;<br/>
   ],<br/>
-  <span class="t-key">"edges"</span>: [<br/>
-    &#123; <span class="t-key">"source"</span>: <span class="t-str">"ra0"</span>, <span class="t-key">"target"</span>: <span class="t-str">"br-lan"</span>,<br/>
-       <span class="t-key">"relation"</span>: <span class="t-str">"bridge_member"</span> &#125;<br/>
-  ]<br/>
+  <span class="t-key">"interfaces"</span>: [<br/>
+    &#123; <span class="t-key">"namespace_key"</span>: <span class="t-str">"root"</span>,<br/>
+      <span class="t-key">"observation_subject_id"</span>: <span class="t-str">"sha256:0098f030…dea66aa1"</span> &#125;,<br/>
+    &#123; <span class="t-key">"namespace_key"</span>: <span class="t-str">"root"</span>,<br/>
+      <span class="t-key">"observation_subject_id"</span>: <span class="t-str">"sha256:1d66d2c9…bbbcf142"</span> &#125;<br/>
+    <span class="t-dim">// … 11 interfaces; neighbours &amp; routes disclosed as counts only</span><br/>
+  ],<br/>
+  <span class="t-key">"neighbors"</span>: [], <span class="t-key">"routes"</span>: []<br/>
+&#125;,<br/>
+<span class="t-key">"fingerprints"</span>: &#123;<br/>
+  <span class="t-key">"observation"</span>: &#123; <span class="t-key">"availability"</span>: <span class="t-str">"available"</span>,<br/>
+    <span class="t-key">"value"</span>: <span class="t-accent">"sha256:755e42c0…ac5861e7"</span> &#125;,<br/>
+  <span class="t-key">"topology"</span>: &#123; <span class="t-key">"availability"</span>: <span class="t-str">"unavailable"</span>,<br/>
+    <span class="t-key">"reason_codes"</span>: [<span class="t-str">"…/declared_intent_absent"</span>], <span class="t-key">"value"</span>: <span class="t-num">null</span> &#125;<br/>
 &#125;
           </div>
         </div>
@@ -362,11 +394,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <div class="notice notice-info" style="margin-top: var(--sp-4);">
       <p>
-        These fragments are derived from committed topology artifacts captured on the
-        described hardware. Complete TBoM JSON files (with MAC addresses and internal IPs
-        masked) are available on request during pilot and consulting engagements.
+        <strong class="text-accent">Derived from validated live Profile 4.0.0 artifacts.</strong>
+        Network address and link-layer (MAC) values are redacted for publication; interface
+        names, structural metadata, subject-ID hashes, and fingerprints are shown as captured
+        and truncated only for display. In this capture no declared-intent manifest was supplied,
+        so per Profile 4 the artifact is a valid observation-only projection: the observation
+        fingerprint is available and independently reproducible, while the structural topology
+        fingerprint is deliberately <span class="mono">null</span> with reason
+        <span class="mono">declared_intent_absent</span> — structure comes only from declared
+        intent, never from observed behaviour. Note that the two projections carry
+        <em>different</em> observation fingerprints: each is bound to exactly the state that
+        projection discloses.
       </p>
     </div>
+
+    <p class="evidence-note" style="margin-top: var(--sp-3);">
+      Historical note: earlier artifacts on this site were captured under the frozen legacy
+      Edge Network Topology Profile 3.0.0, which remains supported for byte-compatible
+      fingerprint continuity. Profile 4.0.0 is the current profile.
+    </p>
   </div>
 </section>
 
@@ -480,6 +526,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   width: 100%;
   height: auto;
   display: block;
+}
+
+.disclosure-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.disclosure-item {
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.disclosure-internal {
+  border-color: rgba(70, 130, 200, 0.3);
+  background: rgba(70, 130, 200, 0.05);
+}
+
+.disclosure-public {
+  border-color: var(--accent-mid);
+  background: var(--accent-dim);
+}
+
+.disclosure-tag {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.disclosure-internal .disclosure-tag {
+  color: #6ea8dc;
+}
+
+.disclosure-public .disclosure-tag {
+  color: var(--accent);
+}
+
+.disclosure-item p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: none;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .disclosure-legend {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Evidence flow */

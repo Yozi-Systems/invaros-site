@@ -14,10 +14,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="label label-neutral" style="margin-bottom: 16px;">Platform</div>
     <h1>One platform.<br/>Two implementation layers.</h1>
     <p class="page-lead">
-      InvarOS is a unified AI governance platform built in two complementary layers.
+      InvarOS is a unified Infrastructure Governance platform built in two complementary layers.
       The Enterprise platform provides mathematical verification, policy compilation, and
       compliance infrastructure. The invarosd runtime grounds those capabilities in
-      physical, deployable reality.
+      physical, deployable reality — the same model from a developer workstation to air-gapped
+      and sovereign environments.
     </p>
   </div>
 </div>
@@ -127,12 +128,37 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span class="label label-accent">Implemented · Proprietary</span>
         </div>
         <p>
-          C++20 / Eigen-based proprietary mathematical solver for deterministic state and
-          trajectory verification. Structural analysis, cycle verification, transient
-          distribution computation, and entropy constraint enforcement. The pybind11 wrapper
-          exposes the solver through a C ABI isolation boundary. Implementation is confidential
-          and proprietary.
+          A proprietary C++20 verification core built on continuous-time Markov chain (CTMC)
+          methods. It produces deterministic verdicts about a system's structural and trajectory
+          properties — not probability scores. The core is organized as a three-level
+          architecture (below). It is exposed to the platform through a C ABI isolation boundary;
+          the solver implementation is confidential. <strong>573/573</strong> native tests
+          passed (July 2026).
         </p>
+        <div class="math-levels">
+          <div class="math-level">
+            <span class="math-level-tag mono">Level 1</span>
+            <div>
+              <strong>Iterative validation</strong> — canonical hashing and evidence/refusal
+              receipts that establish that a governed execution occurred.
+            </div>
+          </div>
+          <div class="math-level">
+            <span class="math-level-tag mono">Level 2</span>
+            <div>
+              <strong>Sparse structural validation</strong> — deterministic graph legality checks
+              on the declared topology, with no heavy numerical dependencies.
+            </div>
+          </div>
+          <div class="math-level">
+            <span class="math-level-tag mono">Level 3</span>
+            <div>
+              <strong>CTMC consequence modeling</strong> — deeper stochastic-process analysis over
+              the model. The architecture is published; the solver internals and optimization
+              techniques are protected IP.
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="cap-item">
@@ -156,14 +182,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span class="label label-accent">Implemented</span>
         </div>
         <p>
-          TBoM v3 schema represents the operational topology of an AI system: capability
-          boundaries, communication lanes, data routing constraints, agent composition, and
-          trust relationships. Commitments, recognition records, and receipts are separate
-          governance artifacts that reference a TBoM's fingerprint — they are not fields inside
-          it. <code>TrustManifest</code>, <code>SkillCard</code>, and
-          <code>LocalRegistryCatalog</code> structures are validated with sha256 canonical
-          hashing. The invarosd topology plugin produces TBoM 3.0.0 artifacts per observation
-          epoch — a measured record, not a configuration blueprint.
+          The TBoM represents the operational topology of an AI system: capability boundaries,
+          communication lanes, data routing constraints, agent composition, and trust
+          relationships. It is defined by the <a href="/tbom">open TBoM standard</a> (Apache-2.0),
+          with an Agentic Topology profile and an Edge Network Topology profile. Commitments,
+          recognition records, and receipts are separate governance artifacts that reference a
+          TBoM's fingerprint — they are not fields inside it. <code>TrustManifest</code>,
+          <code>SkillCard</code>, and <code>LocalRegistryCatalog</code> structures are validated
+          with sha256 canonical hashing. The invarosd topology plugin produces Edge Network
+          Topology Profile 3.0.0 artifacts per observation epoch — a measured record, not a
+          configuration blueprint.
         </p>
       </div>
 
@@ -463,6 +491,41 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   font-size: var(--text-sm);
   color: var(--text-secondary);
   max-width: none;
+}
+
+.cap-item p a,
+.cap-item a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.math-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.math-level {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--sp-2);
+  align-items: start;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.math-level strong {
+  color: var(--text-secondary);
+}
+
+.math-level-tag {
+  color: var(--accent);
+  font-size: var(--text-xs);
+  padding-top: 1px;
 }
 
 .daemon-section {

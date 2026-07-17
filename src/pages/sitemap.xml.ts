@@ -6,6 +6,7 @@ export const GET: APIRoute = () => {
 
   const pages = [
     { loc: '/', priority: '1.0', changefreq: 'weekly' },
+    { loc: '/tbom/', priority: '0.9', changefreq: 'weekly' },
     { loc: '/concepts/', priority: '0.9', changefreq: 'monthly' },
     { loc: '/platform/', priority: '0.9', changefreq: 'weekly' },
     { loc: '/architecture/', priority: '0.9', changefreq: 'weekly' },

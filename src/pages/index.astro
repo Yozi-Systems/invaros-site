@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="InvarOS"
-  description="InvarOS is distributed AI governance infrastructure. Deterministic, evidence-generating, and deployable on real hardware — from Kubernetes clusters to constrained edge routers. Now in public soft launch."
+  description="InvarOS is Infrastructure Governance for AI — deterministic, evidence-generating control of what agentic AI systems can do. Built on the open Topology Bill of Materials (TBoM) standard and deployable from a laptop to air-gapped and sovereign environments. Now in public soft launch."
 >
 
 <!-- ── Launch Status Banner ─────────────────────────────────────────── -->
@@ -13,8 +13,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="notice notice-info">
       <p>
         <strong class="text-accent">Public Soft Launch.</strong>
-        InvarOS is now publicly available for pilot, consulting, research, and integration conversations.
-        Software packaging and public downloads are in preparation — <a href="/contact">contact us to begin a conversation now</a>.
+        The Topology Bill of Materials standard is public and open source today.
+        The InvarOS platform is available for pilots, consulting, research, and integration
+        conversations — <a href="/contact">start a conversation</a>.
       </p>
     </div>
   </div>
@@ -25,18 +26,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="container">
     <div class="hero-inner">
       <div class="hero-text">
-        <div class="label label-accent" style="margin-bottom: 24px;">Distributed AI Governance Infrastructure</div>
+        <div class="label label-accent" style="margin-bottom: 24px;">Infrastructure Governance for AI</div>
         <h1 class="hero-headline">
-          Deterministic governance<br/>for agentic AI systems.
+          Know exactly what your<br/>AI can do — and prove it.
         </h1>
         <p class="hero-sub">
-          InvarOS is not a monitor. It is not a probabilistic filter or post-hoc log aggregator.
-          It is a governance substrate — mathematical, auditable, and deployable on real hardware
-          from Kubernetes clusters to constrained edge routers.
+          AI agents are starting to act on their own inside real systems — calling tools,
+          moving data, and making changes without a human in the loop. InvarOS is the layer
+          underneath them that decides what they are allowed to do, enforces it as part of the
+          infrastructure itself, and keeps cryptographic proof of every decision. It runs
+          wherever your systems run — from a developer laptop to a data center, an edge router,
+          or a disconnected network with no cloud at all.
         </p>
         <div class="hero-ctas">
-          <a href="/architecture" class="btn btn-primary">Explore the Architecture</a>
-          <a href="/contact" class="btn btn-secondary">Discuss a Pilot</a>
+          <a href="/tbom" class="btn btn-primary">Explore the open standard</a>
+          <a href="/contact" class="btn btn-secondary">Discuss a pilot</a>
         </div>
       </div>
 
@@ -49,47 +53,165 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="terminal-title">invarosd — topology discovery output</span>
           </div>
           <div class="terminal-body">
-<span class="t-dim">[2026-07-10T13:30:17Z]</span> <span class="t-green">INFO</span>  <span class="t-cmd">invarosd</span> starting<br/>
-<span class="t-dim">[2026-07-10T13:30:17Z]</span> <span class="t-green">INFO</span>  loading plugin: <span class="t-accent">topology.so</span> ... <span class="t-green">ok</span><br/>
-<span class="t-dim">[2026-07-10T13:30:17Z]</span> <span class="t-green">INFO</span>  loading plugin: <span class="t-accent">receipts.so</span> ... <span class="t-green">ok</span><br/>
-<span class="t-dim">[2026-07-10T13:30:18Z]</span> <span class="t-green">INFO</span>  topology scan complete<br/>
-<span class="t-key">"tbom_version"</span>: <span class="t-str">"3.0.0"</span>,<br/>
-<span class="t-key">"host_fingerprint"</span>: <span class="t-str">"ca1d805c0ee07910..."</span>,<br/>
-<span class="t-key">"topology_fingerprint"</span>: <span class="t-str">"a92137f8a9d4161c..."</span>,<br/>
-<span class="t-key">"nodes_discovered"</span>: <span class="t-num">14</span>,<br/>
-<span class="t-key">"edges_discovered"</span>: <span class="t-num">3</span><br/>
-<span class="t-dim">[2026-07-10T13:30:18Z]</span> <span class="t-green">INFO</span>  host: <span class="t-cmd">GL-MT3000</span> / OpenWrt (mediatek mt7981, aarch64)
+<span class="t-dim">[2026-07-14T16:23:57Z]</span> <span class="t-green">INFO</span>  <span class="t-cmd">invarosd</span> starting<br/>
+<span class="t-dim">[2026-07-14T16:23:57Z]</span> <span class="t-green">INFO</span>  loading plugin: <span class="t-accent">topology.so</span> ... <span class="t-green">ok</span><br/>
+<span class="t-dim">[2026-07-14T16:23:57Z]</span> <span class="t-green">INFO</span>  topology discovery — <span class="t-accent">edge_network_topology 4.0.0</span><br/>
+<span class="t-key">"profile_version"</span>: <span class="t-str">"4.0.0"</span>,<br/>
+<span class="t-key">"intent_status"</span>: <span class="t-str">"absent"</span>,<br/>
+<span class="t-key">"disclosure_profile"</span>: <span class="t-str">"public-minimal"</span>,<br/>
+<span class="t-key">"datasets"</span>: addresses:<span class="t-num">12</span> links:<span class="t-num">11</span> neighbors:<span class="t-num">87</span> routes:<span class="t-num">45</span><br/>
+<span class="t-key">"observation_fingerprint"</span>: <span class="t-accent">"sha256:755e42c0…ac5861e7"</span>,<br/>
+<span class="t-key">"structural_topology_fingerprint"</span>: <span class="t-num">null</span> <span class="t-dim">// declared_intent_absent</span><br/>
+<span class="t-dim">[2026-07-14T16:23:57Z]</span> <span class="t-green">INFO</span>  host: <span class="t-cmd">GL-MT3000</span> / OpenWrt (mediatek mt7981, aarch64)
           </div>
         </div>
         <p class="hero-terminal-caption">
-          Representative execution sequence, consistent with a committed topology artifact
-          captured from a GL-MT3000 OpenWrt edge router. TBoM 3.0.0 artifact emitted by the
-          topology plugin. No cloud connection required.
+          A real qualified Edge Network Topology Profile 4.0.0 Public Minimal artifact captured by
+          invarosd on a GL-MT3000 OpenWrt edge router. The observation fingerprint is
+          independently verifiable; the structural fingerprint is intentionally null because no
+          declared intent was supplied. No cloud connection required.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── What InvarOS Is ──────────────────────────────────────────────── -->
+<!-- ── What it is: the analogy ──────────────────────────────────────── -->
+<section class="analogy-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">The idea</div>
+      <h2>Stop watching AI. Start governing it.</h2>
+      <p>
+        Most AI safety tools sit <em>in front of</em> the AI and inspect what it asks for.
+        InvarOS changes where governance lives: it moves it <em>underneath</em> the AI, into
+        the infrastructure the AI runs on.
+      </p>
+    </div>
+
+    <div class="analogy-grid">
+      <div class="analogy-card analogy-before">
+        <div class="analogy-tag">Today: a guard with a watchlist</div>
+        <p>
+          Conventional AI security is like a security guard checking faces against a watchlist.
+          It stands in front of the model, examines each request, and hopes the AI cooperates.
+          A determined agent can simply take another door — a direct connection, a different
+          socket, a second channel — and the guard never sees it.
+        </p>
+      </div>
+      <div class="analogy-arrow" aria-hidden="true">→</div>
+      <div class="analogy-card analogy-after">
+        <div class="analogy-tag analogy-tag-accent">InvarOS: a gate that is the only way through</div>
+        <p>
+          InvarOS is like a border where the gate is the only path that physically exists. The
+          rules are built into the structure of the environment, not bolted on in front of it.
+          Because governance lives in the substrate the AI runs on, there is no other door to
+          take — and every crossing leaves a signed, verifiable record.
+        </p>
+      </div>
+    </div>
+
+    <div class="definition-band">
+      <div class="definition-item">
+        <h3>What is Infrastructure Governance?</h3>
+        <p>
+          Governance treated like networking, storage, or compute — a property of the
+          infrastructure itself, not an application you place in front of the AI and hope it
+          respects. The control lives in the layer the AI cannot route around.
+        </p>
+      </div>
+      <div class="definition-item">
+        <h3>Why is it different?</h3>
+        <p>
+          A filter can be rephrased around. A proxy can be bypassed. An audit log arrives after
+          the fact. Infrastructure Governance decides <em>before</em> execution, enforces
+          deterministically, and produces cryptographic evidence — not a probability score.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Built on an open standard: TBoM pillar ───────────────────────── -->
+<section class="tbom-pillar">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">The open standard at the center</div>
+      <h2>It starts with a bill of materials for your AI.</h2>
+      <p>
+        A software bill of materials (SBOM) lists the components inside a piece of software.
+        A <strong>Topology Bill of Materials (TBoM)</strong> declares the topology of an AI
+        system — what can talk to what, which tools and capabilities exist, and which pathways
+        were deliberately excluded — as a deterministic, fingerprinted, machine-readable artifact.
+        You cannot govern what you cannot describe. TBoM is how the system describes itself.
+      </p>
+    </div>
+
+    <div class="standard-stack">
+      <div class="standard-layer standard-open">
+        <div class="standard-badge">Open standard</div>
+        <h3>Topology Bill of Materials (TBoM)</h3>
+        <p>
+          The open topology standard for Infrastructure Governance. A public specification,
+          Apache-2.0 licensed, with JSON Schemas, a reference validator, and conformance
+          vectors. Anyone can produce, validate, and build on a TBoM — with or without InvarOS.
+        </p>
+        <div class="standard-tags">
+          <span class="mini-tag">Apache-2.0</span>
+          <span class="mini-tag">Public specification</span>
+          <span class="mini-tag">Reference validator</span>
+          <span class="mini-tag">tbom.yozi.systems</span>
+        </div>
+      </div>
+
+      <div class="standard-connector" aria-hidden="true">
+        <span class="standard-connector-label">built on</span>
+        <span class="standard-connector-arrow">↓</span>
+      </div>
+
+      <div class="standard-layer standard-commercial">
+        <div class="standard-badge standard-badge-blue">Commercial infrastructure</div>
+        <h3>InvarOS</h3>
+        <p>
+          The infrastructure that produces TBoMs at the hardware layer, verifies them with a
+          deterministic mathematical core, enforces policy before execution, and generates
+          cryptographic evidence — from a developer workstation to air-gapped and sovereign
+          deployments.
+        </p>
+        <div class="standard-tags">
+          <span class="mini-tag mini-tag-blue">Deterministic verification</span>
+          <span class="mini-tag mini-tag-blue">Cryptographic evidence</span>
+          <span class="mini-tag mini-tag-blue">Air-gap capable</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tbom-pillar-ctas">
+      <a href="/tbom" class="btn btn-primary">See the TBoM standard</a>
+      <a href="https://github.com/Yozi-Systems/invaros-tbom-spec" class="btn btn-secondary" target="_blank" rel="noopener">Read the specification on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Comparison (reinforcement) ───────────────────────────────────── -->
 <section class="what-section">
   <div class="container">
     <div class="section-header">
-      <div class="label label-neutral">Positioning</div>
-      <h2>Not a monitor. Not a guardrail. Infrastructure.</h2>
+      <div class="label label-neutral">How it compares</div>
+      <h2>Application-layer tools vs. infrastructure.</h2>
       <p>
-        The enterprise AI security market is saturated with API proxies, prompt filters, and
-        post-hoc observability dashboards. These tools are easily bypassed by direct connections,
-        custom sockets, or secondary agent channels. InvarOS takes a different position.
+        The enterprise AI security market is built on API proxies, prompt filters, and
+        post-hoc observability dashboards. They operate above the execution layer, where a
+        sufficiently capable agent can route around them. InvarOS operates beneath it.
       </p>
     </div>
 
     <div class="comparison-grid">
       <div class="comparison-col comparison-col-bad">
-        <div class="comparison-label">Conventional AI Security Tools</div>
+        <div class="comparison-label">Conventional AI security tools</div>
         <ul class="comparison-list">
-          <li>API proxy — bypass with direct TCP socket</li>
-          <li>Probabilistic prompt filter — bypass with rephrasing</li>
+          <li>API proxy — bypass with a direct connection</li>
+          <li>Probabilistic prompt filter — bypass by rephrasing</li>
           <li>Post-hoc log aggregator — governance after the fact</li>
           <li>Cloud-dependent — offline environments unsupported</li>
           <li>Application tier — sits above the execution layer</li>
@@ -102,10 +224,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <li>Infrastructure layer — beneath applications and agents</li>
           <li>Air-gap capable — operates autonomously, no cloud required</li>
           <li>Evidence-generating — cryptographic receipts at every step</li>
-          <li>Deployable today across enterprise, server, edge, and micro-edge environments</li>
+          <li>One model from laptop to edge to sovereign deployment</li>
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ── Why now ──────────────────────────────────────────────────────── -->
+<section class="whynow-section">
+  <div class="container container-narrow">
+    <div class="label label-warn" style="margin-bottom: 16px;">Why now</div>
+    <h2 style="margin-bottom: 16px;">Agentic AI is arriving faster than the controls for it.</h2>
+    <p>
+      Organizations are moving from AI that answers questions to AI that takes actions —
+      autonomous agents wired into tools, data, and other agents through protocols like MCP.
+      The governance tooling built for the previous era assumes a human approves each step and
+      a cloud is always reachable. Neither assumption holds for autonomous agents at the edge,
+      in regulated networks, or in air-gapped environments. Infrastructure Governance is built
+      for the systems that are actually being deployed now.
+    </p>
   </div>
 </section>
 
@@ -113,12 +251,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="layers-section">
   <div class="container">
     <div class="section-header">
-      <div class="label label-accent">Platform Architecture</div>
+      <div class="label label-accent">Platform architecture</div>
       <h2>One platform. Two implementation layers.</h2>
       <p>
-        InvarOS is a single, coherent platform built in two complementary layers.
-        Neither replaces the other — the native runtime grounds the enterprise platform in
-        physical reality.
+        InvarOS is a single, coherent platform built in two complementary layers. Neither
+        replaces the other — the native runtime grounds the enterprise platform in physical
+        reality.
       </p>
     </div>
 
@@ -146,7 +284,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="layer-stat-label">statement envelopes</span>
           </div>
         </div>
-        <a href="/platform" class="btn btn-secondary" style="margin-top: 24px;">Platform Details</a>
+        <a href="/platform" class="btn btn-secondary" style="margin-top: 24px;">Platform details</a>
       </div>
 
       <div class="layer-divider" aria-hidden="true">
@@ -175,7 +313,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="status-live">Deployed</span>
           </div>
         </div>
-        <a href="/architecture" class="btn btn-primary" style="margin-top: 24px;">View Architecture</a>
+        <a href="/architecture" class="btn btn-primary" style="margin-top: 24px;">View architecture</a>
       </div>
     </div>
   </div>
@@ -185,10 +323,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="bento-section">
   <div class="container">
     <div class="section-header">
-      <div class="label label-neutral">Implemented Capabilities</div>
+      <div class="label label-neutral">Implemented capabilities</div>
       <h2>What InvarOS does today.</h2>
       <p>
-        The following capabilities are implemented, tested, and operational.
+        The following capabilities are implemented, tested, and operational. Where a capability
+        is loadable but not yet wired into the automatic runtime path, we say so.
       </p>
     </div>
 
@@ -200,7 +339,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Operational</div>
         <h4>Topology Bill of Materials (TBoM)</h4>
-        <p>A formal representation of the operational topology of an AI system — infrastructure, execution topology, agents, tools, capabilities, trust relationships, evidence, and governance boundaries. TBoM 3.0.0 artifacts emitted by invarosd per observation epoch, with topology and host fingerprints.</p>
+        <p>A formal representation of the operational topology of an AI system — infrastructure, execution topology, agents, tools, capabilities, trust relationships, evidence, and governance boundaries. invarosd emits Edge Network Topology Profile TBoM artifacts per observation epoch, with topology and host fingerprints. <a href="/tbom">See the open standard →</a></p>
       </div>
 
       <!-- Cell 2: Receipts -->
@@ -220,7 +359,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Implemented</div>
         <h4>Mathematical Verification</h4>
-        <p>C++20 Eigen-based proprietary mathematical solver. Structural analysis, cycle verification, transient distribution computation, and entropy constraint enforcement. Implementation is confidential.</p>
+        <p>A proprietary C++20 verification core built on continuous-time Markov chain (CTMC) methods, organized as a three-level architecture. It produces deterministic verdicts about structural and trajectory properties. The architecture is published; the solver implementation is confidential.</p>
       </div>
 
       <!-- Cell 4: Plugin model (spans 2) -->
@@ -250,7 +389,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Implemented</div>
         <h4>Air-Gapped Federation</h4>
-        <p>Asynchronous recognition model. Governance (Rule), Commitment (Proof), Federation (Recognition). No consensus protocol. No WAN broadcast. Cross-tenant trust via cryptographic fingerprints only.</p>
+        <p>Asynchronous recognition model. Governance (Rule), Commitment (Proof), Federation (Recognition). No consensus protocol. No WAN broadcast. Cross-tenant trust via cryptographic fingerprints only. Live multi-tenant network federation is on the roadmap.</p>
       </div>
 
       <!-- Cell 7: Policy / ZK -->
@@ -276,15 +415,41 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 </section>
 
+<!-- ── Deployment continuum ─────────────────────────────────────────── -->
+<section class="continuum-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">One model, every scale</div>
+      <h2>The architecture changes in scale, not in principle.</h2>
+      <p>
+        The same governance model runs everywhere — a developer workstation, a Dell AI-in-a-Box,
+        an enterprise cluster, an edge device, or a network with no path to the internet. Nothing
+        about the approach depends on the cloud being reachable.
+      </p>
+    </div>
+    <div class="continuum-track">
+      <div class="continuum-step"><span class="continuum-dot"></span>Developer workstation</div>
+      <div class="continuum-step"><span class="continuum-dot"></span>Dell AI-in-a-Box</div>
+      <div class="continuum-step"><span class="continuum-dot"></span>Enterprise deployment</div>
+      <div class="continuum-step"><span class="continuum-dot"></span>Edge devices</div>
+      <div class="continuum-step"><span class="continuum-dot"></span>Air-gapped environments</div>
+      <div class="continuum-step"><span class="continuum-dot"></span>Asynchronous federation</div>
+      <div class="continuum-step"><span class="continuum-dot"></span>Sovereign deployment</div>
+    </div>
+  </div>
+</section>
+
 <!-- ── Topology Evidence ─────────────────────────────────────────────── -->
 <section class="evidence-section">
   <div class="container">
     <div class="section-header">
-      <div class="label label-accent">Engineering Evidence</div>
+      <div class="label label-accent">Engineering evidence</div>
       <h2>Real artifacts from real hardware.</h2>
       <p>
-        The following topology evidence is a committed topology artifact captured by
-        invarosd from real hardware deployments. It is not mock data or a synthetic fixture.
+        The topology maps below are committed captures from real hardware deployments — not mock
+        data or synthetic fixtures. They are earlier captures under the frozen legacy Edge Network
+        Topology Profile 3.0.0. For the current Profile 4.0.0 artifacts and their two disclosure
+        projections, see the <a href="/architecture">Architecture page</a>.
       </p>
     </div>
 
@@ -294,7 +459,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="topo-header">
           <div>
             <h4>Dell x86_64 Linux Server</h4>
-            <div class="topo-meta">invarosd topology plugin · TBoM 3.0.0</div>
+            <div class="topo-meta">invarosd topology plugin · Edge Network Topology Profile 3.0.0 (frozen legacy)</div>
           </div>
           <span class="status-live">Deployed</span>
         </div>
@@ -347,7 +512,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="topo-header">
           <div>
             <h4>GL-MT3000 OpenWrt Edge Router</h4>
-            <div class="topo-meta">invarosd topology plugin · TBoM 3.0.0</div>
+            <div class="topo-meta">invarosd topology plugin · Edge Network Topology Profile 3.0.0 (frozen legacy)</div>
           </div>
           <span class="status-live">Deployed</span>
         </div>
@@ -407,7 +572,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="launch-section">
   <div class="container">
     <div class="section-header">
-      <div class="label label-warn">Soft Launch Status</div>
+      <div class="label label-warn">Soft launch status</div>
       <h2>What you can engage with today.</h2>
     </div>
 
@@ -415,16 +580,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div>
         <h3 style="margin-bottom: 16px; font-size: var(--text-xl);">Available now</h3>
         <ul class="check-list">
+          <li>The open TBoM specification, schemas, and reference validator (Apache-2.0)</li>
           <li>Pilot design and scoping conversations</li>
           <li>Architecture assessments and topology extraction engagements</li>
           <li>Consulting on AI governance infrastructure requirements</li>
           <li>Research and academic collaboration</li>
           <li>Integration design for MCP, LangChain, and Kubernetes environments</li>
           <li>Regulated and disconnected deployment planning</li>
-          <li>Strategic partnership discussions</li>
         </ul>
-        <div style="margin-top: 24px;">
+        <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
           <a href="/contact" class="btn btn-primary">Begin a conversation</a>
+          <a href="/tbom" class="btn btn-secondary">Adopt the standard</a>
         </div>
       </div>
       <div>
@@ -480,7 +646,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .hero-sub {
   font-size: var(--text-lg);
   color: var(--text-secondary);
-  max-width: 52ch;
+  max-width: 56ch;
   line-height: 1.7;
   margin-bottom: var(--sp-5);
 }
@@ -503,6 +669,197 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   font-family: var(--font-mono);
   padding: 0 var(--sp-1);
   max-width: none;
+  line-height: 1.7;
+}
+
+/* ── Analogy section ──── */
+.analogy-section {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.analogy-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--sp-4);
+  align-items: stretch;
+}
+
+.analogy-card {
+  padding: var(--sp-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-2);
+}
+
+.analogy-before {
+  border-color: rgba(192, 64, 64, 0.18);
+  background: rgba(192, 64, 64, 0.03);
+}
+
+.analogy-after {
+  border-color: var(--accent-mid);
+  background: var(--accent-dim);
+}
+
+.analogy-tag {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-bottom: var(--sp-2);
+}
+
+.analogy-tag-accent {
+  color: var(--accent);
+}
+
+.analogy-card p {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: none;
+}
+
+.analogy-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: var(--text-2xl);
+}
+
+.definition-band {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+}
+
+.definition-item {
+  padding-left: var(--sp-3);
+  border-left: 2px solid var(--accent-mid);
+}
+
+.definition-item h3 {
+  font-size: var(--text-lg);
+  margin-bottom: 8px;
+}
+
+.definition-item p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: none;
+  line-height: 1.7;
+}
+
+/* ── TBoM pillar ──────── */
+.tbom-pillar {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.standard-stack {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.standard-layer {
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  border: 1px solid var(--border-dim);
+}
+
+.standard-open {
+  border-color: var(--accent-mid);
+  background: var(--accent-dim);
+}
+
+.standard-commercial {
+  border-color: rgba(70, 130, 200, 0.3);
+  background: rgba(70, 130, 200, 0.05);
+}
+
+.standard-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--sp-2);
+}
+
+.standard-badge-blue {
+  color: #6ea8dc;
+}
+
+.standard-layer h3 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--sp-2);
+}
+
+.standard-layer p {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  max-width: none;
+  line-height: 1.7;
+  margin-bottom: var(--sp-3);
+}
+
+.standard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini-tag {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  color: var(--accent);
+  border: 1px solid var(--accent-mid);
+  border-radius: var(--radius-sm);
+  padding: 3px 9px;
+}
+
+.mini-tag-blue {
+  color: #6ea8dc;
+  border-color: rgba(70, 130, 200, 0.4);
+}
+
+.standard-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-2) 0;
+}
+
+.standard-connector-label {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.standard-connector-arrow {
+  color: var(--text-muted);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.tbom-pillar-ctas {
+  display: flex;
+  gap: var(--sp-2);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: var(--sp-5);
 }
 
 /* ── Comparison ───────── */
@@ -572,6 +929,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .comparison-list-good li::before {
   content: '✓';
   color: var(--accent);
+}
+
+/* ── Why now ──────────── */
+.whynow-section {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.whynow-section p {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: none;
 }
 
 /* ── Layers ───────────── */
@@ -692,9 +1062,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   border-bottom: 1px solid var(--border-subtle);
 }
 
-/* ── Evidence section ── */
-.evidence-section {}
+.bento-cell p a {
+  color: var(--accent);
+  font-weight: 500;
+}
 
+/* ── Continuum ───────── */
+.continuum-section {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.continuum-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: stretch;
+}
+
+.continuum-step {
+  flex: 1 1 auto;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.continuum-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── Evidence section ── */
 .evidence-note {
   font-size: var(--text-xs);
   color: var(--text-muted);
@@ -753,10 +1161,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .layer-divider {
     display: none;
   }
+
+  .analogy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analogy-arrow {
+    transform: rotate(90deg);
+    padding: var(--sp-1) 0;
+  }
 }
 
 @media (max-width: 640px) {
   .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .definition-band {
     grid-template-columns: 1fr;
   }
 }

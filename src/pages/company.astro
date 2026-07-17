@@ -31,6 +31,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="section-header">
       <div class="label label-neutral">InvarOS — Engineering Philosophy</div>
       <h2>Governance is infrastructure, not software.</h2>
+      <p>
+        This conviction is the category InvarOS is building: <strong>Infrastructure Governance</strong> —
+        deterministic control that lives in the substrate AI runs on, paired with an open topology
+        standard the whole field can share.
+      </p>
     </div>
 
     <div class="two-col">
@@ -111,15 +116,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div>
         <h3 style="margin-bottom: var(--sp-3); font-size: var(--text-xl);">Open / Public Benefit Layer</h3>
         <ul class="layer-list layer-open">
-          <li>TBoM v3 JSON schemas</li>
+          <li>The open <a href="/tbom">TBoM standard</a> — specification, JSON Schemas, reference validator, conformance vectors (Apache-2.0)</li>
           <li>Commitment schemas (intent, consent, refusal, settlement, envelope)</li>
           <li>CycloneDX 1.6 CBOM data structures</li>
           <li>in-toto statement schema definitions</li>
           <li>ZK compliance claim schema</li>
           <li>Federation recognition schema</li>
-          <li>Graph invariant validation algorithms (atgs-validator)</li>
+          <li>Graph invariant validation algorithms (public Apache-2.0 validator)</li>
           <li>Basic MCP server wrappers</li>
         </ul>
+        <p style="margin-top: var(--sp-3); font-size: var(--text-sm); color: var(--text-muted);">
+          Published openly on <a href="https://github.com/Yozi-Systems" target="_blank" rel="noopener">GitHub</a>.
+          The open layer is meant to be adopted independently of the commercial platform.
+        </p>
       </div>
       <div>
         <h3 style="margin-bottom: var(--sp-3); font-size: var(--text-xl);">Proprietary / Confidential Layer</h3>
@@ -148,6 +157,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         The difference is the difference between a security guard who matches faces to
         a watchlist and a border that can only be crossed through a gate whose geometry
         makes other paths physically impossible.
+      </p>
+      <p style="margin-top: var(--sp-2);">
+        The core is built on continuous-time Markov chain (CTMC) methods, organized as a
+        three-level verification architecture. We publish the architecture; we protect the
+        solver implementation and optimization techniques. <a href="/platform">See the platform →</a>
       </p>
     </div>
   </div>

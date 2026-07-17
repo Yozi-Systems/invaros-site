@@ -8,6 +8,7 @@ export interface Props {
   description: string;
   canonicalPath?: string;
   ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -15,27 +16,45 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
+  jsonLd: pageJsonLd,
 } = Astro.props;
 
 const siteUrl = 'https://invaros.yozi.systems';
 const canonicalUrl = `${siteUrl}${canonicalPath}`.replace(/\/$/, '') || siteUrl;
-const fullTitle = title === 'InvarOS' ? 'InvarOS™ — Distributed AI Governance Infrastructure'
-                                      : `${title} — InvarOS™`;
+const fullTitle = title === 'InvarOS' ? 'InvarOS — Infrastructure Governance for AI'
+                                      : `${title} — InvarOS`;
 
-const jsonLd = {
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Yozi Systems',
+  url: siteUrl,
+  brand: {
+    '@type': 'Brand',
+    name: 'InvarOS',
+  },
+};
+
+const softwareLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'InvarOS',
   applicationCategory: 'SecurityApplication',
   operatingSystem: 'Linux',
   url: siteUrl,
-  description: 'Distributed AI governance infrastructure providing deterministic, cryptographically evidenced governance via the native invarosd runtime and enterprise verification platform.',
+  description: 'InvarOS is Infrastructure Governance for AI: deterministic, cryptographically evidenced control of what agentic AI systems can do, built on the open Topology Bill of Materials (TBoM) standard and deployable from a developer workstation to air-gapped and sovereign environments.',
   author: {
     '@type': 'Organization',
     name: 'Yozi Systems',
     url: siteUrl,
   },
 };
+
+// Pages may supply their own schema (e.g. TechArticle); otherwise use the
+// default SoftwareApplication + Organization pair.
+const jsonLdBlocks = pageJsonLd
+  ? (Array.isArray(pageJsonLd) ? pageJsonLd : [pageJsonLd])
+  : [softwareLd, organizationLd];
 ---
 
 <!doctype html>
@@ -67,11 +86,13 @@ const jsonLd = {
   <!-- Robots -->
   <meta name="robots" content="index, follow" />
 
-  <!-- Favicon (reuse existing asset) -->
-  <link rel="icon" href="/assets/images/favicon.png" type="image/png" />
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.png" type="image/png" />
 
   <!-- JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {jsonLdBlocks.map(block => (
+    <script type="application/ld+json" set:html={JSON.stringify(block)} />
+  ))}
 
   <!-- Google Fonts (graceful fallback when offline) -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

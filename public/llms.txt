@@ -1,15 +1,17 @@
-# InvarOS — Distributed AI Governance Infrastructure
+# InvarOS — Infrastructure Governance for AI
 # https://invaros.yozi.systems
 # llms.txt — Machine-readable capability summary for AI crawlers
-# Last updated: 2026-07-10
+# Last updated: 2026-07-17
 # Status: Public Soft Launch
 
 ## What InvarOS Is
 
-InvarOS is distributed AI governance infrastructure. It is not a prompt filter, API proxy,
-SaaS dashboard, or probabilistic monitoring tool. It operates as governance infrastructure
-beneath AI agent systems, using mathematical verification and cryptographic evidence
-generation.
+InvarOS is Infrastructure Governance for AI: deterministic, evidence-generating control of
+what agentic AI systems can do. It operates as governance infrastructure beneath AI agent
+systems — not a prompt filter, API proxy, SaaS dashboard, or probabilistic monitoring tool —
+using mathematical verification and cryptographic evidence generation. It is built on the
+open Topology Bill of Materials (TBoM) standard and runs the same model from a developer
+workstation to air-gapped and sovereign environments.
 
 InvarOS produces structured governance objects — Topology Bills of Materials, policies,
 receipts, commitments, recognition records, and refusals. These are separate, durable
@@ -28,7 +30,7 @@ The platform has two implementation layers:
 ## What Is Implemented and Verified
 
 - Dynamic native plugin loading via C ABI boundary (.so files)
-- Topology discovery with TBoM 3.0.0 artifact generation on both hardware targets
+- Topology discovery with Edge Network Topology Profile 3.0.0 TBoM generation on both hardware targets
 - Host fingerprint and topology fingerprint generation per observation epoch
 - A receipts plugin (ES256 ContractEvent generation/verification) that is loadable and
   functional but not yet orchestrated into the daemon's automatic request path
@@ -85,10 +87,31 @@ receipts, and evidence chains are separate governance artifacts that reference a
 fingerprint; they are not fields inside it.
 
 Two concrete profiles exist today: the InvarOS Agentic Topology TBoM Profile (enterprise
-platform) and the InvarOS Edge Network Topology TBoM Profile (invarosd; the only profile
-invarosd implements). TBoMs are durable governance objects. They persist as verifiable
-artifacts, can be compared across epochs to detect drift, and serve as anchors for
-downstream evidence.
+platform) and the InvarOS Edge Network Topology TBoM Profile (invarosd). TBoMs are durable
+governance objects. They persist as verifiable artifacts, can be compared across epochs to
+detect drift, and serve as anchors for downstream evidence.
+
+## Open Standard (TBoM)
+
+The Topology Bill of Materials is published as an open, Apache-2.0 specification — the open
+topology standard for Infrastructure Governance. It includes a normative specification
+(RFC 2119), machine-readable JSON Schemas, a reference validator, and synthetic conformance
+vectors. Permanent specification, schema, registry, and algorithm identifiers are rooted at
+https://tbom.yozi.systems/. Yozi Systems is the specification owner and change controller;
+the specification is free to adopt with or without InvarOS.
+
+Edge Network Topology profile status: Profile 3.0.0 is a frozen legacy compatibility profile
+(the profile behind the captured artifacts shown on this site). Profile 4.0.0 is the current
+profile — governed by the rule that structure is defined by declared intent, not observed
+behavior. A reference producer and bootstrap discovery are implemented in invarosd; complete
+producer/runtime conformance is being qualified and is not claimed.
+
+Repository: https://github.com/Yozi-Systems/invaros-tbom-spec (Apache-2.0)
+Specification authority: https://tbom.yozi.systems/
+
+TBoM is Topology Bill of Materials, never "Trust" Bill of Materials. A TBoM describes
+topology; it does not enforce it, sign it, or assert authenticity by itself. Fingerprints
+provide deterministic integrity naming, not authenticity or replay protection.
 
 ## Governance Objects
 
@@ -103,16 +126,20 @@ InvarOS produces the following classes of durable governance object:
 
 ## Mathematical Foundation
 
-InvarOS is built upon proprietary mathematical methods for deterministic AI governance,
-verification, and capability analysis. Methods include structural graph analysis, cycle
-verification, state transition validation, and entropy constraint enforcement.
+InvarOS is built on a proprietary C++20 verification core using continuous-time Markov chain
+(CTMC) methods, organized as a three-level verification architecture: Level 1 iterative
+validation (proof that a governed execution occurred), Level 2 sparse structural validation
+(deterministic graph legality checks with no heavy numerical dependencies), and Level 3 CTMC
+consequence modeling (deeper stochastic-process analysis over the model). The core produces
+deterministic verdicts, not probability scores.
 
-This foundation is proprietary and confidential. Technical details are not disclosed publicly.
+The architecture is published; the solver implementation, optimization techniques, and Level 3
+internals are protected IP and are not disclosed publicly.
 
 ## Evidence Standards
 
 InvarOS produces:
-- TBoM v3.0.0 topology artifacts (JSON, machine-readable)
+- Edge Network Topology Profile 3.0.0 TBoM artifacts (JSON, machine-readable)
 - CycloneDX 1.6-compatible CBOM (cryptographic software bill of materials)
 - in-toto v0.1 statements with optional DSSE signed envelopes
 - ZK compliance claim envelopes (zk_compliance_claim.v1.schema.json)
@@ -135,11 +162,12 @@ Contact: info@yozi.systems
 InvarOS is operated by Yozi Systems.
 Yozi Systems is a founder-led systems design and technology company.
 Canonical URL: https://invaros.yozi.systems
-Trademark: InvarOS™
+The TBoM specification is licensed under Apache-2.0.
 
 ## Pages
 
-- / — Home: Platform overview, deployment evidence, capability summary
+- / — Home: Infrastructure Governance overview, the open standard, deployment evidence
+- /tbom — TBoM Standard: the open topology standard, specification, validator, developer on-ramp
 - /concepts — Concepts: Platform vocabulary and conceptual foundations (12 concepts)
 - /platform — Platform: Enterprise capabilities and invarosd runtime detail
 - /architecture — Architecture: System diagrams, topology evidence, evidence flow

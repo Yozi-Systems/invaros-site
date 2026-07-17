@@ -1,0 +1,661 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const specUrl = 'https://github.com/Yozi-Systems/invaros-tbom-spec';
+const validatorUrl = 'https://github.com/Yozi-Systems/invaros-tbom-spec/tree/main/validator';
+const schemasUrl = 'https://github.com/Yozi-Systems/invaros-tbom-spec/tree/main/schemas';
+const conformanceUrl = 'https://github.com/Yozi-Systems/invaros-tbom-spec/tree/main/conformance';
+const orgUrl = 'https://github.com/Yozi-Systems';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Topology Bill of Materials (TBoM) — the open topology standard for Infrastructure Governance',
+  description: 'The Topology Bill of Materials (TBoM) is an open, Apache-2.0 specification for describing the declared topology of an AI system as a deterministic, fingerprinted, machine-readable artifact.',
+  author: { '@type': 'Organization', name: 'Yozi Systems', url: 'https://invaros.yozi.systems' },
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  url: 'https://invaros.yozi.systems/tbom',
+};
+---
+
+<BaseLayout
+  title="TBoM Standard"
+  description="The Topology Bill of Materials (TBoM) is the open topology standard for Infrastructure Governance — an Apache-2.0 specification with JSON Schemas, a reference validator, and conformance vectors. InvarOS is the commercial infrastructure built around it."
+  canonicalPath="/tbom"
+  jsonLd={jsonLd}
+>
+
+<!-- ── Page Header ──────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="container">
+    <div class="label label-accent" style="margin-bottom: 16px;">Open Standard · Apache-2.0</div>
+    <h1>Topology Bill of Materials</h1>
+    <p class="page-lead">
+      The open topology standard for Infrastructure Governance. A TBoM declares the topology of
+      an AI system — what can talk to what, which tools and capabilities exist, and which
+      pathways were deliberately excluded — as a deterministic, fingerprinted, machine-readable
+      artifact. It is a public specification anyone can read, validate against, and build on.
+    </p>
+    <div class="header-ctas">
+      <a href={specUrl} class="btn btn-primary" target="_blank" rel="noopener">Read the specification</a>
+      <a href={validatorUrl} class="btn btn-secondary" target="_blank" rel="noopener">Run the validator</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── SBOM analogy ─────────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">The plain-language version</div>
+      <h2>Like an SBOM — but for the topology of an AI system.</h2>
+    </div>
+    <div class="analogy-two">
+      <div class="analogy-box">
+        <div class="analogy-kicker mono">SBOM</div>
+        <p>
+          A <strong>software bill of materials</strong> lists the components inside a piece of
+          software — the libraries and packages it is built from — so you can reason about what
+          is really in it.
+        </p>
+      </div>
+      <div class="analogy-box analogy-box-accent">
+        <div class="analogy-kicker mono">TBoM</div>
+        <p>
+          A <strong>Topology Bill of Materials</strong> declares the structure of an AI system —
+          its participants, the pathways declared between them, and the pathways deliberately
+          left out — with a deterministic fingerprint over that structure. You cannot govern what
+          you cannot describe. A TBoM is how the system describes itself, precisely enough to
+          verify.
+        </p>
+      </div>
+    </div>
+    <p class="body-note">
+      A TBoM is a <strong>pre-execution structural artifact</strong>. It answers one question
+      precisely: <em>what topology was declared, and what does its structure hash to?</em> It does
+      not sign, load keys, execute agents, or contain solver output. Receipts, commitments,
+      recognition records, and attestations are separate artifact families that reference a TBoM
+      by fingerprint — they are not fields inside it.
+    </p>
+  </div>
+</section>
+
+<!-- ── Open standard → commercial infrastructure ────────────────────── -->
+<section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">How it fits together</div>
+      <h2>An open standard, with commercial infrastructure built around it.</h2>
+      <p>
+        The standard is deliberately independent of any one product. Anyone can produce and
+        validate a TBoM without InvarOS. InvarOS is the commercial infrastructure that produces
+        TBoMs at the hardware layer, verifies them, and governs on them.
+      </p>
+    </div>
+
+    <div class="standard-stack">
+      <div class="standard-layer standard-open">
+        <div class="standard-badge">Open standard</div>
+        <h3>Topology Bill of Materials (TBoM)</h3>
+        <p>
+          Public specification · Apache-2.0 · JSON Schemas · reference validator · conformance
+          vectors · permanent identifiers at <span class="mono">tbom.yozi.systems</span>. Adopt it,
+          produce it, validate against it — with or without InvarOS.
+        </p>
+      </div>
+
+      <div class="standard-connector" aria-hidden="true">
+        <span class="standard-connector-label">built on</span>
+        <span class="standard-connector-arrow">↓</span>
+      </div>
+
+      <div class="standard-layer standard-commercial">
+        <div class="standard-badge standard-badge-blue">Commercial infrastructure</div>
+        <h3>InvarOS</h3>
+        <p>
+          Produces TBoMs at the infrastructure layer via the native invarosd runtime, verifies
+          structural and trajectory properties with a deterministic mathematical core, enforces
+          policy before execution, and emits cryptographic evidence — from a developer workstation
+          to air-gapped and sovereign deployments.
+        </p>
+        <a href="/platform" class="tbom-inline-link">Explore the InvarOS platform →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Why open ─────────────────────────────────────────────────────── -->
+<section>
+  <div class="container container-narrow">
+    <div class="section-header">
+      <div class="label label-neutral">Why it is open</div>
+      <h2>A measurement standard the whole field can share.</h2>
+    </div>
+    <p class="body-copy">
+      Governance only interoperates if everyone can agree on how a system's topology is described.
+      An open, deterministic format for that description benefits the field regardless of who
+      builds the tooling around it — the same way SBOMs, CycloneDX, and in-toto became shared
+      infrastructure rather than one vendor's feature.
+    </p>
+    <p class="body-copy">
+      TBoM is published under Apache-2.0 with a normative specification (RFC 2119 language), machine-
+      readable JSON Schemas, a reference validator, and synthetic conformance vectors. Permanent
+      specification, schema, registry, and algorithm identifiers are rooted at
+      <span class="mono">tbom.yozi.systems</span>. Yozi Systems is the specification owner and change
+      controller; the specification itself is free to adopt.
+    </p>
+  </div>
+</section>
+
+<!-- ── Profiles ─────────────────────────────────────────────────────── -->
+<section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Profiles</div>
+      <h2>Two profile families, versioned independently.</h2>
+      <p>
+        A profile is a concrete, versioned JSON Schema that fully determines the shape of a class
+        of TBoM artifacts. Consumers dispatch on both profile family and version — never on a bare
+        version number.
+      </p>
+    </div>
+
+    <div class="profile-table-wrap">
+      <table class="profile-table">
+        <thead>
+          <tr>
+            <th>Profile</th>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Describes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Agentic Topology</td>
+            <td class="mono">3.0.0</td>
+            <td><span class="status-live">Public draft</span></td>
+            <td>Pre-execution agentic AI topology: agents, tools, and their declared pathways.</td>
+          </tr>
+          <tr>
+            <td>Edge Network Topology</td>
+            <td class="mono">3.0.0</td>
+            <td><span class="status-warn">Frozen legacy</span></td>
+            <td>Historical observed interface topology. Frozen for byte-compatible fingerprint continuity; retained as the legacy profile behind earlier artifacts on this site.</td>
+          </tr>
+          <tr>
+            <td>Edge Network Topology</td>
+            <td class="mono">4.0.0</td>
+            <td><span class="status-live">Current profile</span></td>
+            <td>Structure defined by declared intent, with runtime state as a separate observation projection. Reference producer and bootstrap discovery implemented in invarosd; qualified Internal Full and Public Minimal artifacts have been captured and validated (schema, semantics, and independent fingerprint reproduction). <a href="/architecture">See the live artifacts →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice notice-info" style="margin-top: var(--sp-4);">
+      <p>
+        <strong class="text-accent">Honest status:</strong>
+        Profile 4.0.0 is the current profile. Its Phase 0 normative package is locked, a reference
+        producer is implemented in invarosd, and qualified Internal Full and Public Minimal
+        artifacts have been captured live and validated (schema, semantic, and independent
+        fingerprint reproduction). That qualification covers local discovery and evidence
+        integration — not full enterprise policy orchestration, production enforcement, live
+        federation, or daemon receipt orchestration, which remain roadmap. Edge Network Topology
+        Profile 3.0.0 is frozen exactly as implemented and is retained only as the legacy profile
+        behind earlier artifacts. The specification records the exact state of each.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Developer on-ramp ────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">For developers</div>
+      <h2>Read it, validate against it, adopt it — no contact required.</h2>
+      <p>
+        Everything you need to work with TBoM is public. Follow the path from specification to
+        validator to your own artifacts.
+      </p>
+    </div>
+
+    <div class="dev-journey">
+      <a href={specUrl} class="dev-step" target="_blank" rel="noopener">
+        <div class="dev-step-num mono">01</div>
+        <h4>Specification</h4>
+        <p>The normative TBoM artifact model, profile identification, canonical serialization, fingerprint expectations, and explicit non-claims.</p>
+        <span class="dev-step-link">SPECIFICATION.md →</span>
+      </a>
+      <a href={schemasUrl} class="dev-step" target="_blank" rel="noopener">
+        <div class="dev-step-num mono">02</div>
+        <h4>JSON Schemas</h4>
+        <p>Machine-readable schemas for each profile. Validate any candidate artifact against the exact profile and version it claims.</p>
+        <span class="dev-step-link">schemas/ →</span>
+      </a>
+      <a href={validatorUrl} class="dev-step" target="_blank" rel="noopener">
+        <div class="dev-step-num mono">03</div>
+        <h4>Reference validator</h4>
+        <p>An offline schema validator and <span class="mono">tbom-validate</span> CLI that dispatches by profile id and version. No network required.</p>
+        <span class="dev-step-link">validator/ →</span>
+      </a>
+      <a href={conformanceUrl} class="dev-step" target="_blank" rel="noopener">
+        <div class="dev-step-num mono">04</div>
+        <h4>Conformance vectors</h4>
+        <p>Synthetic normative inputs with expected fingerprints. A passing validator run does not by itself establish producer conformance — the vectors make the contract explicit.</p>
+        <span class="dev-step-link">conformance/ →</span>
+      </a>
+    </div>
+
+    <div class="dev-quickstart">
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="terminal-dots"><span></span><span></span><span></span></div>
+          <span class="terminal-title">validate example TBoM artifacts</span>
+        </div>
+        <div class="terminal-body">
+<span class="t-dim"># clone the public specification repository</span><br/>
+<span class="t-cmd">git</span> clone https://github.com/Yozi-Systems/invaros-tbom-spec<br/>
+<span class="t-cmd">cd</span> invaros-tbom-spec<br/>
+<br/>
+<span class="t-dim"># set up and run the reference validator (offline)</span><br/>
+<span class="t-cmd">python3</span> -m venv .venv &amp;&amp; . .venv/bin/activate<br/>
+<span class="t-cmd">python</span> -m pip install .[test]<br/>
+<span class="t-cmd">tbom-validate</span> examples/agentic/*.json examples/edge-network/*.json<br/>
+<span class="t-green">→ artifacts validated against their declared profile schemas</span>
+        </div>
+      </div>
+      <div class="dev-quickstart-side">
+        <h3>Start here</h3>
+        <ul class="dev-links">
+          <li><a href={orgUrl} target="_blank" rel="noopener">GitHub organization →</a></li>
+          <li><a href={specUrl} target="_blank" rel="noopener">invaros-tbom-spec repository →</a></li>
+          <li><a href={`${specUrl}/blob/main/LICENSE`} target="_blank" rel="noopener">Apache-2.0 license →</a></li>
+          <li><a href={`${specUrl}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener">Changelog →</a></li>
+        </ul>
+        <p class="dev-note">
+          Specification, schema, registry, and algorithm identifiers are permanently rooted at
+          <span class="mono">tbom.yozi.systems</span>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Scope and non-claims ─────────────────────────────────────────── -->
+<section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">Scope and non-claims</div>
+      <h2>What a TBoM is not.</h2>
+      <p>
+        Precision about boundaries is part of the standard. A TBoM is deliberately narrow so it can
+        be exact.
+      </p>
+    </div>
+    <div class="nonclaims-grid">
+      <div class="nonclaim">
+        <h4>Not enforcement</h4>
+        <p>TBoM artifacts describe topology; they do not enforce it by themselves. Enforcement is the job of the runtime that consumes them.</p>
+      </div>
+      <div class="nonclaim">
+        <h4>Not authenticity</h4>
+        <p>Fingerprints provide deterministic integrity naming — not authenticity, replay protection, trusted freshness, or absolute downgrade resistance.</p>
+      </div>
+      <div class="nonclaim">
+        <h4>Not a trust assertion</h4>
+        <p>TBoM means <em>Topology</em> Bill of Materials, never "Trust" Bill of Materials. A TBoM is not by itself a trust assertion, signature, or proof of authenticity.</p>
+      </div>
+      <div class="nonclaim">
+        <h4>Observation ≠ structure</h4>
+        <p>In Profile 4, runtime observation is evidence, not structure. Observed behavior cannot create, remove, or invalidate a declared structural fact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ──────────────────────────────────────────────────────────── -->
+<section style="text-align: center;">
+  <div class="container container-narrow">
+    <div class="label label-accent" style="margin-bottom: 16px; display: block; text-align: center;">Next step</div>
+    <h2 style="margin-bottom: 16px;">Adopt the standard, or build with the infrastructure.</h2>
+    <p style="margin: 0 auto var(--sp-5);">
+      Developers can adopt TBoM directly from the public repository today. Organizations building
+      governed AI infrastructure can engage InvarOS for the runtime, verification, and evidence
+      layer built around it.
+    </p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href={specUrl} class="btn btn-primary" target="_blank" rel="noopener">Get the specification</a>
+      <a href="/contact" class="btn btn-secondary">Discuss enterprise deployment</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+.page-header {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--sp-10) 0;
+}
+
+.page-lead {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 72ch;
+  margin-top: var(--sp-3);
+  line-height: 1.7;
+}
+
+.header-ctas {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-top: var(--sp-5);
+}
+
+.body-copy {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: none;
+  margin-bottom: var(--sp-3);
+}
+
+.body-note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: none;
+  margin-top: var(--sp-4);
+  border-left: 2px solid var(--accent-mid);
+  padding-left: var(--sp-3);
+}
+
+/* ── SBOM analogy ── */
+.analogy-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+
+.analogy-box {
+  padding: var(--sp-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-2);
+}
+
+.analogy-box-accent {
+  border-color: var(--accent-mid);
+  background: var(--accent-dim);
+}
+
+.analogy-kicker {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: var(--sp-2);
+}
+
+.analogy-box p {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: none;
+}
+
+/* ── Standard stack ── */
+.standard-stack {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.standard-layer {
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  border: 1px solid var(--border-dim);
+}
+
+.standard-open {
+  border-color: var(--accent-mid);
+  background: var(--accent-dim);
+}
+
+.standard-commercial {
+  border-color: rgba(70, 130, 200, 0.3);
+  background: rgba(70, 130, 200, 0.05);
+}
+
+.standard-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--sp-2);
+}
+
+.standard-badge-blue {
+  color: #6ea8dc;
+}
+
+.standard-layer h3 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--sp-2);
+}
+
+.standard-layer p {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  max-width: none;
+  line-height: 1.7;
+}
+
+.standard-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-2) 0;
+}
+
+.standard-connector-label {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.standard-connector-arrow {
+  color: var(--text-muted);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.tbom-inline-link {
+  display: inline-block;
+  margin-top: var(--sp-3);
+  font-size: var(--text-sm);
+  color: #6ea8dc;
+  font-weight: 500;
+}
+
+/* ── Profile table ── */
+.profile-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.profile-table th,
+.profile-table td {
+  text-align: left;
+  padding: var(--sp-3);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  vertical-align: top;
+}
+
+.profile-table th {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.profile-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.profile-table td:nth-child(4) {
+  color: var(--text-secondary);
+}
+
+/* ── Dev journey ── */
+.dev-journey {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.dev-step {
+  display: block;
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  text-decoration: none;
+  transition: border-color var(--transition-base);
+}
+
+.dev-step:hover {
+  border-color: var(--accent-mid);
+}
+
+.dev-step-num {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  opacity: 0.6;
+  margin-bottom: var(--sp-2);
+}
+
+.dev-step h4 {
+  font-size: var(--text-base);
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.dev-step p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: none;
+  margin-bottom: var(--sp-2);
+}
+
+.dev-step-link {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+/* ── Quickstart ── */
+.dev-quickstart {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.dev-quickstart-side h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--sp-3);
+}
+
+.dev-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: var(--sp-4);
+}
+
+.dev-links a {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.dev-note {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: none;
+}
+
+/* ── Non-claims ── */
+.nonclaims-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-3);
+}
+
+.nonclaim {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+}
+
+.nonclaim h4 {
+  font-size: var(--text-base);
+  margin-bottom: 8px;
+}
+
+.nonclaim p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: none;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .dev-journey {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nonclaims-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dev-quickstart {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .analogy-two {
+    grid-template-columns: 1fr;
+  }
+
+  .dev-journey {
+    grid-template-columns: 1fr;
+  }
+
+  .nonclaims-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
