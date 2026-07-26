@@ -112,6 +112,40 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 </section>
 
+<!-- ── Governed authorization path ──────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Governed authorization path</div>
+      <h2>Where the decision actually happens.</h2>
+      <p>
+        Beneath the agent, an interception point asks the Governance Engine for a decision before a
+        tool call executes. Governance is the sole authority; the mathematical core is a required
+        evaluator; the edge adapter is transport and lifecycle, never authority.
+      </p>
+    </div>
+
+    <div class="flow-diagram">
+      <div class="flow-col">
+        <div class="flow-node"><h4>Agent tool call</h4><p>OpenClaw before_tool_call hook</p></div>
+        <div class="flow-arrow-v">↓<small>framed AF_UNIX request</small></div>
+        <div class="flow-node"><h4>invarosd authorization adapter</h4><p>transport · lifecycle</p></div>
+        <div class="flow-arrow-v">↓<small>Local Governance Protocol</small></div>
+        <div class="flow-node flow-node-authority"><h4>Governance Host — sole authority</h4><p>Snapshot → Decision → Receipt → Lease</p></div>
+        <div class="flow-arrow-v">↓<small>only when the Snapshot declares a constraint</small></div>
+        <div class="flow-node flow-node-math"><h4>Enterprise Math Provider</h4><p>structural_legality · evaluates, never authorizes</p></div>
+        <div class="flow-arrow-v">↓</div>
+        <div class="flow-node"><h4>DENY → 403 · ALLOW → 200 (exactly one execution)</h4><p>signed evidence for every decision</p></div>
+      </div>
+    </div>
+    <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="/governance" class="btn btn-secondary">Governance in depth</a>
+      <a href="/deployment" class="btn btn-secondary">How it is deployed</a>
+      <a href="/evidence" class="btn btn-secondary">The evidence it produces</a>
+    </div>
+  </div>
+</section>
+
 <!-- ── Deployment Diagrams ───────────────────────────────────────────── -->
 <section style="background: var(--bg-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
   <div class="container">
@@ -120,11 +154,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2>Server and edge deployments</h2>
       <p>
         invarosd has been compiled and run on two hardware targets with different system
-        configurations. The GL-MT3000 has since been qualified emitting Edge Network Topology
-        Profile 4.0.0 (Internal Full and Public Minimal projections, shown below); the earlier
-        deployment captures in the diagrams below are the frozen legacy Profile 3.0.0 of the
-        <a href="/tbom">open TBoM standard</a>. A separately loadable receipts plugin generates
-        ES256-signed evidence but is not yet orchestrated into the daemon's automatic request path.
+        configurations. Edge Network Topology Profile 4.0.0 (Internal Full and Public Minimal
+        projections, shown below) was qualified live on the native invarosd runtime in an
+        air-gapped environment; the earlier on-device captures in the diagrams below are the frozen
+        legacy Profile 3.0.0 of the <a href="/tbom">open TBoM standard</a>. The GL-MT3000 OpenWrt
+        build is cross-built and packaged for the micro-edge target; a device-matched GL-MT3000
+        Profile 4.0.0 runtime is a qualification gate in progress. A separately loadable receipts
+        plugin generates ES256-signed evidence but is not yet orchestrated into the standalone
+        daemon's automatic request path.
       </p>
     </div>
 
@@ -293,8 +330,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2>Real Profile 4.0.0 artifacts — two disclosure projections</h2>
       <p>
         These are excerpts from validated, live Edge Network Topology Profile 4.0.0 TBoM
-        artifacts captured by invarosd during Profile 4 qualification on the GL-MT3000 edge
-        router (evidence set <span class="mono">profile4-20260714</span>). Profile 4 emits the
+        artifacts captured by the native invarosd runtime during air-gapped Profile 4
+        qualification (evidence set <span class="mono">profile4-20260714</span>). Profile 4 emits the
         same observation as two projections: an <strong>Internal Full</strong> artifact that
         stays inside the deployment, and a <strong>Public Minimal</strong> artifact that is
         selectively disclosed and independently verifiable. This is the current profile of the

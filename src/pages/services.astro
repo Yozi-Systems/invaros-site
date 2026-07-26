@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const engagements = [
+  {
+    name: 'Governed Agent Pilot',
+    status: 'Available now',
+    isNew: true,
+    body: 'Deploy InvarOS interception in front of your agent tool surface — OpenClaw, MCP, or LangChain — and put deterministic, pre-execution authorization on real tool calls. Deterministic DENY and ALLOW, signed Decision Receipts, and single-use Authorization Leases are live-qualified today.',
+    points: ['Interception across the agent tool surface', 'Deterministic authorization decisions before execution', 'Signed Decision Receipts and Authorization Leases', 'Fail-closed behavior and recovery validation'],
+  },
+  {
+    name: 'Deterministic Deployment',
+    status: 'Available now',
+    isNew: true,
+    body: 'Install governance the way it was demonstrated on real hardware: an immutable release, offline artifact qualification, side-by-side install, activation, health verification, and read-only reconciliation — air-gap capable. Suited to server, edge, and sovereign targets, including an AI-in-a-Box form factor.',
+    points: ['Immutable, hash-verified release manifest', 'Offline qualification and side-by-side install', 'Health verification and reconciliation', 'Rollback and recovery drills'],
+  },
+  {
+    name: 'AI Infrastructure & Governance Assessment',
+    status: 'Available now',
+    body: 'Deploy the invarosd daemon in observe-only mode to produce an authenticated TBoM of the infrastructure your AI systems touch, then deliver a governance gap analysis and recommended policy boundaries.',
+    points: ['Authenticated TBoM topology artifact', 'Interface, bridge, and agent-composition map', 'Shadow tool / unmanaged connection identification', 'Architecture report with governance gaps'],
+  },
+  {
+    name: 'Regulated & Disconnected Deployment Planning',
+    status: 'Available now',
+    body: 'For defense, intelligence, critical-infrastructure, and highly regulated operators where always-on cloud is architecturally prohibited. Assess restricted network architecture, design asynchronous evidence transport, and define air-gapped operating procedures.',
+    points: ['Offline policy compilation and distribution', 'Local evidence generation without cloud telemetry', 'Air-gapped transport for evidence records', 'Isolated-cluster deployment configuration'],
+  },
+  {
+    name: 'Kubernetes Governance Integration',
+    status: 'Available now',
+    body: 'Configure the ValidatingAdmissionWebhook handler, define SLSA attestation requirements, configure attestation descriptor registries (structural validation, not live TPM/SGX/SEV verification), and set cross-tenant namespace trust contracts. Fail-closed posture.',
+    points: ['Webhook deployment and cert-manager TLS', 'SLSA annotation policy per namespace', 'Cross-tenant trust contract enforcement', 'Fail-closed posture and rollback procedures'],
+  },
+  {
+    name: 'Research & Academic Collaboration',
+    status: 'Available now',
+    body: 'Eligible universities, non-profit AI safety laboratories, and independent researchers may receive approved access to enterprise capabilities under the InvarOS Public Benefit License for non-commercial research.',
+    points: ['Access to enterprise capabilities for research', 'Open schemas and cryptographic receipt formats', 'Formal agent verification and ZK-compliance topics', 'Non-commercial public-benefit agreement'],
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="InvarOS engagements available now: governed agent pilots, deterministic deployment, AI infrastructure and governance assessments, regulated and disconnected deployment planning, Kubernetes governance integration, and research collaboration."
+  canonicalPath="/services"
+>
+
+<div class="page-header">
+  <div class="container">
+    <div class="label label-accent" style="margin-bottom: 16px;">Services &amp; Engagements</div>
+    <h1>What you can engage today.</h1>
+    <p class="page-lead">
+      InvarOS is in public soft launch. Software packaging is in progress, but the platform is
+      real and demonstrated — and the engagements below are available now as consulting, pilot,
+      deployment, and licensing work. No fabricated outcomes. No invented customers. We say
+      precisely what is deployable today.
+    </p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="services-grid">
+      {engagements.map(e => (
+        <div class={e.isNew ? 'card card-accent service-card' : 'card service-card'}>
+          <div class="service-head">
+            <h3>{e.name}</h3>
+            <span class="status-live">{e.status}</span>
+          </div>
+          <p>{e.body}</p>
+          <ul class="service-points">
+            {e.points.map(pt => (<li>{pt}</li>))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div style="margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="/use-cases" class="btn btn-secondary">Detailed use cases</a>
+      <a href="/pricing" class="btn btn-secondary">Pricing</a>
+      <a href="/contact" class="btn btn-primary">Start a conversation</a>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--bg-1);">
+  <div class="container container-narrow">
+    <div class="label label-neutral" style="margin-bottom: 16px;">How we engage</div>
+    <h2 style="margin-bottom: 16px;">Honest scoping. Defined deliverables.</h2>
+    <p style="color: var(--text-secondary);">
+      Every engagement has defined outputs — a TBoM artifact, an architecture report, a policy
+      scope definition, a governed pilot, or a deployment plan. We tell you exactly what is
+      deployable today, what requires manual configuration, and what is on the roadmap. We do not
+      charge for slide decks, and email goes directly to the engineering team.
+    </p>
+    <div style="margin-top: 32px;">
+      <a href="/contact" class="btn btn-primary">Begin a conversation</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+}
+.service-card { display: flex; flex-direction: column; }
+.service-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+.service-head h3 { font-size: var(--text-lg); }
+.service-head .status-live { flex-shrink: 0; margin-top: 4px; }
+.service-card p { font-size: var(--text-sm); color: var(--text-secondary); max-width: none; }
+.service-points {
+  list-style: none;
+  margin-top: var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.service-points li {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding-left: 20px;
+  position: relative;
+}
+.service-points li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+@media (max-width: 720px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+</style>

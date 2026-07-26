@@ -679,3 +679,168 @@ footer {
     padding: var(--sp-8) 0;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shared page + governance/deployment components (added for platform sync)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Shared page header (new pages; existing pages keep their scoped copies) */
+.page-header {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--sp-10) 0;
+}
+.page-lead {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 72ch;
+  margin-top: var(--sp-3);
+  line-height: 1.7;
+}
+
+/* Status pill: direction (neither implemented nor a committed roadmap item) */
+.status-direction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.status-direction::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--text-muted);
+}
+
+/* Flow diagram kit (hand-built; the site uses HTML/CSS diagrams, not a runtime) */
+.flow-diagram {
+  background: var(--bg-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  overflow-x: auto;
+}
+.flow-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.flow-node {
+  background: var(--bg-2);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: var(--sp-2) var(--sp-3);
+}
+.flow-node h4 {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  margin: 0 0 2px;
+}
+.flow-node p {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin: 0;
+  font-family: var(--font-mono);
+}
+.flow-node-authority { border-color: var(--accent-mid); background: var(--accent-dim); }
+.flow-node-math { border-color: rgba(122, 176, 216, 0.35); }
+.flow-node-deny { border-color: rgba(192, 64, 64, 0.4); }
+.flow-arrow-v {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 6px 0;
+}
+.flow-arrow-v small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Authority split (Governance vs Math boundary) */
+.authority-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+.authority-col {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+}
+.authority-col.is-authority { border-color: var(--accent-mid); }
+.authority-col h3 { margin-bottom: var(--sp-1); }
+.authority-verb {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Lifecycle state track */
+.state-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+}
+.state-chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dim);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.state-chip-reached { border-color: var(--accent-mid); color: var(--accent); background: var(--accent-dim); }
+.state-chip-gate { border-color: var(--warn-dim); color: var(--warn); }
+.state-arrow { color: var(--text-muted); font-size: var(--text-xs); }
+
+/* Simple key/value evidence rows */
+.kv {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.kv-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.kv-row:last-child { border-bottom: none; }
+.kv-row dt {
+  padding: 10px 16px;
+  background: var(--bg-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.kv-row dd {
+  padding: 10px 16px;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+  .authority-split { grid-template-columns: 1fr; }
+  .kv-row { grid-template-columns: 1fr; }
+  .kv-row dt { border-bottom: 1px solid var(--border-subtle); }
+}

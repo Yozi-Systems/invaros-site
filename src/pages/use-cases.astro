@@ -29,7 +29,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <strong class="text-accent">Engagement model:</strong>
         InvarOS is in public soft launch. Software packaging is in progress.
         All engagements below are available as consulting, pilot design, and
-        architecture assessment services. Reach out directly to begin a conversation.
+        architecture assessment services. Two now build on demonstrated runtime capability — a
+        <a href="/services">governed agent pilot</a> (deterministic pre-execution authorization at
+        the agent gateway) and <a href="/deployment">deterministic deployment</a> (the lifecycle that
+        reached a healthy, governed deployment on real hardware). Reach out directly to begin a
+        conversation.
       </p>
     </div>
   </div>
@@ -234,8 +238,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           The Model Context Protocol (MCP) is the primary integration surface for agentic
           AI systems and a significant attack vector (OWASP MCP Top 10 includes context
           over-sharing, tool poisoning, and prompt injection). InvarOS hardening engagements
-          map and document the MCP tool surface in your environment, define trust boundaries,
-          and prepare the architecture for future plugin-based protocol monitoring.
+          map and document the agent tool surface in your environment, define trust boundaries,
+          and — where the environment supports it — introduce deterministic, pre-execution
+          authorization of tool calls, which is live-qualified today at the OpenClaw gateway.
         </p>
         <div class="uc-deliverables">
           <h4>Hardening scope</h4>
@@ -244,7 +249,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>Tool permission boundary documentation</li>
             <li>Context over-sharing risk assessment</li>
             <li>LangChain adapter integration using InvarOS commitment toolkits</li>
-            <li>Architectural recommendations for future MCP Gateway plugin deployment</li>
+            <li>Governed agent pilot: deterministic DENY / ALLOW with signed Decision Receipts and Authorization Leases (see <a href="/governance">Governance</a>)</li>
           </ul>
         </div>
         <div class="uc-applicability">

@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Evidence — the artifacts InvarOS produces when it governs AI',
+  description: 'InvarOS produces durable, verifiable governance artifacts: Decision Receipts, Authorization Leases, classified refusals, TBoM topology artifacts, CycloneDX CBOM, and in-toto statements. Deterministic DENY and ALLOW of agent tool calls have been live-qualified against OpenClaw.',
+  author: { '@type': 'Organization', name: 'Yozi Systems', url: 'https://invaros.yozi.systems' },
+  url: 'https://invaros.yozi.systems/evidence',
+};
+---
+
+<BaseLayout
+  title="Evidence"
+  description="The verifiable artifacts InvarOS produces: Decision Receipts, single-use Authorization Leases, classified refusals, TBoM topology artifacts, CycloneDX CBOM, and in-toto statements. Deterministic DENY and ALLOW of agent tool calls have been live-qualified against OpenClaw."
+  canonicalPath="/evidence"
+  jsonLd={jsonLd}
+>
+
+<!-- ── Page header ──────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="container">
+    <div class="label label-accent" style="margin-bottom: 16px;">Cryptographic Evidence</div>
+    <h1>Governance you can inspect after the fact — because it was recorded before.</h1>
+    <p class="page-lead">
+      InvarOS does not ask you to trust a dashboard. Every governed decision produces a durable,
+      structured artifact: a signed Decision Receipt, a single-use Authorization Lease, or a
+      classified refusal. Topology artifacts, CBOMs, and in-toto statements reference those
+      records by fingerprint. Nothing here is a probability score.
+    </p>
+  </div>
+</div>
+
+<!-- ── Live-qualified interception ──────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Live-qualified · agent tool-call interception</div>
+      <h2>Deterministic DENY and ALLOW, before the tool runs.</h2>
+      <p>
+        InvarOS intercepts agent tool calls at the OpenClaw gateway and asks Governance for a
+        decision <em>before</em> the tool body can execute. Deterministic DENY, deterministic ALLOW
+        with a single correlated execution, fail-closed behavior when the governance daemon is
+        unavailable, and daemon/socket recovery have all been runtime-verified. Authored
+        fault, rewrite, concurrency, and model-facing execution paths remain unverified.
+      </p>
+    </div>
+
+    <div class="flow-diagram" style="margin-bottom: 40px;">
+      <div class="flow-col">
+        <div class="flow-node">
+          <h4>Agent tool call</h4>
+          <p>OpenClaw before_tool_call hook (priority 100)</p>
+        </div>
+        <div class="flow-arrow-v">↓<small>framed AF_UNIX authorization request</small></div>
+        <div class="flow-node">
+          <h4>invarosd canonical adapter</h4>
+          <p>transport · lifecycle · never the authority</p>
+        </div>
+        <div class="flow-arrow-v">↓<small>Local Governance Protocol</small></div>
+        <div class="flow-node flow-node-authority">
+          <h4>Governance Host (sole authority)</h4>
+          <p>Decision · Receipt · Lease → Math Provider when constrained</p>
+        </div>
+        <div class="flow-arrow-v">↓</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="flow-node flow-node-deny">
+            <h4>DENY → HTTP 403</h4>
+            <p>tool_call_blocked · body never executes</p>
+          </div>
+          <div class="flow-node flow-node-authority">
+            <h4>ALLOW → HTTP 200</h4>
+            <p>signed receipt + single-use lease · exactly one execution</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="terminal-dots"><span></span><span></span><span></span></div>
+        <span class="terminal-title">openclaw + invarosd — governed authorization (qualified pilot evidence)</span>
+      </div>
+      <div class="terminal-body">
+<span class="t-dim">request</span> <span class="t-cmd">probe-deny-001</span> <span class="t-key">tool</span>=<span class="t-str">invaros_probe_touch</span><br/>
+<span class="t-dim">  authority</span>=<span class="t-accent">governance</span> <span class="t-dim">decision</span>=<span class="t-warn">DENY</span> <span class="t-dim">reason</span>=<span class="t-str">pilot.prohibited_marker</span><br/>
+<span class="t-dim">  http</span>=<span class="t-warn">403</span> <span class="t-str">tool_call_blocked</span> <span class="t-dim">protected_body</span>=<span class="t-num">0 bytes</span> <span class="t-dim">// not executed</span><br/>
+<br/>
+<span class="t-dim">request</span> <span class="t-cmd">probe-allow-002</span> <span class="t-key">tool</span>=<span class="t-str">invaros_probe_touch</span><br/>
+<span class="t-dim">  authority</span>=<span class="t-accent">governance</span> <span class="t-dim">decision</span>=<span class="t-green">ALLOW</span> <span class="t-dim">receipt</span>=<span class="t-accent">signed</span> <span class="t-dim">lease</span>=<span class="t-accent">single-use</span><br/>
+<span class="t-dim">  lifecycle</span>=<span class="t-str">CLAIM → COMPLETE</span> <span class="t-dim">http</span>=<span class="t-green">200</span> <span class="t-dim">executions</span>=<span class="t-num">1</span> <span class="t-dim">// exactly once</span><br/>
+<br/>
+<span class="t-dim">fault-injection</span> <span class="t-key">daemon</span>=<span class="t-warn">unavailable</span> → <span class="t-dim">http</span>=<span class="t-warn">403</span> <span class="t-str">fail-closed</span> <span class="t-dim">executions</span>=<span class="t-num">0</span><br/>
+<span class="t-dim">recovery</span> <span class="t-key">socket</span>=<span class="t-str">/run/invarosd/openclaw-authorize.sock</span> → <span class="t-green">recovered</span>
+      </div>
+    </div>
+    <p class="mono" style="color: var(--text-muted); font-size: var(--text-xs); margin-top: 16px;">
+      Representative of the qualified OpenClaw authorization evidence (installed-system qualification
+      PASS, July 2026). Values shown are the recorded decision fields, not fabricated metrics.
+    </p>
+  </div>
+</section>
+
+<!-- ── Evidence families ────────────────────────────────────────────── -->
+<section style="background: var(--bg-1);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">Evidence families</div>
+      <h2>Separate, durable, fingerprint-linked artifacts.</h2>
+      <p>
+        These are distinct artifact families — not fields buried inside one another. Each references
+        the others by cryptographic fingerprint.
+      </p>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-cell">
+        <div class="label label-accent" style="margin-bottom: 8px;">Governed path</div>
+        <h4>Decision Receipt</h4>
+        <p>A signed record of a Decision, bound to the request, transaction, Snapshot, and mathematical verdict when one applies. Produced for every created governance transaction.</p>
+      </div>
+      <div class="bento-cell">
+        <div class="label label-accent" style="margin-bottom: 8px;">Governed path</div>
+        <h4>Authorization Lease</h4>
+        <p>Issued only for ALLOW. Single-use and correlated to the exact tool call, consumed through a claim → complete / abort / expire lifecycle.</p>
+      </div>
+      <div class="bento-cell">
+        <div class="label label-accent" style="margin-bottom: 8px;">Governed path</div>
+        <h4>Classified refusal</h4>
+        <p>A DENY carrying a refusal code and layer. Policy, topology, and attestation refusals are categorically distinct and independently auditable.</p>
+      </div>
+      <div class="bento-cell">
+        <div class="label label-accent" style="margin-bottom: 8px;">Edge runtime</div>
+        <h4>TBoM topology artifact</h4>
+        <p>The invarosd topology plugin emits Edge Network Topology Profile artifacts per observation epoch, with host and topology fingerprints. <a href="/tbom">See the open standard →</a></p>
+      </div>
+      <div class="bento-cell">
+        <div class="label label-accent" style="margin-bottom: 8px;">Edge runtime</div>
+        <h4>ES256 receipt (standalone)</h4>
+        <p>The receipts plugin generates and verifies ES256 (ECDSA P-256 + SHA-256) ContractEvent evidence. It is loadable today but not yet orchestrated into the edge daemon's automatic per-observation path.</p>
+      </div>
+      <div class="bento-cell">
+        <div class="label label-accent" style="margin-bottom: 8px;">Enterprise pipeline</div>
+        <h4>CBOM · in-toto · ZK-ready claim</h4>
+        <p>The enterprise attestation pipeline emits a CycloneDX 1.6 CBOM, an in-toto Statement (unsigned structural or signed DSSE envelope), and a ZK-ready compliance claim. "ZK-ready" is the schema format, not a production proving system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Verify it yourself ───────────────────────────────────────────── -->
+<section>
+  <div class="container container-narrow">
+    <div class="label label-accent" style="margin-bottom: 16px;">Independently verifiable</div>
+    <h2 style="margin-bottom: 16px;">The open artifacts, you can check yourself.</h2>
+    <p style="color: var(--text-secondary);">
+      The Topology Bill of Materials standard is public and Apache-2.0 licensed, with JSON Schemas,
+      a reference validator, and conformance vectors. You can validate topology artifacts against
+      their declared profile without contacting us and without a network connection. The governed
+      Decision Receipt, Authorization Lease, and refusal formats are part of the commercial
+      platform; we are happy to walk architects through real examples.
+    </p>
+    <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="/tbom" class="btn btn-primary">Explore the TBoM standard</a>
+      <a href="/architecture" class="btn btn-secondary">See topology captures</a>
+      <a href="/contact" class="btn btn-secondary">Request an evidence walkthrough</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

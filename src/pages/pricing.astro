@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const tiers = [
+  {
+    name: 'Academic / Public Benefit',
+    price: 'Free',
+    blurb: 'Eligible universities, non-profit AI safety laboratories, and independent researchers may receive approved access to enterprise capabilities under non-commercial public-benefit research agreements.',
+    tag: 'Public benefit',
+    cta: { label: 'Propose a collaboration', href: '/contact' },
+  },
+  {
+    name: 'Community Runtime',
+    price: 'Open',
+    blurb: 'Open-source invarosd runtime, public TBoM schemas and reference validator, selected topology capabilities, and community plugins. Adopt the open standard with no contact required.',
+    tag: 'Open source',
+    cta: { label: 'Explore the TBoM standard', href: '/tbom' },
+  },
+  {
+    name: 'Pilot Engagement',
+    price: 'From $15,000',
+    blurb: 'Architecture assessment, deployment planning, topology analysis, governance design, and proof-of-concept implementation — including governed-agent and deterministic-deployment pilots.',
+    tag: 'Available now',
+    highlight: true,
+    cta: { label: 'Discuss a pilot', href: '/contact' },
+  },
+  {
+    name: 'Enterprise Platform',
+    price: 'From $35,000/yr',
+    blurb: 'Annual enterprise platform licensing including governance infrastructure, policy authoring, topology management, enterprise integrations, support, and an initial deployment allowance.',
+    tag: 'Licensing',
+    cta: { label: 'Enquire about licensing', href: '/contact' },
+  },
+  {
+    name: 'Regulated / Sovereign',
+    price: 'Custom Licensing',
+    blurb: 'Air-gapped deployments, offline licensing, sovereign infrastructure, asynchronous federation, controlled update mechanisms, and enhanced support.',
+    tag: 'Sovereign',
+    cta: { label: 'Discuss sovereign licensing', href: '/contact' },
+  },
+  {
+    name: 'Edge & OEM',
+    price: 'Deployment Based',
+    blurb: 'Standalone runtime deployments, certified appliances, OEM integration, embedded deployments, and expansion capacity.',
+    tag: 'Deployment',
+    cta: { label: 'Discuss OEM embedding', href: '/contact' },
+  },
+];
+---
+
+<BaseLayout
+  title="Pricing"
+  description="InvarOS pricing: a free public-benefit tier for eligible researchers, an open-source community runtime, pilot engagements from $15,000, and enterprise platform licensing from $35,000/yr. Governance infrastructure is priced per-core, per-device, or per-sovereign deployment — not per seat."
+  canonicalPath="/pricing"
+>
+
+<div class="page-header">
+  <div class="container">
+    <div class="label label-accent" style="margin-bottom: 16px;">Pricing</div>
+    <h1>Priced like infrastructure, not like seats.</h1>
+    <p class="page-lead">
+      Per-seat licensing and cloud dependency are structural mismatches for governance
+      infrastructure. InvarOS is priced per-core, per-device, or per-sovereign deployment. The open
+      Topology Bill of Materials standard is, and remains, free.
+    </p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="notice notice-info" style="margin-bottom: 40px;">
+      <p>
+        <strong class="text-accent">Public soft launch.</strong> Software packaging is in progress.
+        Engagements below are available now as consulting, pilot design, deployment, and licensing
+        conversations. Figures are starting points for scoping, not fixed list prices.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      {tiers.map(t => (
+        <div class={t.highlight ? 'pricing-card pricing-card-highlight' : 'pricing-card'}>
+          <div class={t.highlight ? 'label label-accent' : 'label label-neutral'} style="margin-bottom: 12px;">{t.tag}</div>
+          <h3>{t.name}</h3>
+          <div class="pricing-amount mono">{t.price}</div>
+          <p>{t.blurb}</p>
+          <a href={t.cta.href} class={t.highlight ? 'btn btn-primary' : 'btn btn-secondary'} style="margin-top: 20px;">{t.cta.label}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--bg-1);">
+  <div class="container container-narrow">
+    <div class="label label-neutral" style="margin-bottom: 16px;">What's included where</div>
+    <h2 style="margin-bottom: 24px;">Open standard vs commercial platform.</h2>
+    <div class="two-col">
+      <div class="card">
+        <h4>Always open (Apache-2.0)</h4>
+        <p>The Topology Bill of Materials specification, JSON Schemas, reference validator, and conformance vectors. The open invarosd runtime and public evidence-schema formats. Adopt independently of the commercial platform.</p>
+      </div>
+      <div class="card card-accent">
+        <h4>Commercial platform</h4>
+        <p>The native Governance Engine and Enterprise Math Provider, deterministic deployment lifecycle, policy authoring, enterprise integrations, agent interception, and support. This is the layer that requires ongoing engineering investment.</p>
+      </div>
+    </div>
+    <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="/services" class="btn btn-secondary">See engagements</a>
+      <a href="/contact" class="btn btn-primary">Start a conversation</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+}
+.pricing-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+}
+.pricing-card-highlight { border-color: var(--accent-mid); }
+.pricing-card h3 { margin-bottom: 8px; }
+.pricing-amount {
+  font-size: var(--text-2xl);
+  color: var(--text-primary);
+  margin-bottom: var(--sp-2);
+}
+.pricing-card p { font-size: var(--text-sm); color: var(--text-secondary); max-width: none; flex-grow: 1; }
+.pricing-card .btn { align-self: flex-start; }
+@media (max-width: 720px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+</style>

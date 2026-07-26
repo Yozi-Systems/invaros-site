@@ -50,26 +50,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="terminal-dots">
               <span></span><span></span><span></span>
             </div>
-            <span class="terminal-title">invarosd — topology discovery output</span>
+            <span class="terminal-title">invarosd — governed agent authorization</span>
           </div>
           <div class="terminal-body">
-<span class="t-dim">[2026-07-14T16:23:57Z]</span> <span class="t-green">INFO</span>  <span class="t-cmd">invarosd</span> starting<br/>
-<span class="t-dim">[2026-07-14T16:23:57Z]</span> <span class="t-green">INFO</span>  loading plugin: <span class="t-accent">topology.so</span> ... <span class="t-green">ok</span><br/>
-<span class="t-dim">[2026-07-14T16:23:57Z]</span> <span class="t-green">INFO</span>  topology discovery — <span class="t-accent">edge_network_topology 4.0.0</span><br/>
-<span class="t-key">"profile_version"</span>: <span class="t-str">"4.0.0"</span>,<br/>
-<span class="t-key">"intent_status"</span>: <span class="t-str">"absent"</span>,<br/>
-<span class="t-key">"disclosure_profile"</span>: <span class="t-str">"public-minimal"</span>,<br/>
-<span class="t-key">"datasets"</span>: addresses:<span class="t-num">12</span> links:<span class="t-num">11</span> neighbors:<span class="t-num">87</span> routes:<span class="t-num">45</span><br/>
-<span class="t-key">"observation_fingerprint"</span>: <span class="t-accent">"sha256:755e42c0…ac5861e7"</span>,<br/>
-<span class="t-key">"structural_topology_fingerprint"</span>: <span class="t-num">null</span> <span class="t-dim">// declared_intent_absent</span><br/>
-<span class="t-dim">[2026-07-14T16:23:57Z]</span> <span class="t-green">INFO</span>  host: <span class="t-cmd">GL-MT3000</span> / OpenWrt (mediatek mt7981, aarch64)
+<span class="t-dim">request</span> <span class="t-cmd">probe-deny-001</span>  <span class="t-key">tool</span>=<span class="t-str">invaros_probe_touch</span><br/>
+<span class="t-dim">  authority</span>=<span class="t-accent">governance</span>  <span class="t-dim">decision</span>=<span class="t-warn">DENY</span>  <span class="t-dim">reason</span>=<span class="t-str">prohibited_marker</span><br/>
+<span class="t-dim">  http</span>=<span class="t-warn">403</span> <span class="t-str">tool_call_blocked</span>  <span class="t-dim">protected_body</span>=<span class="t-num">0 bytes</span> <span class="t-dim">// not executed</span><br/>
+<br/>
+<span class="t-dim">request</span> <span class="t-cmd">probe-allow-002</span>  <span class="t-key">tool</span>=<span class="t-str">invaros_probe_touch</span><br/>
+<span class="t-dim">  authority</span>=<span class="t-accent">governance</span>  <span class="t-dim">decision</span>=<span class="t-green">ALLOW</span>  <span class="t-dim">receipt</span>=<span class="t-accent">signed</span>  <span class="t-dim">lease</span>=<span class="t-accent">single-use</span><br/>
+<span class="t-dim">  lifecycle</span>=<span class="t-str">CLAIM → COMPLETE</span>  <span class="t-dim">http</span>=<span class="t-green">200</span>  <span class="t-dim">executions</span>=<span class="t-num">1</span> <span class="t-dim">// exactly once</span><br/>
+<br/>
+<span class="t-dim">daemon</span>=<span class="t-warn">unavailable</span> → <span class="t-dim">http</span>=<span class="t-warn">403</span> <span class="t-str">fail-closed</span>  <span class="t-dim">executions</span>=<span class="t-num">0</span>
           </div>
         </div>
         <p class="hero-terminal-caption">
-          A real qualified Edge Network Topology Profile 4.0.0 Public Minimal artifact captured by
-          invarosd on a GL-MT3000 OpenWrt edge router. The observation fingerprint is
-          independently verifiable; the structural fingerprint is intentionally null because no
-          declared intent was supplied. No cloud connection required.
+          A real captured decision from InvarOS governing agent tool calls at the OpenClaw gateway.
+          Governance is the sole authority: it denies before the tool body can execute, allows only
+          with a signed Decision Receipt and single-use Authorization Lease, and fails closed if the
+          governance daemon is unavailable. No cloud connection required.
+          <a href="/evidence">See the evidence →</a>
         </p>
       </div>
     </div>
@@ -127,6 +127,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           the fact. Infrastructure Governance decides <em>before</em> execution, enforces
           deterministically, and produces cryptographic evidence — not a probability score.
         </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Deterministic governance + deployment ────────────────────────── -->
+<section class="pillars-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">What it does</div>
+      <h2>Deterministic governance — decided, then deployed, then proven.</h2>
+      <p>
+        InvarOS authorizes what agentic AI can do before execution, evaluates policy with real
+        mathematics, and ships that governance to hardware through a deterministic deployment
+        lifecycle. Each capability produces evidence you can inspect.
+      </p>
+    </div>
+    <div class="three-col">
+      <div class="card card-accent">
+        <div class="label label-accent" style="margin-bottom: 8px;">Live-qualified</div>
+        <h3>Deterministic governance</h3>
+        <p>
+          A native Governance Engine authorizes agent tool calls before execution — categorical
+          ALLOW / DENY / DEFER / ERROR, signed Decision Receipts, and single-use Authorization
+          Leases. Deterministic DENY and ALLOW have been runtime-verified at the OpenClaw gateway.
+        </p>
+        <a href="/governance" class="btn btn-secondary" style="margin-top: 20px;">How decisions are made →</a>
+      </div>
+      <div class="card card-accent">
+        <div class="label label-accent" style="margin-bottom: 8px;">On the decision path</div>
+        <h3>Mathematical authorization</h3>
+        <p>
+          When a policy snapshot declares a constraint, a deterministic Level-2 sparse-graph
+          evaluator runs on the authorization path. Governance decides; mathematics evaluates and
+          never authorizes.
+        </p>
+        <a href="/governance" class="btn btn-secondary" style="margin-top: 20px;">The two authorities →</a>
+      </div>
+      <div class="card card-accent">
+        <div class="label label-accent" style="margin-bottom: 8px;">Completed on real hardware</div>
+        <h3>Deterministic deployment</h3>
+        <p>
+          Governance ships through an immutable release, offline qualification, activation, health
+          verification, and reconciliation. The first fully governed deployment reached
+          <span class="mono">DEPLOYMENT_HEALTHY</span> and <span class="mono">CANDIDATE_ACTIVE</span>.
+        </p>
+        <a href="/deployment" class="btn btn-secondary" style="margin-top: 20px;">See the deployment →</a>
       </div>
     </div>
   </div>
@@ -265,10 +312,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="layer-badge">Layer 1</div>
         <h3>InvarOS Enterprise</h3>
         <p>
-          The mature governance platform. Includes the proprietary mathematical verification
-          core, policy compilation to ZK-ready compliance schemas, Topology Bill of Materials
-          (TBoM) generation, commitment arcs, evidence pipelines, Kubernetes
-          ValidatingAdmissionWebhook enforcement, and asynchronous air-gapped federation.
+          The governance platform. A native C++ Governance Engine authorizes agent actions
+          (Snapshots, Decisions, signed Decision Receipts, Authorization Leases) with the proprietary
+          mathematical verification core as a required evaluator. Adds policy compilation to ZK-ready
+          compliance schemas, Topology Bill of Materials (TBoM) generation, commitment arcs, evidence
+          pipelines, Kubernetes ValidatingAdmissionWebhook enforcement, and asynchronous air-gapped
+          federation.
         </p>
         <div class="layer-stats">
           <div class="layer-stat">
@@ -299,18 +348,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>
           The portable native daemon and plugin runtime. Designed to deploy across enterprise,
           server, edge, and micro-edge environments without architectural modification. Loads
-          capabilities dynamically via a C ABI plugin boundary. Produces TBoM artifacts locally,
-          without a cloud connection, and loads an ES256-based receipts plugin for evidence
-          generation.
+          capabilities dynamically via a C ABI plugin boundary, produces TBoM artifacts locally
+          without a cloud connection, and carries the agent-authorization adapter that asks the
+          Governance Engine for a decision before a tool call executes. A canonical build removes any
+          lightweight fallback path so the deployed system decides through native Governance or not
+          at all.
         </p>
         <div class="layer-deployments">
           <div class="deployment-badge">
-            <span class="mono">Dell x86_64</span>
-            <span class="status-live">Deployed</span>
+            <span class="mono">x86_64 server</span>
+            <span class="status-live">Governed deployment</span>
           </div>
           <div class="deployment-badge">
             <span class="mono">GL-MT3000 OpenWrt</span>
-            <span class="status-live">Deployed</span>
+            <span class="status-warn">Edge packaging</span>
           </div>
         </div>
         <a href="/architecture" class="btn btn-primary" style="margin-top: 24px;">View architecture</a>
@@ -332,6 +383,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
 
     <div class="bento-grid">
+      <!-- Cell: Governance Engine (spans 2) -->
+      <div class="bento-cell span-2">
+        <div class="bento-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 7.5 8 10 4.5-2.5 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="label label-accent" style="margin-bottom: 8px;">Live-qualified · governed agent authorization</div>
+        <h4>Governance Engine</h4>
+        <p>A native C++ Governance Engine authorizes agent actions before execution. Immutable Snapshots bind policy, capabilities, and topology; a Session resolves a categorical Decision (ALLOW / DENY / DEFER / ERROR); every transaction carries a signed Decision Receipt, and ALLOW issues a single-use Authorization Lease. Deterministic DENY and ALLOW, fail-closed behavior, and recovery are runtime-verified at the OpenClaw agent gateway. <a href="/governance">How decisions are made →</a></p>
+      </div>
+
+      <!-- Cell: Deterministic Deployment -->
+      <div class="bento-cell">
+        <div class="bento-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
+        </div>
+        <div class="label label-accent" style="margin-bottom: 8px;">Completed on real hardware</div>
+        <h4>Deterministic Deployment</h4>
+        <p>An immutable release manifest, offline artifact qualification, side-by-side install, activation, health verification, and read-only reconciliation. The first fully governed deployment reached <span class="mono">DEPLOYMENT_HEALTHY</span> / <span class="mono">CANDIDATE_ACTIVE</span>. <a href="/deployment">See the deployment →</a></p>
+      </div>
+
       <!-- Cell 1: TBoM -->
       <div class="bento-cell">
         <div class="bento-icon">

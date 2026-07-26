@@ -15,10 +15,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1>One platform.<br/>Two implementation layers.</h1>
     <p class="page-lead">
       InvarOS is a unified Infrastructure Governance platform built in two complementary layers.
-      The Enterprise platform provides mathematical verification, policy compilation, and
-      compliance infrastructure. The invarosd runtime grounds those capabilities in
-      physical, deployable reality — the same model from a developer workstation to air-gapped
-      and sovereign environments.
+      The Enterprise platform provides the native Governance Engine that authorizes agent actions
+      before execution, the mathematical verification core it evaluates with, policy compilation,
+      and compliance infrastructure. The invarosd runtime grounds those capabilities in physical,
+      deployable reality and carries governance decisions to the point of execution — the same
+      model from a developer workstation to air-gapped and sovereign environments.
     </p>
   </div>
 </div>
@@ -95,10 +96,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <text x="670" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">Inline policy enforcement</text>
         <text x="670" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#e09030">Roadmap</text>
 
-        <rect x="768" y="234" width="172" height="72" rx="6" fill="#080f0d" stroke="#1a3028" stroke-width="1" stroke-dasharray="3,2"/>
-        <text x="854" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#4d5f72" font-weight="600">MCP Gateway Plugin</text>
-        <text x="854" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">Protocol interception</text>
-        <text x="854" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#e09030">Roadmap</text>
+        <rect x="768" y="234" width="172" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
+        <text x="854" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Authorization Adapter</text>
+        <text x="854" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Agent tool-call interception</text>
+        <text x="854" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Live-qualified</text>
       </svg>
     </div>
     <p class="arch-caption">
@@ -116,12 +117,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="label label-neutral">InvarOS Enterprise</div>
       <h2>Enterprise governance platform</h2>
       <p>
-        The enterprise platform provides the mathematical and orchestration substrate for
-        deterministic AI governance. All components listed below are implemented and tested.
+        At its center is a native Governance Engine that authorizes agent actions before execution,
+        with the mathematical core as a required evaluator. All components listed below are
+        implemented and tested.
       </p>
     </div>
 
     <div class="cap-grid">
+      <div class="cap-item">
+        <div class="cap-item-header">
+          <h4>Governance Engine</h4>
+          <span class="label label-accent">Implemented · Live-qualified</span>
+        </div>
+        <p>
+          The authoritative native C++ Governance Engine. It normalizes a governance request, pins
+          one immutable <strong>Snapshot</strong> (policy IR, capability catalog, topology, and
+          constraints), evaluates capability / topology / policy gates, and resolves a categorical
+          <strong>Decision</strong> — ALLOW, DENY, DEFER, or ERROR. Every created transaction carries
+          a signed <strong>Decision Receipt</strong>; an ALLOW issues a single-use
+          <strong>Authorization Lease</strong> consumed through a claim → complete / abort / expire
+          lifecycle. Governance is the sole authorization authority; the mathematical core evaluates
+          but never authorizes. Reached against real agent tool calls at the OpenClaw gateway.
+          Governance milestones 0–6 implemented and committed. <a href="/governance">Deterministic governance →</a>
+        </p>
+      </div>
       <div class="cap-item">
         <div class="cap-item-header">
           <h4>Mathematical Verification Core</h4>
@@ -315,6 +334,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <td><span class="status-live">Operational</span></td>
             </tr>
             <tr>
+              <td>Agent tool-call interception (OpenClaw authorization adapter)</td>
+              <td><span class="status-live">Live-qualified</span></td>
+            </tr>
+            <tr>
+              <td>Governance-authoritative DENY / ALLOW (fail-closed + recovery)</td>
+              <td><span class="status-live">Live-qualified</span></td>
+            </tr>
+            <tr>
+              <td>Signed Decision Receipt + Authorization Lease propagation</td>
+              <td><span class="status-live">Live-qualified</span></td>
+            </tr>
+            <tr>
+              <td>Canonical Governance-only build (marker path removed)</td>
+              <td><span class="status-live">Implemented</span></td>
+            </tr>
+            <tr>
               <td>Receipts plugin (ES256 ContractEvent generate/verify)</td>
               <td><span class="status-warn">Loadable, not orchestrated</span></td>
             </tr>
@@ -323,20 +358,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <td><span class="status-live">Compiled &amp; run</span></td>
             </tr>
             <tr>
-              <td>GL-MT3000 OpenWrt build</td>
-              <td><span class="status-live">Compiled &amp; run</span></td>
+              <td>GL-MT3000 OpenWrt cross-build / packaging</td>
+              <td><span class="status-warn">Packaging (smoke)</span></td>
             </tr>
             <tr>
-              <td>12/12 invarosd ctest suite</td>
+              <td>invarosd ctest suite (14/14)</td>
               <td><span class="status-live">Passing</span></td>
             </tr>
             <tr>
               <td>Air-gap autonomous operation (no cloud required)</td>
               <td><span class="status-warn">Architecturally supported</span></td>
-            </tr>
-            <tr>
-              <td>MCP Gateway Plugin (protocol interception)</td>
-              <td><span class="status-roadmap">Roadmap</span></td>
             </tr>
             <tr>
               <td>Local ZK Policy Evaluator Plugin</td>
@@ -392,16 +423,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="notice notice-warn">
       <p>
         <strong class="text-warn">On roadmap honesty:</strong>
-        InvarOS does not currently provide self-service software downloads, a hosted SaaS
-        portal, an inline MCP Gateway plugin, or live TPM quote-chain hardware attestation.
-        The current native runtime demonstrates topology discovery on two hardware targets.
-        A receipts plugin (ES256 ContractEvent generation/verification) is present and
-        loadable, but is not yet orchestrated into the daemon's automatic request path —
-        receipt sync, policy execution, and governance behavior are explicitly not
-        implemented in the current scaffold. The enterprise platform's mathematical and
-        compliance machinery is fully implemented and tested. What remains is the
-        integration bridge between the two — a deliberately sequenced engineering path,
-        not a gap.
+        The integration bridge between the enterprise Governance Engine and the native runtime
+        now exists: the invarosd authorization adapter carries governance-authoritative DENY / ALLOW
+        decisions, signed Decision Receipts, and Authorization Leases, and has been live-qualified
+        against agent tool calls at the OpenClaw gateway. Two things remain deliberately scoped:
+        on the standalone edge topology path, the ES256 receipts plugin is loadable but not yet
+        orchestrated into an automatic per-observation flow; and InvarOS does not provide
+        self-service software downloads, a hosted SaaS portal, or live TPM quote-chain hardware
+        attestation. Authored fault, rewrite, concurrency, and model-facing execution paths of the
+        governed pilot are not yet verified. We say precisely what is built and what is not.
       </p>
     </div>
   </div>

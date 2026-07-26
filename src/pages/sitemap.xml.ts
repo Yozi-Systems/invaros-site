@@ -7,10 +7,15 @@ export const GET: APIRoute = () => {
   const pages = [
     { loc: '/', priority: '1.0', changefreq: 'weekly' },
     { loc: '/tbom/', priority: '0.9', changefreq: 'weekly' },
-    { loc: '/concepts/', priority: '0.9', changefreq: 'monthly' },
+    { loc: '/governance/', priority: '0.9', changefreq: 'weekly' },
+    { loc: '/deployment/', priority: '0.9', changefreq: 'weekly' },
     { loc: '/platform/', priority: '0.9', changefreq: 'weekly' },
     { loc: '/architecture/', priority: '0.9', changefreq: 'weekly' },
+    { loc: '/evidence/', priority: '0.8', changefreq: 'monthly' },
+    { loc: '/concepts/', priority: '0.8', changefreq: 'monthly' },
+    { loc: '/services/', priority: '0.8', changefreq: 'monthly' },
     { loc: '/use-cases/', priority: '0.8', changefreq: 'monthly' },
+    { loc: '/pricing/', priority: '0.7', changefreq: 'monthly' },
     { loc: '/company/', priority: '0.7', changefreq: 'monthly' },
     { loc: '/contact/', priority: '0.8', changefreq: 'monthly' },
   ];

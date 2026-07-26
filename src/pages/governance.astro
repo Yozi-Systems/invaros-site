@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Deterministic Governance — how InvarOS decides what agentic AI is allowed to do',
+  description: 'InvarOS is built on a native Governance Engine that authorizes agent actions before execution: immutable Snapshots, Decisions, signed Decision Receipts, and single-use Authorization Leases, with mathematics as a required evaluator and Governance as the sole authority.',
+  author: { '@type': 'Organization', name: 'Yozi Systems', url: 'https://invaros.yozi.systems' },
+  url: 'https://invaros.yozi.systems/governance',
+};
+---
+
+<BaseLayout
+  title="Governance"
+  description="Deterministic governance in InvarOS: a native Governance Engine authorizes agent actions before execution with immutable Snapshots, categorical Decisions, signed Decision Receipts, single-use Authorization Leases, and mathematics as a required evaluator — live-qualified against OpenClaw agent tool calls."
+  canonicalPath="/governance"
+  jsonLd={jsonLd}
+>
+
+<!-- ── Page header ──────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="container">
+    <div class="label label-accent" style="margin-bottom: 16px;">Deterministic Governance</div>
+    <h1>Decide what AI is allowed to do — before it does it.</h1>
+    <p class="page-lead">
+      InvarOS is built on a native Governance Engine that authorizes agent actions
+      <em>before execution</em>. Every decision is a categorical verdict against an immutable
+      policy snapshot — not a probability score — and every decision produces cryptographic
+      evidence. Governance is the only authority; mathematics evaluates but never authorizes.
+    </p>
+  </div>
+</div>
+
+<!-- ── The decision model ───────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">The decision model</div>
+      <h2>A Decision is a function, not a guess.</h2>
+      <p>
+        A governed request is normalized, bound to one immutable Snapshot, evaluated through
+        capability, topology, and policy gates — and, when the Snapshot declares a constraint,
+        through the mathematical evaluator — and resolved to a single categorical Decision.
+      </p>
+    </div>
+
+    <div class="flow-diagram">
+      <div class="flow-col">
+        <div class="flow-node">
+          <h4>Governance Request</h4>
+          <p>agent action, normalized</p>
+        </div>
+        <div class="flow-arrow-v">↓</div>
+        <div class="flow-node">
+          <h4>Immutable Snapshot + Session</h4>
+          <p>policy IR · capability catalog · topology (TBoM) · constraints</p>
+        </div>
+        <div class="flow-arrow-v">↓</div>
+        <div class="flow-node">
+          <h4>Gates: capability · topology · policy</h4>
+          <p>deterministic pre-execution evaluation</p>
+        </div>
+        <div class="flow-arrow-v">↓<small>only if the Snapshot declares a constraint</small></div>
+        <div class="flow-node flow-node-math">
+          <h4>Math Gateway → Enterprise Math Provider</h4>
+          <p>structural_legality · evaluates, never authorizes</p>
+        </div>
+        <div class="flow-arrow-v">↓</div>
+        <div class="flow-node flow-node-authority">
+          <h4>Decision — ALLOW · DENY · DEFER · ERROR</h4>
+          <p>categorical, reproducible, fail-closed</p>
+        </div>
+        <div class="flow-arrow-v">↓</div>
+        <div class="flow-node">
+          <h4>Decision Receipt + Governance Transaction</h4>
+          <p>signed evidence for every created transaction</p>
+        </div>
+        <div class="flow-arrow-v">↓<small>ALLOW only</small></div>
+        <div class="flow-node flow-node-authority">
+          <h4>Authorization Lease</h4>
+          <p>single-use · claim → complete / abort / expire</p>
+        </div>
+      </div>
+    </div>
+    <p class="mono" style="color: var(--text-muted); font-size: var(--text-xs); margin-top: 16px;">
+      Governance Engine milestones 0–6 implemented and committed. build-v2 native governance
+      suite passing (454/454 CTest at last full run; 458/458 enterprise regression re-run during
+      deployment qualification, July 2026).
+    </p>
+  </div>
+</section>
+
+<!-- ── Two authorities ──────────────────────────────────────────────── -->
+<section style="background: var(--bg-1);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Separation of authority</div>
+      <h2>Governance decides. Mathematics evaluates.</h2>
+      <p>
+        The two are deliberately separated. The Governance Engine is the sole authorization
+        authority. The mathematical core is a required evaluator reached only through the Math
+        Gateway — it returns a structural verdict and never issues an authorization.
+      </p>
+    </div>
+
+    <div class="authority-split">
+      <div class="authority-col is-authority">
+        <span class="authority-verb text-accent">Authorizes</span>
+        <h3>Governance Engine</h3>
+        <p>
+          Normalizes requests, pins an immutable Snapshot, runs capability / topology / policy
+          gates, resolves the Decision, signs the Decision Receipt, writes the durable
+          transaction journal, and issues an Authorization Lease only for a valid ALLOW.
+          If a required evaluator is missing or unready, it fails closed.
+        </p>
+      </div>
+      <div class="authority-col">
+        <span class="authority-verb" style="color: var(--text-mono);">Evaluates</span>
+        <h3>Enterprise Math Provider</h3>
+        <p>
+          A production Level-2 sparse-graph evaluator (<span class="mono">enterprise.math.level2.sparse-graph</span>)
+          bound to the C++20 verification core. When a Snapshot declares a
+          <span class="mono">structural_legality</span> constraint, it computes a deterministic
+          structural verdict and returns it to Governance. It authorizes nothing.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Mathematical authorization ───────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Mathematical authorization</div>
+      <h2>When policy needs mathematics, mathematics is on the decision path.</h2>
+      <p>
+        A Snapshot constraint is the only thing that triggers mathematical evaluation. When one is
+        present, the Governance Engine constructs a bounded constraint request, invokes the
+        Enterprise Math Provider, validates the returned fingerprints and metadata, and maps the
+        structural result into the Decision. This is a real Continuous-Time Markov Chain (CTMC)
+        core, not a heuristic.
+      </p>
+    </div>
+
+    <div class="three-col">
+      <div class="card">
+        <div class="label label-accent" style="margin-bottom: 8px;">Level 1</div>
+        <h4>Iterative validation</h4>
+        <p>Canonical hashing and evidence / refusal receipts that establish that a governed execution occurred.</p>
+      </div>
+      <div class="card card-accent">
+        <div class="label label-accent" style="margin-bottom: 8px;">Level 2 · on the decision path</div>
+        <h4>Sparse structural validation</h4>
+        <p>Deterministic graph-legality checks on the declared topology, with no heavy numerical dependencies. This is the evaluator connected to governed decisions today.</p>
+      </div>
+      <div class="card">
+        <div class="label label-accent" style="margin-bottom: 8px;">Level 3</div>
+        <h4>CTMC consequence modeling</h4>
+        <p>Deeper stochastic-process analysis over the model. The architecture is published; the solver internals are protected IP.</p>
+      </div>
+    </div>
+    <p style="margin-top: 24px; color: var(--text-secondary);">
+      The verification core is exposed through a stable C ABI isolation boundary; the solver
+      implementation is confidential. 573/573 native math-core tests passed (July 2026).
+    </p>
+  </div>
+</section>
+
+<!-- ── Canonical authority ──────────────────────────────────────────── -->
+<section style="background: var(--bg-1);">
+  <div class="container container-narrow">
+    <div class="label label-accent" style="margin-bottom: 16px;">Canonical authority</div>
+    <h2 style="margin-bottom: 16px;">Governance that cannot fall back to a weaker path.</h2>
+    <p style="color: var(--text-secondary);">
+      A deployment can be built in a canonical Governance-only configuration. In that build the
+      earlier lightweight marker evaluator is removed at compile time, and any configuration whose
+      Governance authority is not enabled is rejected. There is no alternate authorization path to
+      fall back to — the deployed system decides through native Governance or it does not run.
+      This is the configuration used by the deterministic deployment lifecycle.
+    </p>
+  </div>
+</section>
+
+<!-- ── Refusal / evidence ───────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-neutral">Evidence, by construction</div>
+      <h2>Every decision leaves a record.</h2>
+      <p>
+        Governance produces durable, structured artifacts — not transient log lines. Each can be
+        inspected, cryptographically verified, and referenced by fingerprint.
+      </p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h4>Decision Receipt</h4>
+        <p>A signed record of the Decision, bound to the request, transaction, Snapshot, and — when present — the mathematical verdict. Produced for every created transaction.</p>
+      </div>
+      <div class="card">
+        <h4>Authorization Lease</h4>
+        <p>Issued only for ALLOW. Single-use, correlated to the exact tool call, and consumed through a claim → complete / abort / expire lifecycle. An expired or already-claimed lease cannot re-authorize.</p>
+      </div>
+      <div class="card">
+        <h4>Refusal, as an artifact</h4>
+        <p>A DENY is a first-class, classified governance object carrying a refusal code and layer — a policy refusal is categorically distinct from a topology or attestation refusal.</p>
+      </div>
+      <div class="card">
+        <h4>Fail-closed by default</h4>
+        <p>Translation, transport, timeout, invalid-result, or missing-evaluator conditions resolve to DENY. The safe state is the default state.</p>
+      </div>
+    </div>
+    <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="/evidence" class="btn btn-secondary">See real evidence artifacts</a>
+      <a href="/deployment" class="btn btn-secondary">How governance is deployed</a>
+      <a href="/contact" class="btn btn-primary">Discuss a governed pilot</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>

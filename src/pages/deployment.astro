@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Deterministic Deployment — how InvarOS governance ships to real hardware',
+  description: 'InvarOS deploys governance through a deterministic, air-gapped lifecycle: an immutable release manifest, offline artifact qualification, side-by-side install, activation, health verification, and read-only reconciliation. The first fully governed deterministic deployment reached CANDIDATE_ACTIVE and DEPLOYMENT_HEALTHY on real hardware.',
+  author: { '@type': 'Organization', name: 'Yozi Systems', url: 'https://invaros.yozi.systems' },
+  url: 'https://invaros.yozi.systems/deployment',
+};
+---
+
+<BaseLayout
+  title="Deployment"
+  description="InvarOS deploys governance deterministically: an immutable release manifest, offline artifact qualification, side-by-side install, activation, health verification, reconciliation, rollback, and recovery. The first fully governed deterministic deployment reached CANDIDATE_ACTIVE and DEPLOYMENT_HEALTHY on real hardware."
+  canonicalPath="/deployment"
+  jsonLd={jsonLd}
+>
+
+<!-- ── Page header ──────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="container">
+    <div class="label label-accent" style="margin-bottom: 16px;">Deterministic Deployment</div>
+    <h1>Governance you can deploy — deterministically, and prove it landed.</h1>
+    <p class="page-lead">
+      Governing AI is only useful if the governance itself is installed correctly, verifiably, and
+      reproducibly. InvarOS ships governance through a deterministic, air-gap-capable deployment
+      lifecycle: an immutable release, offline qualification, side-by-side install, activation, live
+      health verification, and a read-only reconciliation that classifies exactly what is running.
+    </p>
+  </div>
+</div>
+
+<!-- ── The milestone ────────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="notice notice-info" style="margin-bottom: 40px;">
+      <p>
+        <strong class="text-accent">First fully governed deterministic deployment completed.</strong>
+        On 26 July 2026, InvarOS executed the full lifecycle — from release construction through
+        deterministic reconciliation — on a real, privileged, systemd-managed server target. The
+        deployment reached <span class="mono">DEPLOYMENT_HEALTHY</span> and its reconciliation was
+        classified <span class="mono">CANDIDATE_ACTIVE</span>. Later qualification and promotion
+        gates (below) remain deliberately open.
+      </p>
+    </div>
+
+    <div class="section-header">
+      <div class="label label-neutral">Evidence of record</div>
+      <h2>What the deployment actually produced.</h2>
+      <p>
+        These are properties of the recorded deployment run, bound to an immutable release manifest.
+        We state exactly what was reached and what was not.
+      </p>
+    </div>
+
+    <dl class="kv">
+      <div class="kv-row"><dt>result</dt><dd><span class="mono">DEPLOYMENT_HEALTHY</span> — live identity and readiness verified</dd></div>
+      <div class="kv-row"><dt>reconciliation</dt><dd><span class="mono">CANDIDATE_ACTIVE</span> — the candidate release is the running deployment</dd></div>
+      <div class="kv-row"><dt>release manifest</dt><dd>immutable <span class="mono">release-manifest/v2</span>, 33 artifacts hash-bound</dd></div>
+      <div class="kv-row"><dt>target</dt><dd>x86_64 server, systemd, air-gapped deployment profile</dd></div>
+      <div class="kv-row"><dt>authority</dt><dd>Governance-authoritative · marker enforcement removed · Enterprise Math Provider required</dd></div>
+      <div class="kv-row"><dt>runtime</dt><dd>Governance Host started first, then the adapter and agent gateway, under systemd supervision</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ── The lifecycle ────────────────────────────────────────────────── -->
+<section style="background: var(--bg-1);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">The deployment lifecycle</div>
+      <h2>Every transition is deterministic and evidenced.</h2>
+      <p>
+        Deployment state advances through compare-and-swap transitions written atomically
+        (temporary file, fsync, atomic rename) with an append-only event journal. The default
+        operator workflow ends at <span class="mono">DEPLOYMENT_HEALTHY</span>. Qualification and
+        promotion are separate, explicit, gated steps.
+      </p>
+    </div>
+
+    <div class="state-track" style="margin-bottom: 24px;">
+      <span class="state-chip">BUILT</span><span class="state-arrow">→</span>
+      <span class="state-chip">REVIEWED</span><span class="state-arrow">→</span>
+      <span class="state-chip">ARTIFACT_QUALIFIED</span><span class="state-arrow">→</span>
+      <span class="state-chip">STAGED</span><span class="state-arrow">→</span>
+      <span class="state-chip">INSTALLED</span><span class="state-arrow">→</span>
+      <span class="state-chip">ACTIVATED</span><span class="state-arrow">→</span>
+      <span class="state-chip state-chip-reached">DEPLOYMENT_HEALTHY ✓</span>
+      <span class="state-arrow">→</span>
+      <span class="state-chip state-chip-gate">DEPLOYMENT_QUALIFIED</span>
+      <span class="state-arrow">→</span>
+      <span class="state-chip state-chip-gate">PROMOTED</span>
+    </div>
+    <p class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">
+      <span class="status-live">reached</span> &nbsp; states through DEPLOYMENT_HEALTHY.
+      &nbsp; <span class="status-roadmap">gate</span> &nbsp; DEPLOYMENT_QUALIFIED and PROMOTED
+      require operator-run rollback drills, a performance budget pass, and a soak run — not yet performed.
+    </p>
+
+    <div class="three-col" style="margin-top: 40px;">
+      <div class="card">
+        <h4>Immutable release</h4>
+        <p>A <span class="mono">release-manifest/v2</span> hash-binds a deployment layout, the governance authority, source commit state, and every artifact (path, hash, size, mode). Verification rejects missing, extra, symlinked, multiply-linked, writable, wrong-sized, wrong-mode, or wrong-hash files. The tarball is byte-reproducible.</p>
+      </div>
+      <div class="card">
+        <h4>Offline qualification</h4>
+        <p>Before install, the artifact passes offline manifest, regression, packaging, and authority-boundary checks — with no network. Governance and adapter regressions and the canonical-authority checks must pass.</p>
+      </div>
+      <div class="card">
+        <h4>Side-by-side install &amp; activation</h4>
+        <p>Installed under a versioned, root-owned release directory via staging and atomic rename. Activation selects exact regular files (no symlinked host artifacts), starts Governance first, and commits <span class="mono">ACTIVATED</span> only after the candidate is published and services start.</p>
+      </div>
+      <div class="card">
+        <h4>Health verification</h4>
+        <p>A separate, safely repeatable phase verifies installed identities, services, sockets, authenticated Governance health, the required Math Provider, adapter, plugin, and gateway before committing <span class="mono">DEPLOYMENT_HEALTHY</span>.</p>
+      </div>
+      <div class="card">
+        <h4>Transaction journal</h4>
+        <p>Activation, rollback, and recovery each maintain a durable transaction record and append-only phase journal identifying the release, manifest, layout, generation, backup manifest, operation, and last completed phase.</p>
+      </div>
+      <div class="card">
+        <h4>Immutable evidence</h4>
+        <p>Each phase writes uniquely named, no-clobber evidence. Partial evidence is never accepted or overwritten; a resumed workflow publishes a new observation rather than mutating an old one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Reconciliation ───────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="label label-accent">Reconciliation</div>
+      <h2>Read-only truth about what is running.</h2>
+      <p>
+        Reconciliation is a read-only observation. It compares lifecycle intent against release
+        identity, installed artifacts, running executables, services, sockets, authenticated
+        Governance readiness, Math Provider identity, backup evidence, and transaction phase — then
+        publishes one immutable classification. A successful run means the observation completed;
+        it does not by itself mean the candidate is active.
+      </p>
+    </div>
+
+    <div class="flow-diagram">
+      <div style="max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="flow-node flow-node-authority">
+          <h4>CANDIDATE_ACTIVE</h4>
+          <p>all candidate identity + readiness predicates pass</p>
+        </div>
+        <div class="flow-node">
+          <h4>PREVIOUS_RESTORED</h4>
+          <p>all restorable targets match the captured prior state</p>
+        </div>
+        <div class="flow-node">
+          <h4>MIXED</h4>
+          <p>a partial candidate or previous deployment is observed</p>
+        </div>
+        <div class="flow-node flow-node-deny">
+          <h4>UNKNOWN</h4>
+          <p>safety / identity / evidence / observability insufficient — never auto-recovered</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top: 40px;">
+      <div class="card">
+        <h4>Rollback</h4>
+        <p>
+          Four separable rollback layers exist: a Snapshot canary rollback through the local
+          protocol without restarting the agent gateway; Governance host/engine artifact rollback;
+          adapter/protocol artifact rollback; and full deployment rollback from the activation
+          inventory. Each verifies hashes, Snapshot and provider identity, and sockets, and confirms
+          that pre-rollback ALLOW cache entries and leases are not reused. A rollback whose
+          post-restore validation cannot complete commits <span class="mono">DEGRADED</span> —
+          never a false <span class="mono">ACTIVATED</span>.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Recovery</h4>
+        <p>
+          Recovery is a separate, explicit operator action. It consumes a reviewed reconciliation,
+          repeats the observation, rejects intervening changes, and performs only the selected
+          candidate or previous recovery. An <span class="mono">UNKNOWN</span> classification is
+          never recovered automatically, and every attempt preserves its input and result as
+          immutable evidence.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Honest status ────────────────────────────────────────────────── -->
+<section style="background: var(--bg-1);">
+  <div class="container container-narrow">
+    <div class="label label-warn" style="margin-bottom: 16px;">Honest status</div>
+    <h2 style="margin-bottom: 16px;">What is proven, and what is not — yet.</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 20px;">
+      The lifecycle is implemented and has run end-to-end to a healthy, reconciled, governed
+      deployment on real hardware. Beyond that, we make no claim we have not earned.
+    </p>
+    <ul class="comparison-list comparison-list-good" style="margin-bottom: 24px;">
+      <li>The full lifecycle executed from release construction to <span class="mono">CANDIDATE_ACTIVE</span> / <span class="mono">DEPLOYMENT_HEALTHY</span> on real hardware.</li>
+      <li>The release is immutable, byte-reproducible, and hash-verified.</li>
+      <li>Governance was the sole authority; the Enterprise Math Provider was required and present.</li>
+    </ul>
+    <ul class="comparison-list" style="color: var(--text-muted);">
+      <li>Not <span class="mono">DEPLOYMENT_QUALIFIED</span>: the live rollback drills, approved performance-budget pass, and soak run are operator-run gates that have not been performed.</li>
+      <li>Not <span class="mono">PROMOTED</span>: promotion additionally requires clean-source builds and an explicit operator promotion record.</li>
+      <li>Not described as production-ready. This is a demonstrated, evidenced deployment, not a general-availability claim.</li>
+    </ul>
+    <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="/governance" class="btn btn-secondary">How decisions are made</a>
+      <a href="/evidence" class="btn btn-secondary">See the evidence</a>
+      <a href="/contact" class="btn btn-primary">Plan a deployment</a>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
