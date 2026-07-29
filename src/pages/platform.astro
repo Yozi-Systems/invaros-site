@@ -256,7 +256,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           TPM/SGX/SEV hardware verification), assesses cross-tenant namespace
           trust contracts, and evaluates pod capability requests via the orchestrator.
           Fail-closed with <code>failurePolicy: Fail</code> and 10-second timeouts.
-          Helm chart includes rootless security context, liveness probes, and cert-manager TLS.
+          The <code>invaros-mcp-gateway</code> Helm chart packages this Python
+          FastMCP/ASGI integration surface with a rootless security context,
+          liveness probes, and cert-manager TLS. It is separate from the native Runtime.
         </p>
       </div>
 
@@ -281,10 +283,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span class="label label-accent">Implemented</span>
         </div>
         <p>
-          MCP stdio server, FastMCP HTTP server with <code>/k8s/admission</code> routing, an
+          MCP stdio server, InvarOS MCP Gateway (the FastMCP HTTP service) with
+          <code>/k8s/admission</code> routing, an
           OpenTelemetry offline evidence sidecar (local span/metric mapping, no live export),
           a local LangChain tool/runnable adapter (<code>InvarOSToolkit</code>), a Kubernetes
-          manifest generator, and Helm chart deployment. Nine offline evidence adapters in
+          manifest generator, and the <code>invaros-mcp-gateway</code> Helm chart. Nine offline evidence adapters in
           total — no live credentials or network calls in verified test paths. LangChain and
           MCP commitment tools are exposed via typed input schemas.
         </p>

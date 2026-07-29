@@ -48,7 +48,9 @@ The platform has two implementation layers:
 - ZK compliance claim wrapper
 - Structured refusal record generation (classified governance artifacts)
 - Asynchronous federation recognition (local/offline, no consensus protocol)
-- MCP stdio server and FastMCP HTTP server
+- MCP stdio server and InvarOS MCP Gateway, the separately packaged Python
+  FastMCP HTTP service (`invaros-mcp-gateway` Helm chart and image); it is not
+  the native Runtime
 - Nine offline evidence adapters, including a LangChain adapter (InvarOSToolkit) and an
   OpenTelemetry offline evidence adapter — local/offline governance boundaries, not live
   production integrations
@@ -63,7 +65,8 @@ The platform has two implementation layers:
 - The native runtime does not currently apply the full mathematical verification core inline
 - The invarosd receipts plugin is not orchestrated by the daemon; no receipt is generated
   automatically by topology discovery
-- The MCP Gateway Plugin (protocol interception) is a roadmap item, not yet built
+- A future native Runtime protocol-interception plugin is a roadmap item; it is
+  distinct from the implemented InvarOS MCP Gateway FastMCP deployment surface
 - The Local ZK Policy Evaluator Plugin is a roadmap item
 - The InvarOS Unified Control Plane and Policy Studio are roadmap items; no live
   control-plane actions or live runtime telemetry are implemented today

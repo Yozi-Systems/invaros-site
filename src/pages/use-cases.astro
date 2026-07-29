@@ -176,7 +176,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>Local evidence generation without cloud telemetry</li>
             <li>Physical transport protocols for recognition records</li>
             <li>Kubernetes admission controller in disconnected mode</li>
-            <li>Helm chart configuration for isolated cluster deployment</li>
+            <li><code>invaros-mcp-gateway</code> Helm chart configuration for isolated cluster deployment</li>
           </ul>
         </div>
         <div class="uc-applicability">
@@ -201,7 +201,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h3>Kubernetes Governance Integration</h3>
         <p>
           The InvarOS <code>ValidatingAdmissionWebhook</code> enforces governance boundaries
-          at pod admission time. Integration engagements configure the webhook handler,
+          at pod admission time through InvarOS MCP Gateway, the separate Python
+          FastMCP/ASGI integration service. Integration engagements configure the webhook handler,
           define SLSA attestation requirements, configure hardware attestation descriptor
           registries (structural validation, not live TPM/SGX/SEV verification), and set
           cross-tenant namespace trust contracts.

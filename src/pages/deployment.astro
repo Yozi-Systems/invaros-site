@@ -63,6 +63,15 @@ const jsonLd = {
       <div class="kv-row"><dt>authority</dt><dd>Governance-authoritative · marker enforcement removed · Enterprise Math Provider required</dd></div>
       <div class="kv-row"><dt>runtime</dt><dd>Governance Host started first, then the adapter and agent gateway, under systemd supervision</dd></div>
     </dl>
+    <div class="notice notice-info" style="margin-top: 32px;">
+      <p>
+        <strong class="text-accent">Kubernetes packaging:</strong>
+        the <code>invaros-mcp-gateway</code> Helm chart deploys the separate
+        Python FastMCP/ASGI integration service. It does not package the native
+        Runtime or Authority and is distinct from the historical systemd
+        deployment evidence described above.
+      </p>
+    </div>
   </div>
 </section>
 
