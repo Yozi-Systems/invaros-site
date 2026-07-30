@@ -39,10 +39,10 @@ const jsonLd = {
       <div class="label label-accent">Live-qualified · agent tool-call interception</div>
       <h2>Deterministic DENY and ALLOW, before the tool runs.</h2>
       <p>
-        InvarOS intercepts agent tool calls at the OpenClaw gateway and asks Governance for a
-        decision <em>before</em> the tool body can execute. Deterministic DENY, deterministic ALLOW
-        with a single correlated execution, fail-closed behavior when the governance daemon is
-        unavailable, and daemon/socket recovery have all been runtime-verified. Authored
+        InvarOS intercepts agent tool calls at the OpenClaw gateway and asks InvarOS Authority for
+        a decision <em>before</em> the tool body can execute. Deterministic DENY, deterministic ALLOW
+        with a single correlated execution, fail-closed behavior when Authority is
+        unavailable, and process/socket recovery have all been runtime-verified. Authored
         fault, rewrite, concurrency, and model-facing execution paths remain unverified.
       </p>
     </div>
@@ -55,13 +55,13 @@ const jsonLd = {
         </div>
         <div class="flow-arrow-v">↓<small>framed AF_UNIX authorization request</small></div>
         <div class="flow-node">
-          <h4>invarosd canonical adapter</h4>
-          <p>transport · lifecycle · never the authority</p>
+          <h4>Runtime Authorization API</h4>
+          <p>InvarOS Runtime · transport · lifecycle · never the authority</p>
         </div>
-        <div class="flow-arrow-v">↓<small>Local Governance Protocol</small></div>
+        <div class="flow-arrow-v">↓<small>Authority Client · Governance Protocol</small></div>
         <div class="flow-node flow-node-authority">
-          <h4>Governance Host (sole authority)</h4>
-          <p>Decision · Receipt · Lease → Math Provider when constrained</p>
+          <h4>InvarOS Authority (sole authority)</h4>
+          <p>Governance Engine · Decision · Receipt · Lease → Math Provider when constrained</p>
         </div>
         <div class="flow-arrow-v">↓</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
@@ -80,7 +80,7 @@ const jsonLd = {
     <div class="terminal">
       <div class="terminal-header">
         <div class="terminal-dots"><span></span><span></span><span></span></div>
-        <span class="terminal-title">openclaw + invarosd — governed authorization (qualified pilot evidence)</span>
+        <span class="terminal-title">openclaw + InvarOS Runtime — governed authorization (qualified pilot evidence)</span>
       </div>
       <div class="terminal-body">
 <span class="t-dim">request</span> <span class="t-cmd">probe-deny-001</span> <span class="t-key">tool</span>=<span class="t-str">invaros_probe_touch</span><br/>
@@ -97,7 +97,10 @@ const jsonLd = {
     </div>
     <p class="mono" style="color: var(--text-muted); font-size: var(--text-xs); margin-top: 16px;">
       Representative of the qualified OpenClaw authorization evidence (installed-system qualification
-      PASS, July 2026). Values shown are the recorded decision fields, not fabricated metrics.
+      PASS, July 2026). Values shown are the recorded decision fields, not fabricated metrics. The
+      recorded socket path uses <code>invarosd</code>, the legacy name at time of evidence for
+      InvarOS Runtime; the canonical path is
+      <code>/run/invaros-runtime/authorization.sock</code>. Recorded bytes are never rewritten.
     </p>
   </div>
 </section>
@@ -118,12 +121,12 @@ const jsonLd = {
       <div class="bento-cell">
         <div class="label label-accent" style="margin-bottom: 8px;">Governed path</div>
         <h4>Decision Receipt</h4>
-        <p>A signed record of a Decision, bound to the request, transaction, Snapshot, and mathematical verdict when one applies. Produced for every created governance transaction.</p>
+        <p>A signed record of a Decision, bound to the request, transaction, Snapshot, and mathematical verdict when one applies. Produced for every created governance transaction. Issued only by InvarOS Authority.</p>
       </div>
       <div class="bento-cell">
         <div class="label label-accent" style="margin-bottom: 8px;">Governed path</div>
         <h4>Authorization Lease</h4>
-        <p>Issued only for ALLOW. Single-use and correlated to the exact tool call, consumed through a claim → complete / abort / expire lifecycle.</p>
+        <p>Issued only for ALLOW, and only by InvarOS Authority. Single-use and correlated to the exact tool call, consumed through a claim → complete / abort / expire lifecycle.</p>
       </div>
       <div class="bento-cell">
         <div class="label label-accent" style="margin-bottom: 8px;">Governed path</div>
@@ -133,12 +136,12 @@ const jsonLd = {
       <div class="bento-cell">
         <div class="label label-accent" style="margin-bottom: 8px;">Edge runtime</div>
         <h4>TBoM topology artifact</h4>
-        <p>The invarosd topology plugin emits Edge Network Topology Profile artifacts per observation epoch, with host and topology fingerprints. <a href="/tbom">See the open standard →</a></p>
+        <p>The Runtime Topology Plugin emits Edge Network Topology Profile artifacts per observation epoch, with host and topology fingerprints. <a href="/tbom">See the open standard →</a></p>
       </div>
       <div class="bento-cell">
-        <div class="label label-accent" style="margin-bottom: 8px;">Edge runtime</div>
-        <h4>ES256 receipt (standalone)</h4>
-        <p>The receipts plugin generates and verifies ES256 (ECDSA P-256 + SHA-256) ContractEvent evidence. It is loadable today but not yet orchestrated into the edge daemon's automatic per-observation path.</p>
+        <div class="label label-accent" style="margin-bottom: 8px;">Runtime evidence</div>
+        <h4>Runtime Evidence Record (standalone)</h4>
+        <p>The Runtime Evidence Plugin generates and verifies ES256 (ECDSA P-256 + SHA-256) ContractEvent evidence records. It is loadable today but not yet orchestrated into the Runtime's automatic per-observation path. Runtime Evidence Records are operational evidence; they are not Decision Receipts.</p>
       </div>
       <div class="bento-cell">
         <div class="label label-accent" style="margin-bottom: 8px;">Enterprise pipeline</div>

@@ -58,7 +58,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>
           Enterprise AI deployments frequently introduce agent systems — LangChain pipelines,
           MCP-connected tools, AutoGPT-style automation — with limited visibility into the
-          resulting operational topology. InvarOS assessments deploy the invarosd daemon in
+          resulting operational topology. InvarOS assessments deploy InvarOS Runtime in
           observe-only mode to produce an authenticated TBoM of the infrastructure your AI
           systems touch: interfaces, bridges, agent composition, and capability registrations.
         </p>
@@ -93,7 +93,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h3>Topology Extraction and Environment Mapping</h3>
         <p>
           The first requirement for governing an AI system is understanding what it actually
-          connects to. Topology extraction deploys invarosd to systematically chart the
+          connects to. Topology extraction deploys InvarOS Runtime to systematically chart the
           execution environment — host interfaces, container bridges, virtual ethernet peers,
           and tunnel overlays — producing a machine-readable TBoM artifact.
         </p>
@@ -103,7 +103,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>Node inventory: bridge, physical, logical, tunnel, and neighbor nodes</li>
             <li>Edge map: bridge membership and connection relationships</li>
             <li>Host fingerprint and topology fingerprint per observation epoch</li>
-            <li>Optional ES256-signed evidence receipt via the invarosd receipts plugin</li>
+            <li>Optional ES256-signed Runtime Evidence Record via the Runtime Evidence Plugin</li>
           </ul>
         </div>
         <div class="uc-applicability">
@@ -306,7 +306,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="phase-number">Phase 1</div>
         <h4>Discovery Sweep</h4>
         <p style="font-size: var(--text-sm);">
-          Deploy invarosd in observe-only mode. Run topology extraction.
+          Deploy InvarOS Runtime in observe-only mode. Run topology extraction.
           Map undocumented agent flows and interface structures.
           Deliver authenticated TBoM artifact.
         </p>

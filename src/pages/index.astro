@@ -50,7 +50,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="terminal-dots">
               <span></span><span></span><span></span>
             </div>
-            <span class="terminal-title">invarosd — governed agent authorization</span>
+            <span class="terminal-title">InvarOS Runtime — governed agent authorization</span>
           </div>
           <div class="terminal-body">
 <span class="t-dim">request</span> <span class="t-cmd">probe-deny-001</span>  <span class="t-key">tool</span>=<span class="t-str">invaros_probe_touch</span><br/>
@@ -66,9 +66,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <p class="hero-terminal-caption">
           A real captured decision from InvarOS governing agent tool calls at the OpenClaw gateway.
-          Governance is the sole authority: it denies before the tool body can execute, allows only
-          with a signed Decision Receipt and single-use Authorization Lease, and fails closed if the
-          governance daemon is unavailable. No cloud connection required.
+          InvarOS Authority is the sole authority: it denies before the tool body can execute, allows
+          only with a signed Decision Receipt and single-use Authorization Lease, and the Runtime
+          fails closed if Authority is unavailable. No cloud connection required.
           <a href="/evidence">See the evidence →</a>
         </p>
       </div>
@@ -342,17 +342,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="layer-divider-line"></div>
       </div>
 
-      <div class="layer-card layer-daemon">
+      <div class="layer-card layer-runtime">
         <div class="layer-badge layer-badge-accent">Layer 2</div>
-        <h3>invarosd</h3>
+        <h3>InvarOS Runtime</h3>
         <p>
-          The portable native daemon and plugin runtime. Designed to deploy across enterprise,
+          The portable native plugin and local-service host. Designed to deploy across enterprise,
           server, edge, and micro-edge environments without architectural modification. Loads
           capabilities dynamically via a C ABI plugin boundary, produces TBoM artifacts locally
-          without a cloud connection, and carries the agent-authorization adapter that asks the
-          Governance Engine for a decision before a tool call executes. A canonical build removes any
-          lightweight fallback path so the deployed system decides through native Governance or not
-          at all.
+          without a cloud connection, and carries the Runtime Authorization API that asks
+          InvarOS Authority for a decision before a tool call executes. The Runtime holds no policy
+          evaluator of its own: the deployed system decides through Authority or not at all.
         </p>
         <div class="layer-deployments">
           <div class="deployment-badge">
@@ -410,7 +409,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Operational</div>
         <h4>Topology Bill of Materials (TBoM)</h4>
-        <p>A formal representation of the operational topology of an AI system — infrastructure, execution topology, agents, tools, capabilities, trust relationships, evidence, and governance boundaries. invarosd emits Edge Network Topology Profile TBoM artifacts per observation epoch, with topology and host fingerprints. <a href="/tbom">See the open standard →</a></p>
+        <p>A formal representation of the operational topology of an AI system — infrastructure, execution topology, agents, tools, capabilities, trust relationships, evidence, and governance boundaries. InvarOS Runtime emits Edge Network Topology Profile TBoM artifacts per observation epoch, with topology and host fingerprints. <a href="/tbom">See the open standard →</a></p>
       </div>
 
       <!-- Cell 2: Receipts -->
@@ -420,7 +419,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Implemented</div>
         <h4>Cryptographic Receipts</h4>
-        <p>Evidence receipts use sha256 fingerprints and ES256/ECDSA signing, with an optional HMAC-authenticated DSSE envelope for in-toto statements. CycloneDX 1.6 CBOM and ZK compliance claim wrappers are produced by the enterprise attestation pipeline. On invarosd, the receipts plugin is loadable and functional but not yet orchestrated into the daemon's automatic request path.</p>
+        <p>Decision Receipts and single-use Authorization Leases are issued by InvarOS Authority for every governed decision. Runtime Evidence Records use sha256 fingerprints and ES256/ECDSA signing, with an optional HMAC-authenticated DSSE envelope for in-toto statements. CycloneDX 1.6 CBOM and ZK compliance claim wrappers are produced by the enterprise attestation pipeline. On the Runtime, the Evidence Plugin is loadable and functional but not yet orchestrated into the Runtime's automatic request path.</p>
       </div>
 
       <!-- Cell 3: Math Core -->
@@ -440,7 +439,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <div class="label label-accent" style="margin-bottom: 8px;">Operational</div>
         <h4>Native Plugin Architecture</h4>
-        <p>invarosd loads capabilities dynamically at runtime via a strict C ABI isolation boundary. Shared objects (.so files) attach to the daemon without recompilation or service restart. The topology discovery plugin is operational; the receipts plugin (ES256 ContractEvent generation/verification) is loadable and functional but not yet orchestrated into the daemon's automatic request path. This boundary enables proprietary mathematical solvers to be distributed as protected compiled plugins while the host daemon remains separately deployable.</p>
+        <p>InvarOS Runtime loads capabilities dynamically at runtime via a strict C ABI isolation boundary. Shared objects (.so files) attach to the Runtime without recompilation or service restart. The topology discovery plugin is operational; the Runtime Evidence Plugin (ES256 ContractEvent generation/verification) is loadable and functional but not yet orchestrated into the Runtime's automatic request path. This boundary enables proprietary mathematical solvers to be distributed as protected compiled plugins while the host Runtime remains separately deployable.</p>
       </div>
 
       <!-- Cell 5: K8s -->
@@ -530,7 +529,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="topo-header">
           <div>
             <h4>Dell x86_64 Linux Server</h4>
-            <div class="topo-meta">invarosd topology plugin · Edge Network Topology Profile 3.0.0 (frozen legacy)</div>
+            <div class="topo-meta">Runtime Topology Plugin · Edge Network Topology Profile 3.0.0 (frozen legacy)</div>
           </div>
           <span class="status-live">Deployed</span>
         </div>
@@ -583,7 +582,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="topo-header">
           <div>
             <h4>GL-MT3000 OpenWrt Edge Router</h4>
-            <div class="topo-meta">invarosd topology plugin · Edge Network Topology Profile 3.0.0 (frozen legacy)</div>
+            <div class="topo-meta">Runtime Topology Plugin · Edge Network Topology Profile 3.0.0 (frozen legacy)</div>
           </div>
           <span class="status-live">Deployed</span>
         </div>
@@ -1035,7 +1034,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   background: rgba(70, 130, 200, 0.04);
 }
 
-.layer-daemon {
+.layer-runtime {
   border-color: var(--accent-mid);
   background: var(--accent-dim);
 }

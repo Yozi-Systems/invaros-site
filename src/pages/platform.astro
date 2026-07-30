@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Platform"
-  description="InvarOS platform architecture: Enterprise governance platform and invarosd native runtime. Mathematical verification, policy compilation, TBoM, Kubernetes admission, and asynchronous air-gapped federation."
+  description="InvarOS platform architecture: the Enterprise governance platform, InvarOS Authority, and the native InvarOS Runtime. Mathematical verification, policy compilation, TBoM, Kubernetes admission, and asynchronous air-gapped federation."
   canonicalPath="/platform"
 >
 
@@ -17,7 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       InvarOS is a unified Infrastructure Governance platform built in two complementary layers.
       The Enterprise platform provides the native Governance Engine that authorizes agent actions
       before execution, the mathematical verification core it evaluates with, policy compilation,
-      and compliance infrastructure. The invarosd runtime grounds those capabilities in physical,
+      and compliance infrastructure. The InvarOS Runtime grounds those capabilities in physical,
       deployable reality and carries governance decisions to the point of execution — the same
       model from a developer workstation to air-gapped and sovereign environments.
     </p>
@@ -28,8 +28,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section>
   <div class="container">
     <div class="platform-arch-svg" aria-label="InvarOS platform architecture diagram">
-      <svg viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img">
-        <title>InvarOS two-layer platform architecture</title>
+      <svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img">
+        <title>InvarOS three-layer platform architecture</title>
 
         <!-- Layer 1 box: Enterprise -->
         <rect x="20" y="20" width="920" height="140" rx="8" fill="#182030" stroke="#2a3a50" stroke-width="1"/>
@@ -66,40 +66,69 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <text x="816" y="114" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">in-toto / ZK Claims</text>
         <text x="816" y="128" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Implemented</text>
 
-        <!-- Connector arrow -->
+        <!-- Connector: Enterprise → Authority -->
         <line x1="480" y1="160" x2="480" y2="195" stroke="#2a3a50" stroke-width="1" stroke-dasharray="4,3"/>
         <polygon points="474,192 480,202 486,192" fill="#2a3a50"/>
-        <text x="495" y="181" font-family="'JetBrains Mono', monospace" font-size="9" fill="#4d5f72">C ABI · .so plugins</text>
+        <text x="495" y="181" font-family="'JetBrains Mono', monospace" font-size="9" fill="#4d5f72">hosts engine · math provider</text>
 
-        <!-- Layer 2 box: invarosd -->
-        <rect x="20" y="200" width="920" height="120" rx="8" fill="#0d1a14" stroke="#004830" stroke-width="1.5"/>
-        <text x="36" y="224" font-family="'JetBrains Mono', monospace" font-size="10" fill="#00c8a0" letter-spacing="1" opacity="0.6">LAYER 2 — invarosd NATIVE RUNTIME</text>
+        <!-- Layer 2 box: InvarOS Authority -->
+        <rect x="20" y="200" width="920" height="120" rx="8" fill="#141018" stroke="#4a3060" stroke-width="1.5"/>
+        <text x="36" y="224" font-family="'JetBrains Mono', monospace" font-size="10" fill="#b08cd0" letter-spacing="1" opacity="0.7">LAYER 2 — INVAROS AUTHORITY — SOLE DECISION SERVICE</text>
+
+        <rect x="36" y="234" width="220" height="72" rx="6" fill="#0f0c14" stroke="#4a3060" stroke-width="1"/>
+        <text x="146" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Governance Engine</text>
+        <text x="146" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Snapshot · Session · Decision</text>
+        <text x="146" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#b08cd0">Implemented</text>
+
+        <rect x="274" y="234" width="220" height="72" rx="6" fill="#0f0c14" stroke="#4a3060" stroke-width="1"/>
+        <text x="384" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Enterprise Math Provider</text>
+        <text x="384" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Evaluates · never authorizes</text>
+        <text x="384" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#b08cd0">Implemented</text>
+
+        <rect x="512" y="234" width="200" height="72" rx="6" fill="#0f0c14" stroke="#4a3060" stroke-width="1"/>
+        <text x="612" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Signer &amp; Journal</text>
+        <text x="612" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Decision Receipts · Leases</text>
+        <text x="612" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#b08cd0">Implemented</text>
+
+        <rect x="730" y="234" width="194" height="72" rx="6" fill="#0f0c14" stroke="#4a3060" stroke-width="1"/>
+        <text x="827" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Protocol Endpoint</text>
+        <text x="827" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Peer-authenticated AF_UNIX</text>
+        <text x="827" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#b08cd0">Implemented</text>
+
+        <!-- Connector: Authority ↔ Runtime -->
+        <line x1="480" y1="320" x2="480" y2="355" stroke="#4a3060" stroke-width="1"/>
+        <polygon points="474,323 480,313 486,323" fill="#4a3060"/>
+        <text x="495" y="341" font-family="'JetBrains Mono', monospace" font-size="9" fill="#7a6090">Authority Client · Governance Protocol</text>
+
+        <!-- Layer 3 box: InvarOS Runtime -->
+        <rect x="20" y="360" width="920" height="120" rx="8" fill="#0d1a14" stroke="#004830" stroke-width="1.5"/>
+        <text x="36" y="384" font-family="'JetBrains Mono', monospace" font-size="10" fill="#00c8a0" letter-spacing="1" opacity="0.6">LAYER 3 — INVAROS RUNTIME (NATIVE) — ENFORCES, NEVER DECIDES</text>
 
         <!-- Runtime components -->
-        <rect x="36" y="234" width="180" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
-        <text x="126" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Plugin Host Daemon</text>
-        <text x="126" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">C ABI isolation boundary</text>
-        <text x="126" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Operational</text>
+        <rect x="36" y="394" width="180" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
+        <text x="126" y="417" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Plugin Host</text>
+        <text x="126" y="433" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">C ABI isolation boundary</text>
+        <text x="126" y="449" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Operational</text>
 
-        <rect x="234" y="234" width="160" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
-        <text x="314" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Topology Plugin</text>
-        <text x="314" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">TBoM 3.0.0 discovery</text>
-        <text x="314" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Operational</text>
+        <rect x="234" y="394" width="160" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
+        <text x="314" y="417" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Topology Plugin</text>
+        <text x="314" y="433" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">TBoM 3.0.0 discovery</text>
+        <text x="314" y="449" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Operational</text>
 
-        <rect x="412" y="234" width="160" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
-        <text x="492" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Receipts Plugin</text>
-        <text x="492" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Cryptographic receipts</text>
-        <text x="492" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Loadable · not orchestrated</text>
+        <rect x="412" y="394" width="160" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
+        <text x="492" y="417" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Evidence Plugin</text>
+        <text x="492" y="433" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Runtime Evidence Records</text>
+        <text x="492" y="449" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Loadable · not orchestrated</text>
 
-        <rect x="590" y="234" width="160" height="72" rx="6" fill="#080f0d" stroke="#1a3028" stroke-width="1" stroke-dasharray="3,2"/>
-        <text x="670" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#4d5f72" font-weight="600">ZK Evaluator Plugin</text>
-        <text x="670" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">Inline policy enforcement</text>
-        <text x="670" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#e09030">Roadmap</text>
+        <rect x="590" y="394" width="160" height="72" rx="6" fill="#080f0d" stroke="#1a3028" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="670" y="417" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#4d5f72" font-weight="600">ZK Evaluator Plugin</text>
+        <text x="670" y="433" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">Inline policy enforcement</text>
+        <text x="670" y="449" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#e09030">Roadmap</text>
 
-        <rect x="768" y="234" width="172" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
-        <text x="854" y="257" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Authorization Adapter</text>
-        <text x="854" y="273" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Agent tool-call interception</text>
-        <text x="854" y="289" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Live-qualified</text>
+        <rect x="768" y="394" width="172" height="72" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
+        <text x="854" y="417" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Authorization API</text>
+        <text x="854" y="433" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Agent tool-call interception</text>
+        <text x="854" y="449" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Live-qualified</text>
       </svg>
     </div>
     <p class="arch-caption">
@@ -139,6 +168,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           lifecycle. Governance is the sole authorization authority; the mathematical core evaluates
           but never authorizes. Reached against real agent tool calls at the OpenClaw gateway.
           Governance milestones 0–6 implemented and committed. <a href="/governance">Deterministic governance →</a>
+        </p>
+      </div>
+      <div class="cap-item">
+        <div class="cap-item-header">
+          <h4>InvarOS Authority</h4>
+          <span class="label label-accent">Implemented · Live-qualified</span>
+        </div>
+        <p>
+          <code>invaros-authority</code> is the deployable process that hosts the Governance
+          Engine and is the <strong>sole issuer</strong> of Decisions, Decision Receipts, and
+          Authorization Leases. It owns Snapshot validation, activation, rollback and retirement,
+          session and transaction lifecycle, signer and journal custody, and the peer-authenticated
+          Governance Protocol endpoint. It calls the Enterprise Math Provider when a Snapshot
+          declares a constraint. Mathematics evaluates; Authority decides. InvarOS Runtime and
+          other trusted clients reach it through the Authority Client; no client may issue a
+          decision of its own.
         </p>
       </div>
       <div class="cap-item">
@@ -208,7 +253,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           recognition records, and receipts are separate governance artifacts that reference a
           TBoM's fingerprint — they are not fields inside it. <code>TrustManifest</code>,
           <code>SkillCard</code>, and <code>LocalRegistryCatalog</code> structures are validated
-          with sha256 canonical hashing. The invarosd topology plugin produces Edge Network
+          with sha256 canonical hashing. The Runtime Topology Plugin produces Edge Network
           Topology Profile 3.0.0 artifacts per observation epoch — a measured record, not a
           configuration blueprint.
         </p>
@@ -296,16 +341,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 </section>
 
-<!-- ── invarosd Runtime ──────────────────────────────────────────────── -->
-<section class="daemon-section">
+<!-- ── InvarOS Runtime ───────────────────────────────────────────────── -->
+<section class="runtime-section">
   <div class="container">
     <div class="section-header">
-      <div class="label label-accent">invarosd</div>
-      <h2>Native runtime and plugin host</h2>
+      <div class="label label-accent">invaros-runtime</div>
+      <h2>InvarOS Runtime — native plugin and local-service host</h2>
       <p>
-        The invarosd daemon is the deployment and extension substrate for the enterprise
+        InvarOS Runtime is the deployment and extension substrate for the enterprise
         platform. It operates without requiring a persistent cloud connection and has been
-        compiled and deployed on heterogeneous hardware.
+        compiled and deployed on heterogeneous hardware. It hosts plugins and local service
+        APIs and forwards governance requests to InvarOS Authority; it never decides.
       </p>
     </div>
 
@@ -353,7 +399,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <td><span class="status-live">Implemented</span></td>
             </tr>
             <tr>
-              <td>Receipts plugin (ES256 ContractEvent generate/verify)</td>
+              <td>Runtime Evidence Plugin (ES256 ContractEvent generate/verify)</td>
               <td><span class="status-warn">Loadable, not orchestrated</span></td>
             </tr>
             <tr>
@@ -365,7 +411,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <td><span class="status-warn">Packaging (smoke)</span></td>
             </tr>
             <tr>
-              <td>invarosd ctest suite (14/14)</td>
+              <td>InvarOS Runtime ctest suite (14/14)</td>
               <td><span class="status-live">Passing</span></td>
             </tr>
             <tr>
@@ -392,7 +438,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             The GL-MT3000 runs OpenWrt on a MediaTek MT7981 (AArch64) processor with limited
             CPU and memory. JVM, V8, and WebAssembly runtime overhead is not viable on this
             hardware. The
-            native C daemon executes with minimal footprint, enabling governance capabilities
+            native C Runtime executes with minimal footprint, enabling governance capabilities
             that cannot be delivered by application-tier runtimes on constrained hardware.
           </p>
         </div>
@@ -408,7 +454,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="card">
           <h4 style="margin-bottom: 8px; font-size: var(--text-base);">Substrate for enterprise capabilities</h4>
           <p style="font-size: var(--text-sm);">
-            invarosd is not an independent product — it is the physical enforcement and
+            InvarOS Runtime is not an independent product — it is the physical enforcement and
             evidence-gathering layer that grounds the mathematical enterprise platform
             in deployed reality. The enterprise platform's ZK schemas, policy fingerprints,
             and TBoM artifacts are designed to flow down to the native runtime as compiled
@@ -426,12 +472,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="notice notice-warn">
       <p>
         <strong class="text-warn">On roadmap honesty:</strong>
-        The integration bridge between the enterprise Governance Engine and the native runtime
-        now exists: the invarosd authorization adapter carries governance-authoritative DENY / ALLOW
-        decisions, signed Decision Receipts, and Authorization Leases, and has been live-qualified
+        The path between the Governance Engine and the native Runtime now exists: the Runtime
+        Authorization API carries InvarOS Authority's DENY / ALLOW decisions, signed Decision
+        Receipts, and Authorization Leases, and has been live-qualified
         against agent tool calls at the OpenClaw gateway. Two things remain deliberately scoped:
-        on the standalone edge topology path, the ES256 receipts plugin is loadable but not yet
-        orchestrated into an automatic per-observation flow; and InvarOS does not provide
+        on the standalone edge topology path, the ES256 Runtime Evidence Plugin is loadable but
+        not yet orchestrated into an automatic per-observation flow; and InvarOS does not provide
         self-service software downloads, a hosted SaaS portal, or live TPM quote-chain hardware
         attestation. Authored fault, rewrite, concurrency, and model-facing execution paths of the
         governed pilot are not yet verified. We say precisely what is built and what is not.
@@ -561,7 +607,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   padding-top: 1px;
 }
 
-.daemon-section {
+.runtime-section {
   background: var(--bg-1);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);

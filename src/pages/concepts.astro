@@ -45,6 +45,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="#plugin-based-governance">Plugin-Based Governance</a>
       <a href="#non-dependency-mapping">Non-Dependency Mapping</a>
       <a href="#unified-control-plane">Unified Control Plane</a>
+      <a href="#component-vocabulary">Component Vocabulary</a>
     </nav>
   </div>
 </div>
@@ -70,7 +71,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>
           InvarOS starts from a different premise. Governance belongs in the same category
           as networking, storage, and compute — it is a property of the infrastructure, not
-          a policy applied on top of it. The invarosd daemon runs directly on host network
+          a policy applied on top of it. InvarOS Runtime runs directly on host network
           interfaces. Evidence is generated at the hardware level. The enforcement surface is
           the substrate on which agents run, not a wrapper around them.
         </p>
@@ -104,7 +105,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
         <p>
           The scope of a TBoM is determined by the deployment context. At minimum, the TBoM
-          produced by invarosd's topology discovery plugin contains a graph of discovered
+          produced by the Runtime Topology Plugin contains a graph of discovered
           network interfaces, bridges, tunnels, and physical links, together with their
           operational state and a cryptographic fingerprint. In a full enterprise deployment,
           the TBoM extends to model the entire AI operational environment: which agents are
@@ -353,7 +354,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>
           A native runtime operates at the operating system level, compiled to native machine
           code for the target architecture, without an intermediate interpreter, virtual
-          machine, or managed language runtime. The invarosd daemon is a native C binary.
+          machine, or managed language runtime. InvarOS Runtime is a native C binary.
           This allows it to operate across the full deployment continuum — from enterprise
           server environments to constrained edge and micro-edge hardware — without
           architectural modification.
@@ -387,15 +388,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           Plugin-based governance is the principle that governance capabilities should be
           modular, independently deployable, and capable of being updated without restarting
           the host process. InvarOS implements this through the C ABI plugin boundary in
-          invarosd. The daemon is the host; capabilities are plugins loaded as shared objects
-          at runtime.
+          InvarOS Runtime. The Runtime is the host; capabilities are plugins loaded as shared
+          objects at runtime.
         </p>
         <p>
-          The current operational plugins are topology discovery and receipt generation.
+          The current operational plugins are topology discovery and Runtime evidence generation.
           Future plugins will implement local policy evaluation, MCP protocol interception,
           and additional transport layers. Each capability can be updated independently — a
           new topology plugin with support for additional interface types does not require
-          modifying or recompiling the daemon.
+          modifying or recompiling the Runtime.
         </p>
         <p>
           The practical consequence is that governance infrastructure can evolve in production
@@ -457,7 +458,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           it spans. This is a <strong>direction, not a shipped capability</strong>: no live
           control-plane actions or live runtime telemetry are implemented today. It currently
           exists as a concept referenced in the enterprise shell navigation, in this concepts
-          page, and in invarosd R&amp;D planning.
+          page, and in Runtime R&amp;D planning.
         </p>
         <p>
           The design intent is that each node produces governance objects locally, with no
@@ -474,6 +475,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </article>
 
+    <!-- 13: Component Vocabulary -->
+    <article class="concept" id="component-vocabulary">
+      <div class="concept-header">
+        <div class="concept-num mono">13</div>
+        <h2>Component Vocabulary</h2>
+      </div>
+      <div class="concept-body">
+        <p>
+          InvarOS names components by what they are permitted to do, not by where they run.
+          Two deployable processes carry the platform's governance behaviour, and they are not
+          interchangeable.
+        </p>
+        <p>
+          <strong>InvarOS Runtime</strong> (<code>invaros-runtime</code>) is the portable
+          native host for plugins and local platform services. It discovers topology, hosts
+          the evidence plugin, exposes the local authorization API, and forwards governance
+          requests. It holds no policy evaluator and issues no decisions.
+          <strong>InvarOS Authority</strong> (<code>invaros-authority</code>) is the sole
+          governance decision service. It hosts the <strong>Governance Engine</strong>, calls
+          the <strong>Enterprise Math Provider</strong> when a Snapshot declares a constraint,
+          and is the only component that issues Decision Receipts and Authorization Leases.
+          Mathematics evaluates; Authority decides.
+        </p>
+        <p>
+          <strong>InvarOS MCP Gateway</strong> (<code>invaros-mcp-gateway</code>) is the
+          separately packaged Python FastMCP/ASGI integration service. It is an application
+          gateway, not the Runtime. Runtime and other trusted clients reach Authority through
+          the <strong>Authority Client</strong> over the versioned
+          <strong>Governance Protocol</strong>.
+        </p>
+        <p>
+          Earlier material used different names. <code>invarosd</code> is the legacy name for
+          InvarOS Runtime and <code>invarosd-v2</code> is the legacy name for InvarOS
+          Authority; "edge daemon" and "Governance Host" are retired descriptions, and
+          <code>receipts.so</code> is now <code>evidence.so</code>. Those names are retained
+          as compatibility aliases and remain in published evidence, captured logs, and
+          release records, where they are the legacy name at time of evidence. Recorded bytes
+          are never rewritten to match current vocabulary; verification always uses the
+          original data.
+        </p>
+      </div>
+    </article>
+
   </div>
 </div>
 
@@ -484,7 +528,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2 style="margin-bottom: 16px;">See the platform that implements these concepts.</h2>
     <p style="margin: 0 auto var(--sp-5);">
       The Architecture page shows the system layers, deployment diagrams, and captured
-      topology evidence produced by invarosd on real hardware.
+      topology evidence produced by InvarOS Runtime on real hardware.
     </p>
     <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
       <a href="/architecture" class="btn btn-primary">Explore Architecture</a>

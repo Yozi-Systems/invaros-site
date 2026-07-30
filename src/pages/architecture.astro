@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Architecture"
-  description="InvarOS system architecture: native invarosd runtime, enterprise platform layers, server and edge deployment, topology artifacts, evidence pipelines, and air-gapped federation model."
+  description="InvarOS system architecture: the native InvarOS Runtime, InvarOS Authority, enterprise platform layers, server and edge deployment, topology artifacts, evidence pipelines, and air-gapped federation model."
   canonicalPath="/architecture"
 >
 
@@ -14,9 +14,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="label label-neutral" style="margin-bottom: 16px;">Architecture</div>
     <h1>System Architecture</h1>
     <p class="page-lead">
-      Diagram-led documentation of the InvarOS platform: from the native invarosd daemon
-      running on real hardware, through the enterprise orchestration and policy layer,
-      to the air-gapped evidence and federation model.
+      Diagram-led documentation of the InvarOS platform: from the native InvarOS Runtime
+      running on real hardware, through InvarOS Authority and the enterprise orchestration
+      and policy layer, to the air-gapped evidence and federation model.
     </p>
   </div>
 </div>
@@ -54,18 +54,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <text x="450" y="110" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#00c8a0" letter-spacing="1">InvarOS</text>
 
         <!-- Enterprise box inside InvarOS -->
-        <rect x="315" y="124" width="270" height="90" rx="6" fill="#121820" stroke="#212d3d" stroke-width="1"/>
-        <text x="450" y="148" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Enterprise Platform</text>
-        <text x="450" y="165" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Math Core · Policy · TBoM · K8s</text>
-        <text x="450" y="181" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Attestation · Federation · Trust SDK</text>
-        <text x="450" y="200" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">C++20 / Python · Proprietary core</text>
+        <rect x="315" y="118" width="270" height="66" rx="6" fill="#121820" stroke="#212d3d" stroke-width="1"/>
+        <text x="450" y="138" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">Enterprise Platform</text>
+        <text x="450" y="154" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Math Core · Policy · TBoM · K8s</text>
+        <text x="450" y="170" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#4d5f72">C++20 / Python · Proprietary core</text>
 
-        <!-- invarosd box inside InvarOS -->
-        <rect x="315" y="228" width="270" height="90" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
-        <text x="450" y="252" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">invarosd</text>
-        <text x="450" y="269" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Native daemon · C ABI plugin host</text>
-        <text x="450" y="285" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · receipts.so · ...</text>
-        <text x="450" y="302" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Dell x86_64 + GL-MT3000 deployed</text>
+        <!-- InvarOS Authority box inside InvarOS -->
+        <rect x="315" y="192" width="270" height="66" rx="6" fill="#141018" stroke="#4a3060" stroke-width="1"/>
+        <text x="450" y="212" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">InvarOS Authority</text>
+        <text x="450" y="228" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Governance Engine · Enterprise Math Provider</text>
+        <text x="450" y="244" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#b08cd0">Sole issuer of Decisions · Receipts · Leases</text>
+
+        <!-- InvarOS Runtime box inside InvarOS -->
+        <rect x="315" y="266" width="270" height="66" rx="6" fill="#080f0d" stroke="#004830" stroke-width="1"/>
+        <text x="450" y="286" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="600">InvarOS Runtime</text>
+        <text x="450" y="302" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">Plugin host · topology.so · evidence.so</text>
+        <text x="450" y="318" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#00c8a0">Dell x86_64 + GL-MT3000 deployed</text>
+
+        <!-- Runtime → Authority: Governance Protocol -->
+        <line x1="450" y1="266" x2="450" y2="258" stroke="#4a3060" stroke-width="1"/>
+        <polygon points="445,262 450,254 455,262" fill="#4a3060"/>
 
         <!-- Arrow: InvarOS → Evidence Store -->
         <line x1="605" y1="200" x2="710" y2="200" stroke="#2a3a50" stroke-width="1"/>
@@ -111,12 +119,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
     <div class="notice notice-info" style="margin-top: var(--sp-4);">
       <p>
+        <strong class="text-accent">Component boundary:</strong>
+        <strong>InvarOS Runtime</strong> (<code>invaros-runtime</code>) is the native plugin
+        and local-service host. It enforces and forwards; it never decides.
+        <strong>InvarOS Authority</strong> (<code>invaros-authority</code>) is the sole
+        governance decision service: it hosts the Governance Engine, calls the Enterprise Math
+        Provider when a Snapshot declares a constraint, and issues every Decision Receipt and
+        Authorization Lease. Runtime reaches Authority through the Authority Client over the
+        versioned Governance Protocol.
+      </p>
+      <p>
         <strong class="text-accent">MCP deployment boundary:</strong>
         InvarOS MCP Gateway is the separate Python FastMCP/ASGI integration
         service used for <code>/mcp</code>, <code>/health</code>, and optional
         <code>/k8s/admission</code> endpoints. Its Helm chart and image are
         <code>invaros-mcp-gateway</code>. It is not the native InvarOS Runtime
-        plugin host and it is not the governance Authority.
+        plugin host and it is not the Authority.
       </p>
     </div>
   </div>
@@ -131,7 +149,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>
         Beneath the agent, an interception point asks the Governance Engine for a decision before a
         tool call executes. Governance is the sole authority; the mathematical core is a required
-        evaluator; the edge adapter is transport and lifecycle, never authority.
+        evaluator; the Runtime Authorization API is transport and lifecycle, never authority.
       </p>
     </div>
 
@@ -139,9 +157,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="flow-col">
         <div class="flow-node"><h4>Agent tool call</h4><p>OpenClaw before_tool_call hook</p></div>
         <div class="flow-arrow-v">↓<small>framed AF_UNIX request</small></div>
-        <div class="flow-node"><h4>invarosd authorization adapter</h4><p>transport · lifecycle</p></div>
-        <div class="flow-arrow-v">↓<small>Local Governance Protocol</small></div>
-        <div class="flow-node flow-node-authority"><h4>Governance Host — sole authority</h4><p>Snapshot → Decision → Receipt → Lease</p></div>
+        <div class="flow-node"><h4>Runtime Authorization API</h4><p>InvarOS Runtime · transport · lifecycle</p></div>
+        <div class="flow-arrow-v">↓<small>Authority Client · Governance Protocol</small></div>
+        <div class="flow-node flow-node-authority"><h4>InvarOS Authority — sole authority</h4><p>Governance Engine · Snapshot → Decision → Receipt → Lease</p></div>
         <div class="flow-arrow-v">↓<small>only when the Snapshot declares a constraint</small></div>
         <div class="flow-node flow-node-math"><h4>Enterprise Math Provider</h4><p>structural_legality · evaluates, never authorizes</p></div>
         <div class="flow-arrow-v">↓</div>
@@ -163,15 +181,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="label label-accent">Deployment Architecture</div>
       <h2>Server and edge deployments</h2>
       <p>
-        invarosd has been compiled and run on two hardware targets with different system
+        InvarOS Runtime has been compiled and run on two hardware targets with different system
         configurations. Edge Network Topology Profile 4.0.0 (Internal Full and Public Minimal
-        projections, shown below) was qualified live on the native invarosd runtime in an
+        projections, shown below) was qualified live on the native Runtime in an
         air-gapped environment; the earlier on-device captures in the diagrams below are the frozen
         legacy Profile 3.0.0 of the <a href="/tbom">open TBoM standard</a>. The GL-MT3000 OpenWrt
         build is cross-built and packaged for the micro-edge target; a device-matched GL-MT3000
-        Profile 4.0.0 runtime is a qualification gate in progress. A separately loadable receipts
-        plugin generates ES256-signed evidence but is not yet orchestrated into the standalone
-        daemon's automatic request path.
+        Profile 4.0.0 runtime is a qualification gate in progress. A separately loadable Runtime
+        Evidence Plugin generates ES256-signed evidence records but is not yet orchestrated into
+        the standalone Runtime's automatic request path. These captures were produced before the
+        component was renamed; the recorded artifacts name it <code>invarosd</code>, which is the
+        legacy name at time of evidence, and their bytes are unchanged.
       </p>
     </div>
 
@@ -207,10 +227,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <text x="200" y="161" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#e2eaf2" font-weight="600">docker0 — container bridge</text>
             <text x="200" y="178" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">172.17.x.x · node_bridge · MTU 1500</text>
 
-            <!-- invarosd -->
+            <!-- InvarOS Runtime -->
             <rect x="30" y="210" width="340" height="90" rx="6" fill="#080f0d" stroke="#00c8a0" stroke-width="1"/>
-            <text x="200" y="235" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="700">invarosd</text>
-            <text x="200" y="252" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · receipts.so</text>
+            <text x="200" y="235" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="700">InvarOS Runtime</text>
+            <text x="200" y="252" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · evidence.so</text>
             <text x="200" y="268" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">host: 044eb029… · topo: 93c9dec0…</text>
             <text x="200" y="284" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#00c8a0">Discovers: wlp3s0 · tailscale0 · enp2s0</text>
             <text x="200" y="297" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">edge_network_topology 3.0.0 (legacy)</text>
@@ -260,10 +280,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <text x="200" y="157" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="#e2eaf2" font-weight="600">br-lan — LAN bridge</text>
             <text x="200" y="174" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">192.168.x.1 · node_bridge · VLAN 800</text>
 
-            <!-- invarosd -->
+            <!-- InvarOS Runtime -->
             <rect x="30" y="206" width="340" height="100" rx="6" fill="#080f0d" stroke="#00c8a0" stroke-width="1"/>
-            <text x="200" y="231" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="700">invarosd</text>
-            <text x="200" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · receipts.so</text>
+            <text x="200" y="231" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#e2eaf2" font-weight="700">InvarOS Runtime</text>
+            <text x="200" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="#7a8fa8">topology.so · evidence.so</text>
             <text x="200" y="264" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#4d5f72">host: ca1d805c… · topo: a92137f8…</text>
             <text x="200" y="280" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#00c8a0">Discovers: ra0 · rax0 · apcli0 · br-guest</text>
             <text x="200" y="294" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#00c8a0">edge_network_topology 3.0.0 (legacy)</text>
@@ -296,7 +316,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="flow-step">
         <div class="flow-number">01</div>
         <h4>Topology Discovery</h4>
-        <p>invarosd topology plugin scans host interfaces via netlink. Nodes classified as bridge, physical, logical, tunnel, or neighbor. Edges inferred from bridge membership.</p>
+        <p>The Runtime Topology Plugin scans host interfaces via netlink. Nodes classified as bridge, physical, logical, tunnel, or neighbor. Edges inferred from bridge membership.</p>
         <div class="flow-output">
           <code>topology_tbom.v1 · topology_fingerprint</code>
         </div>
@@ -304,8 +324,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="flow-arrow">→</div>
       <div class="flow-step">
         <div class="flow-number">02</div>
-        <h4>Receipt Generation (standalone)</h4>
-        <p>The receipts plugin generates and verifies ES256 (ECDSA P-256 + SHA-256) signed ContractEvent evidence. It is loadable today but not yet orchestrated by the daemon into an automatic per-observation flow.</p>
+        <h4>Runtime Evidence Generation (standalone)</h4>
+        <p>The Runtime Evidence Plugin generates and verifies ES256 (ECDSA P-256 + SHA-256) signed ContractEvent evidence records. It is loadable today but not yet orchestrated by the Runtime into an automatic per-observation flow. These are operational Runtime Evidence Records; Decision Receipts are issued only by InvarOS Authority.</p>
         <div class="flow-output">
           <code>ContractEvent · ES256</code>
         </div>
@@ -340,7 +360,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2>Real Profile 4.0.0 artifacts — two disclosure projections</h2>
       <p>
         These are excerpts from validated, live Edge Network Topology Profile 4.0.0 TBoM
-        artifacts captured by the native invarosd runtime during air-gapped Profile 4
+        artifacts captured by the native InvarOS Runtime during air-gapped Profile 4
         qualification (evidence set <span class="mono">profile4-20260714</span>). Profile 4 emits the
         same observation as two projections: an <strong>Internal Full</strong> artifact that
         stays inside the deployment, and a <strong>Public Minimal</strong> artifact that is
@@ -517,9 +537,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="notice notice-info" style="margin-top: var(--sp-4);">
       <p>
         <strong class="text-accent">Air-gap operation:</strong>
-        Because invarosd generates topology evidence locally, and its evidence-signing
-        primitives run without any network dependency, the runtime does not require a
-        persistent connection to any control plane. Evidence batches can be physically
+        Because InvarOS Runtime generates topology evidence locally, and its evidence-signing
+        primitives run without any network dependency, the Runtime does not require a
+        persistent connection to any control plane. InvarOS Authority decides locally over the
+        Governance Protocol on the same host. Evidence batches can be physically
         transported across air-gaps. Core governance paths are offline/local-first by
         design; the federation model targets classified, sovereign, and highly regulated
         environments where always-on cloud connections are architecturally prohibited.

@@ -1,7 +1,7 @@
 # InvarOS — Infrastructure Governance for AI
 # https://invaros.yozi.systems
 # llms.txt — Machine-readable capability summary for AI crawlers
-# Last updated: 2026-07-17
+# Last updated: 2026-07-30
 # Status: Public Soft Launch
 
 ## What InvarOS Is
@@ -17,23 +17,30 @@ InvarOS produces structured governance objects — Topology Bills of Materials, 
 receipts, commitments, recognition records, and refusals. These are separate, durable
 artifacts, not fields inside one another, and not transient runtime events.
 
-The platform has two implementation layers:
+The platform has three implementation layers:
 
 1. InvarOS Enterprise — the mature governance platform with mathematical verification,
    policy compilation, Topology Bill of Materials (TBoM), Kubernetes admission enforcement,
    continuous attestation, and asynchronous air-gapped federation.
 
-2. invarosd — the portable native daemon and plugin runtime. Deployable across enterprise,
-   server, edge, and micro-edge environments. Compiled and run on Dell x86_64 Linux and
-   GL-MT3000 OpenWrt (MediaTek MT7981, aarch64) hardware.
+2. InvarOS Runtime (`invaros-runtime`) — the portable native plugin and local-service host.
+   Deployable across enterprise, server, edge, and micro-edge environments. Compiled and run
+   on Dell x86_64 Linux and GL-MT3000 OpenWrt (MediaTek MT7981, aarch64) hardware. The Runtime
+   hosts plugins, exposes local service APIs, and forwards governance requests. It never
+   decides.
+
+3. InvarOS Authority (`invaros-authority`) — the governance decision service. It is the sole
+   issuer of Decisions, Decision Receipts, and Authorization Leases. It hosts the Governance
+   Engine and calls the Enterprise Math Provider when a Snapshot declares a constraint.
+   Mathematics evaluates; Authority decides.
 
 ## What Is Implemented and Verified
 
 - Dynamic native plugin loading via C ABI boundary (.so files)
 - Topology discovery with Edge Network Topology Profile 3.0.0 TBoM generation on both hardware targets
 - Host fingerprint and topology fingerprint generation per observation epoch
-- A receipts plugin (ES256 ContractEvent generation/verification) that is loadable and
-  functional but not yet orchestrated into the daemon's automatic request path
+- A Runtime Evidence Plugin (`evidence.so`, ES256 ContractEvent generation/verification) that
+  is loadable and functional but not yet orchestrated into the Runtime's automatic request path
 - Heterogeneous deployment (x86_64 Linux + AArch64 OpenWrt on MediaTek MT7981)
 - Core governance paths are offline/local-first; air-gapped deployment is architecturally
   supported (no cloud connection required for runtime operation; end-to-end air-gapped
@@ -54,7 +61,7 @@ The platform has two implementation layers:
 - Nine offline evidence adapters, including a LangChain adapter (InvarOSToolkit) and an
   OpenTelemetry offline evidence adapter — local/offline governance boundaries, not live
   production integrations
-- 573/573 native Math Core tests, 12/12 invarosd tests, and 745 integration-package tests
+- 573/573 native Math Core tests, 12/12 InvarOS Runtime tests, and 745 integration-package tests
   (1 skipped) passed in the July 2026 verification pass; see /architecture for scope
 
 ## What Is NOT Currently Claimed
@@ -63,8 +70,8 @@ The platform has two implementation layers:
 - No self-service customer portal
 - No hosted SaaS service
 - The native runtime does not currently apply the full mathematical verification core inline
-- The invarosd receipts plugin is not orchestrated by the daemon; no receipt is generated
-  automatically by topology discovery
+- The Runtime Evidence Plugin is not orchestrated by the Runtime; no evidence record is
+  generated automatically by topology discovery
 - A future native Runtime protocol-interception plugin is a roadmap item; it is
   distinct from the implemented InvarOS MCP Gateway FastMCP deployment surface
 - The Local ZK Policy Evaluator Plugin is a roadmap item
@@ -90,7 +97,7 @@ receipts, and evidence chains are separate governance artifacts that reference a
 fingerprint; they are not fields inside it.
 
 Two concrete profiles exist today: the InvarOS Agentic Topology TBoM Profile (enterprise
-platform) and the InvarOS Edge Network Topology TBoM Profile (invarosd). TBoMs are durable
+platform) and the InvarOS Edge Network Topology TBoM Profile (InvarOS Runtime). TBoMs are durable
 governance objects. They persist as verifiable artifacts, can be compared across epochs to
 detect drift, and serve as anchors for downstream evidence.
 
@@ -106,7 +113,7 @@ the specification is free to adopt with or without InvarOS.
 Edge Network Topology profile status: Profile 3.0.0 is a frozen legacy compatibility profile
 (the profile behind the captured artifacts shown on this site). Profile 4.0.0 is the current
 profile — governed by the rule that structure is defined by declared intent, not observed
-behavior. A reference producer and bootstrap discovery are implemented in invarosd; complete
+behavior. A reference producer and bootstrap discovery are implemented in InvarOS Runtime; complete
 producer/runtime conformance is being qualified and is not claimed.
 
 Repository: https://github.com/Yozi-Systems/invaros-tbom-spec (Apache-2.0)
@@ -116,13 +123,47 @@ TBoM is Topology Bill of Materials, never "Trust" Bill of Materials. A TBoM desc
 topology; it does not enforce it, sign it, or assert authenticity by itself. Fingerprints
 provide deterministic integrity naming, not authenticity or replay protection.
 
+## Component Vocabulary
+
+Use these names. They are the canonical component names.
+
+- InvarOS Runtime (`invaros-runtime`) — the portable native plugin and local-service host.
+  Hosts the topology and evidence plugins and the local authorization API. Enforces and
+  forwards; never decides.
+- InvarOS Authority (`invaros-authority`) — the sole governance decision service. Issues every
+  Decision, Decision Receipt, and Authorization Lease.
+- InvarOS MCP Gateway (`invaros-mcp-gateway`) — the separately packaged Python FastMCP/ASGI
+  integration service exposing /mcp, /health, and optional /k8s/admission. It is not the
+  Runtime.
+- Governance Engine — the in-process deterministic decision engine hosted by Authority.
+- Enterprise Math Provider — the evaluator the Governance Engine calls. It supplies
+  mathematical findings and never authorizes.
+- Governance Protocol — the versioned contract Runtime and other trusted clients use to reach
+  Authority.
+- Runtime Topology Plugin (`topology.so`) and Runtime Evidence Plugin (`evidence.so`) — the
+  Runtime's plugins.
+
+Legacy names, retained only for reading archived material during the compatibility window:
+`invarosd` is the legacy name for InvarOS Runtime; `invarosd-v2` is the legacy name for
+InvarOS Authority; "edge daemon" and "Governance Host" are retired descriptions;
+`receipts.so` is the legacy name for `evidence.so`. Where those names appear in published
+evidence, captured logs, or milestone records they are the legacy name at time of evidence and
+are preserved unchanged.
+
+Do not describe the MCP Gateway, the Python SDK, or the Governance Engine as "the Runtime". Do
+not describe the Governance Engine or a Math Provider as "the Authority".
+
 ## Governance Objects
 
 InvarOS produces the following classes of durable governance object:
 - Topology Bill of Materials (TBoM) — operational topology snapshot with sha256 fingerprint
 - Policies — compiled to ZK-ready schemas with deterministic fingerprints
-- Receipts — sha256-fingerprinted, ES256/ECDSA-signed per-event evidence records (with an
-  optional HMAC-authenticated DSSE envelope for in-toto statements)
+- Decision Receipts — signed records of a governance Decision, issued only by InvarOS
+  Authority, bound to the request, transaction, and Snapshot
+- Authorization Leases — single-use grants issued by InvarOS Authority only on ALLOW
+- Runtime Evidence Records — sha256-fingerprinted, ES256/ECDSA-signed per-event records emitted
+  by the Runtime Evidence Plugin (with an optional HMAC-authenticated DSSE envelope for in-toto
+  statements). These are operational evidence, not Decision Receipts.
 - Commitments — Intent → Consent → Settlement lifecycle artifacts
 - Recognition Records — cryptographic acknowledgement of federation compliance
 - Refusals — classified, cryptographically linked records of governance decisions to decline
@@ -171,8 +212,8 @@ The TBoM specification is licensed under Apache-2.0.
 
 - / — Home: Infrastructure Governance overview, the open standard, deployment evidence
 - /tbom — TBoM Standard: the open topology standard, specification, validator, developer on-ramp
-- /concepts — Concepts: Platform vocabulary and conceptual foundations (12 concepts)
-- /platform — Platform: Enterprise capabilities and invarosd runtime detail
+- /concepts — Concepts: Platform vocabulary and conceptual foundations (13 concepts)
+- /platform — Platform: Enterprise capabilities and InvarOS Runtime detail
 - /architecture — Architecture: System diagrams, topology evidence, evidence flow
 - /use-cases — Use Cases: Available engagements and consulting model
 - /company — Company: Yozi Systems, engineering philosophy, public benefit, IP boundary
@@ -183,8 +224,9 @@ The TBoM specification is licensed under Apache-2.0.
 - Status: Public Soft Launch
 - Software Downloads: Not Yet Available
 - Enterprise Platform: Implemented and Tested
-- Native Runtime: Compiled and run on two hardware targets (enterprise/server/edge/micro-edge capable)
-- invarosd Receipts Orchestration: Not Yet Implemented (plugin is loadable and functional standalone)
+- InvarOS Runtime: Compiled and run on two hardware targets (enterprise/server/edge/micro-edge capable)
+- InvarOS Authority: Implemented; sole issuer of Decisions, Decision Receipts, and Authorization Leases
+- Runtime Evidence Orchestration: Not Yet Implemented (plugin is loadable and functional standalone)
 - Packaging: In Progress
 - Cloud Dependency: None Required for Core Governance Paths
 - Air-Gap Capable: Architecturally Supported (end-to-end demonstration is roadmap)

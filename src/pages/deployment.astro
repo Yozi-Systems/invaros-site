@@ -51,7 +51,11 @@ const jsonLd = {
       <h2>What the deployment actually produced.</h2>
       <p>
         These are properties of the recorded deployment run, bound to an immutable release manifest.
-        We state exactly what was reached and what was not.
+        We state exactly what was reached and what was not. This run predates the canonical component
+        rename: its recorded artifacts name the Runtime <code>invarosd</code> and the Authority
+        <code>invarosd-v2</code>, which are the legacy names at time of evidence. Its bytes, hashes,
+        and manifest version are unchanged; current releases use release manifest v3 and deployment
+        layout v2 under the canonical names.
       </p>
     </div>
 
@@ -60,8 +64,8 @@ const jsonLd = {
       <div class="kv-row"><dt>reconciliation</dt><dd><span class="mono">CANDIDATE_ACTIVE</span> — the candidate release is the running deployment</dd></div>
       <div class="kv-row"><dt>release manifest</dt><dd>immutable <span class="mono">release-manifest/v2</span>, 33 artifacts hash-bound</dd></div>
       <div class="kv-row"><dt>target</dt><dd>x86_64 server, systemd, air-gapped deployment profile</dd></div>
-      <div class="kv-row"><dt>authority</dt><dd>Governance-authoritative · marker enforcement removed · Enterprise Math Provider required</dd></div>
-      <div class="kv-row"><dt>runtime</dt><dd>Governance Host started first, then the adapter and agent gateway, under systemd supervision</dd></div>
+      <div class="kv-row"><dt>authority</dt><dd>InvarOS Authority is authoritative · marker enforcement removed · Enterprise Math Provider required</dd></div>
+      <div class="kv-row"><dt>start order</dt><dd>InvarOS Authority started first, then InvarOS Runtime and the agent gateway, under systemd supervision</dd></div>
     </dl>
     <div class="notice notice-info" style="margin-top: 32px;">
       <p>
