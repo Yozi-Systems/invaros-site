@@ -183,15 +183,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>
         InvarOS Runtime has been compiled and run on two hardware targets with different system
         configurations. Edge Network Topology Profile 4.0.0 (Internal Full and Public Minimal
-        projections, shown below) was qualified live on the native Runtime in an
-        air-gapped environment; the earlier on-device captures in the diagrams below are the frozen
-        legacy Profile 3.0.0 of the <a href="/tbom">open TBoM standard</a>. The GL-MT3000 OpenWrt
-        build is cross-built and packaged for the micro-edge target; a device-matched GL-MT3000
-        Profile 4.0.0 runtime is a qualification gate in progress. A separately loadable Runtime
-        Evidence Plugin generates ES256-signed evidence records but is not yet orchestrated into
-        the standalone Runtime's automatic request path. These captures were produced before the
-        component was renamed; the recorded artifacts name it <code>invarosd</code>, which is the
-        legacy name at time of evidence, and their bytes are unchanged.
+        projections, shown below) was captured live on the native Runtime in an air-gapped
+        environment, and again directly on a physical GL-MT3000 in the field — the current
+        Runtime generation's first on-device Profile 4.0.0 capture. The earlier on-device captures
+        in the diagrams below are the frozen legacy Profile 3.0.0 of the
+        <a href="/tbom">open TBoM standard</a>, produced before the component was renamed; the
+        recorded artifacts name it <code>invarosd</code>, which is the legacy name at time of
+        evidence, and their bytes are unchanged. A separately loadable Runtime Evidence Plugin
+        generates ES256-signed evidence records for the standalone Runtime's topology output.
       </p>
     </div>
 
@@ -297,6 +296,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
     </div>
+
+    <div class="notice notice-info" style="margin-top: var(--sp-4);">
+      <p>
+        <strong class="text-accent">Runtime integrity:</strong>
+        InvarOS Runtime enforces that exactly one daemon instance governs a machine's
+        <code>invaros.topology</code> namespace, network configuration, and Profile 4 identity
+        store at any time, verified before any plugin loads or any UBus object registers. The
+        Runtime also publishes live diagnostics over UBus — including per-method availability for
+        Profile 3 (<code>discover</code>) and Profile 4 (<code>discover_v4</code>) topology
+        discovery — so an operator can see exactly what a deployment is running.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -360,8 +371,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2>Real Profile 4.0.0 artifacts — two disclosure projections</h2>
       <p>
         These are excerpts from validated, live Edge Network Topology Profile 4.0.0 TBoM
-        artifacts captured by the native InvarOS Runtime during air-gapped Profile 4
-        qualification (evidence set <span class="mono">profile4-20260714</span>). Profile 4 emits the
+        artifacts captured by the native InvarOS Runtime in an air-gapped environment
+        (evidence set <span class="mono">profile4-20260714</span>). Profile 4 emits the
         same observation as two projections: an <strong>Internal Full</strong> artifact that
         stays inside the deployment, and a <strong>Public Minimal</strong> artifact that is
         selectively disclosed and independently verifiable. This is the current profile of the
@@ -472,6 +483,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         intent, never from observed behaviour. Note that the two projections carry
         <em>different</em> observation fingerprints: each is bound to exactly the state that
         projection discloses.
+      </p>
+    </div>
+
+    <div class="notice notice-info" style="margin-top: var(--sp-3);">
+      <p>
+        <strong class="text-accent">Live from a physical GL-MT3000:</strong>
+        On 2026-08-06, InvarOS Runtime produced a Public Minimal Edge Network Topology
+        Profile 4.0.0 artifact directly on a GL.iNet GL-MT3000 router in the field —
+        <span class="mono">12</span> addresses, <span class="mono">11</span> links,
+        <span class="mono">104</span> neighbours, and <span class="mono">45</span> routes
+        observed, fingerprinted with <span class="mono">sha256:2374a920…dc7559</span>. This is
+        live-device network data, not synthetic or lab data — the first on-device Profile 4.0.0
+        capture from the current Runtime generation.
       </p>
     </div>
 

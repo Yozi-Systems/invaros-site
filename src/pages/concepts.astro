@@ -121,12 +121,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           connected, at a measured instant.
         </p>
         <p>
-          Each TBoM carries a host fingerprint and an observation epoch. Two TBoMs with
-          different fingerprints represent topologically distinct environments, regardless of
-          whether the difference was intended. TBoMs are durable governance objects — they
-          persist as verifiable artifacts, can be compared across epochs to detect drift, and
-          serve as anchors for downstream evidence. Receipts, attestations, and recognition
-          records all reference the TBoM that was current when they were produced.
+          Each TBoM carries a cryptographic fingerprint over the state it declares or observes;
+          the exact identity model is defined per profile. Two TBoMs with different fingerprints
+          represent topologically distinct environments, regardless of whether the difference was
+          intended. TBoMs are durable governance objects — they persist as verifiable artifacts,
+          can be compared to detect drift, and serve as anchors for downstream evidence.
+          Receipts, attestations, and recognition records all reference the TBoM that was current
+          when they were produced.
         </p>
         <p>
           TBoM is published as an open, Apache-2.0 specification — the open topology standard for
@@ -374,6 +375,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           The daemon remains open and auditable while the mathematical core remains
           confidential.
         </p>
+        <p>
+          InvarOS Runtime also enforces that exactly one daemon instance may govern a machine's
+          topology and network configuration at any time — verified before any plugin loads, so
+          ownership of a device's governance surface is never ambiguous.
+        </p>
       </div>
     </article>
 
@@ -393,16 +399,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
         <p>
           The current operational plugins are topology discovery and Runtime evidence generation.
-          Future plugins will implement local policy evaluation, MCP protocol interception,
-          and additional transport layers. Each capability can be updated independently — a
-          new topology plugin with support for additional interface types does not require
-          modifying or recompiling the Runtime.
+          Each capability is compiled to a separate shared object and loaded across a stable C ABI
+          — a new topology plugin with support for additional interface types does not require
+          modifying or recompiling the Runtime core.
         </p>
         <p>
-          The practical consequence is that governance infrastructure can evolve in production
-          without service disruption. New capabilities can be added to a running system. In
-          constrained environments where system updates carry operational risk, this
-          granularity of update management is architecturally significant.
+          The practical consequence is a clean separation between the Runtime's host
+          responsibilities — process lifecycle, plugin loading, local service hosting — and the
+          domain logic each plugin carries. In constrained environments where every code path on
+          the device matters, that granularity of separation is architecturally significant.
         </p>
       </div>
     </article>

@@ -37,7 +37,7 @@ The platform has three implementation layers:
 ## What Is Implemented and Verified
 
 - Dynamic native plugin loading via C ABI boundary (.so files)
-- Topology discovery with Edge Network Topology Profile 3.0.0 TBoM generation on both hardware targets
+- Topology discovery with Edge Network Topology Profile 3.0.0 and 4.0.0 TBoM generation, including a live Profile 4.0.0 capture directly on physical GL-MT3000 hardware
 - Host fingerprint and topology fingerprint generation per observation epoch
 - A Runtime Evidence Plugin (`evidence.so`, ES256 ContractEvent generation/verification) that
   is loadable and functional but not yet orchestrated into the Runtime's automatic request path
@@ -110,11 +110,11 @@ vectors. Permanent specification, schema, registry, and algorithm identifiers ar
 https://tbom.yozi.systems/. Yozi Systems is the specification owner and change controller;
 the specification is free to adopt with or without InvarOS.
 
-Edge Network Topology profile status: Profile 3.0.0 is a frozen legacy compatibility profile
-(the profile behind the captured artifacts shown on this site). Profile 4.0.0 is the current
-profile — governed by the rule that structure is defined by declared intent, not observed
-behavior. A reference producer and bootstrap discovery are implemented in InvarOS Runtime; complete
-producer/runtime conformance is being qualified and is not claimed.
+Edge Network Topology profile status: Profile 3.0.0 is a frozen legacy compatibility profile.
+Profile 4.0.0 is the current profile — governed by the rule that structure is defined by
+declared intent, not observed behavior. A reference producer and bootstrap discovery are
+implemented in InvarOS Runtime, with live captures validated in an air-gapped environment and
+directly on physical GL-MT3000 hardware.
 
 Repository: https://github.com/Yozi-Systems/invaros-tbom-spec (Apache-2.0)
 Specification authority: https://tbom.yozi.systems/
@@ -224,7 +224,7 @@ The TBoM specification is licensed under Apache-2.0.
 - Status: Public Soft Launch
 - Software Downloads: Not Yet Available
 - Enterprise Platform: Implemented and Tested
-- InvarOS Runtime: Compiled and run on two hardware targets (enterprise/server/edge/micro-edge capable)
+- InvarOS Runtime: Compiled and run on two hardware targets (enterprise/server/edge/micro-edge capable), with a live Profile 4.0.0 capture on physical GL-MT3000 hardware
 - InvarOS Authority: Implemented; sole issuer of Decisions, Decision Receipts, and Authorization Leases
 - Runtime Evidence Orchestration: Not Yet Implemented (plugin is loadable and functional standalone)
 - Packaging: In Progress

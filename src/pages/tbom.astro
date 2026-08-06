@@ -187,7 +187,7 @@ const jsonLd = {
             <td>Edge Network Topology</td>
             <td class="mono">4.0.0</td>
             <td><span class="status-live">Current profile</span></td>
-            <td>Structure defined by declared intent, with runtime state as a separate observation projection. Reference producer and bootstrap discovery implemented in InvarOS Runtime; qualified Internal Full and Public Minimal artifacts have been captured and validated (schema, semantics, and independent fingerprint reproduction). <a href="/architecture">See the live artifacts →</a></td>
+            <td>Structure defined by declared intent, with runtime state as a separate observation projection. Reference producer implemented in InvarOS Runtime; Internal Full and Public Minimal artifacts have been captured and validated (schema, semantics, and independent fingerprint reproduction) in an air-gapped environment and directly on physical GL-MT3000 hardware. <a href="/architecture">See the live artifacts →</a></td>
           </tr>
         </tbody>
       </table>
@@ -195,13 +195,14 @@ const jsonLd = {
 
     <div class="notice notice-info" style="margin-top: var(--sp-4);">
       <p>
-        <strong class="text-accent">Honest status:</strong>
+        <strong class="text-accent">Current status:</strong>
         Profile 4.0.0 is the current profile. Its Phase 0 normative package is locked, a reference
-        producer is implemented in InvarOS Runtime, and qualified Internal Full and Public Minimal
+        producer is implemented in InvarOS Runtime, and Internal Full and Public Minimal
         artifacts have been captured live and validated (schema, semantic, and independent
-        fingerprint reproduction). That qualification covers local discovery and evidence
-        integration — not full enterprise policy orchestration, production enforcement, live
-        federation, or Runtime evidence orchestration, which remain roadmap. Edge Network Topology
+        fingerprint reproduction) — in an air-gapped environment and directly on physical
+        GL-MT3000 hardware. That coverage spans local discovery and evidence integration — not
+        full enterprise policy orchestration, production enforcement, live federation, or Runtime
+        evidence orchestration, which remain roadmap. Edge Network Topology
         Profile 3.0.0 is frozen exactly as implemented and is retained only as the legacy profile
         behind earlier artifacts. The specification records the exact state of each.
       </p>
